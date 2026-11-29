@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ميزان الإلكترونات · وزن معادلات الأكسدة والاختزال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C38;--navy2:#1B2B52;--teal:#39C2B2;--teal-d:#1A8F83;--mint:#7FE3D6;--ink:#14203B;--muted:#5B6A86;--line:#DCE5F0;--bench:#F4F7FB;--amber:#F2A73B;--amber-d:#B7791F;
+--ox:#E0533D;--oxs:#FDECE8;--red:#2F80ED;--reds:#E8F1FD;--ok:#1E9E6A;--oks:#E4F6EE}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bench);color:var(--ink);font-family:Tajawal,system-ui,sans-serif}
+button,select{font-family:inherit}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 22px 16px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -60px -90px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(57,194,178,.35),transparent 70%)}
+.hwrap{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:relative;z-index:1}
+.kicker{color:var(--mint);font-weight:700;font-size:14px}
+h1{margin:2px 0 4px;font-size:clamp(22px,3.2vw,32px);font-weight:900}
+.sub{color:#C9D7E8;font-size:15px;margin:0}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px 6px 14px;font-size:14px}
+.step b{width:24px;height:24px;border-radius:50%;background:var(--teal-d);display:grid;place-items:center;font-size:13px}
+.step.on{background:rgba(57,194,178,.25);border-color:var(--teal)}
+.step.done b{background:var(--amber)}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 28px;display:grid;grid-template-columns:300px 1fr;gap:16px}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(15,28,56,.06)}
+.ctitle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.ctitle h2{margin:0;font-size:17px;font-weight:800}
+.hint{color:var(--muted);font-size:14px}
+.col{display:flex;flex-direction:column;gap:16px}
+.eqlist{padding:10px;display:flex;flex-direction:column;gap:8px}
+.eqbtn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;text-align:right;cursor:pointer;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.eqbtn .f{direction:ltr;font-weight:700;font-size:14px}
+.eqbtn.sel{border-color:var(--teal);background:#EAFBF8}
+.eqbtn .st{font-size:18px}
+.rules{padding:10px 16px 14px;font-size:14px;line-height:1.8;color:var(--ink)}
+.rules li{margin-bottom:2px}
+.work{padding:14px 16px 18px}
+.eq{direction:ltr;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:6px;padding:8px 4px 4px}
+.sp{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:78px}
+.plus,.arrow{font-size:28px;font-weight:800;color:var(--muted);padding-top:14px}
+.arrow{color:var(--teal-d);font-size:32px}
+.form{font-size:28px;font-weight:800;display:flex;align-items:baseline;gap:4px}
+.form .co{color:var(--amber-d);min-width:18px;text-align:right}
+.form sub{font-size:16px}
+.stp{display:flex;align-items:center;gap:4px}
+.stp button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--bench);font-size:18px;font-weight:800;cursor:pointer;color:var(--ink)}
+.stp button:disabled{opacity:.35;cursor:default}
+.oxs{display:flex;flex-direction:column;gap:4px;align-items:center}
+.oxrow{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:700}
+.oxrow select{direction:ltr;font-size:15px;font-weight:700;border:2px solid var(--line);border-radius:8px;padding:2px 4px;background:#fff}
+.oxrow select.good{border-color:var(--ok);background:var(--oks)}
+.oxrow select.bad{border-color:var(--ox);background:var(--oxs)}
+.oxrow .tag{font-size:12px;border-radius:6px;padding:1px 6px}
+.panel{margin-top:12px;border:1px dashed var(--line);border-radius:14px;padding:12px 14px}
+.panel h3{margin:0 0 8px;font-size:16px;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;cursor:pointer;background:var(--teal-d);color:#fff}
+.btn.alt{background:#fff;color:var(--teal-d);border:2px solid var(--teal-d)}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700;cursor:pointer}
+.chip.pick-ox{border-color:var(--ox);background:var(--oxs)}
+.chip.pick-red{border-color:var(--red);background:var(--reds)}
+.msg{margin-top:8px;font-size:15px;font-weight:700;min-height:22px}
+.msg.good{color:var(--ok)} .msg.bad{color:var(--ox)}
+.chg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.chgc{border-radius:12px;padding:8px 10px;font-weight:700}
+.chgc.o{background:var(--oxs);color:#8A2A1B} .chgc.r{background:var(--reds);color:#174E99}
+.scale{display:flex;flex-direction:column;align-items:center;margin:6px 0}
+.beam{width:300px;max-width:90%;height:8px;background:var(--navy2);border-radius:4px;transition:transform .4s;position:relative}
+.pan{position:absolute;top:8px;width:110px;text-align:center;font-weight:800;font-size:15px;padding:6px;border-radius:0 0 40px 40px}
+.pan.l{left:-30px;background:var(--oxs);color:#8A2A1B} .pan.r{right:-30px;background:var(--reds);color:#174E99}
+.post{width:8px;height:70px;background:var(--navy2);margin-top:48px;border-radius:4px}
+table.cnt{border-collapse:collapse;margin-top:6px;min-width:280px}
+table.cnt th,table.cnt td{border:1px solid var(--line);padding:4px 12px;text-align:center;font-size:15px}
+table.cnt th{background:var(--bench)}
+td.okc{background:var(--oks);color:var(--ok);font-weight:800} td.noc{background:var(--oxs);color:var(--ox);font-weight:800}
+.win{margin-top:12px;background:linear-gradient(135deg,#E4F6EE,#FFF6D6);border:2px solid var(--ok);border-radius:14px;padding:12px 14px;font-weight:700;display:none}
+.win .fe{direction:ltr;font-size:22px;font-weight:900;margin:6px 0}
+.lock{opacity:.45;pointer-events:none}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 20px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+ <div><div class="kicker">الكيمياء التفاعلية · كيمياء 3 · 3-2</div>
+ <h1>ميزان الإلكترونات</h1>
+ <p class="sub">وزن معادلات الأكسدة والاختزال بطريقة عدد التأكسد</p></div>
+ <div class="steps" id="steps">
+  <div class="step" data-s="1"><b>1</b>أعداد التأكسد</div>
+  <div class="step" data-s="2"><b>2</b>من تأكسد؟ من اختُزل؟</div>
+  <div class="step" data-s="3"><b>3</b>تساوي الإلكترونات</div>
+  <div class="step" data-s="4"><b>4</b>بقية الذرات</div>
+ </div></div></header>
+<main>
+ <div class="col">
+  <div class="card"><div class="ctitle"><h2>اختيار المعادلة</h2><span class="hint" id="score"></span></div><div class="eqlist" id="eqlist"></div></div>
+  <div class="card"><div class="ctitle"><h2>تذكير بالقواعد</h2></div>
+   <ul class="rules">
+    <li>عدد تأكسد العنصر الحر = صفر.</li>
+    <li>الأكسجين في معظم مركباته −2، والهيدروجين +1 مع اللافلزات.</li>
+    <li>مجموع أعداد التأكسد في المركب المتعادل = صفر، وفي الأيون = شحنته.</li>
+    <li>الأكسدة: زيادة عدد التأكسد (فقد إلكترونات). الاختزال: انخفاضه (كسب إلكترونات).</li>
+    <li>الزيادة الكلية في أعداد التأكسد = الانخفاض الكلي.</li>
+   </ul></div>
+ </div>
+ <div class="card">
+  <div class="ctitle"><h2 id="wtitle">المعادلة</h2><button class="btn alt" id="reset">إعادة المعادلة</button></div>
+  <div class="work">
+   <div class="eq" id="eq"></div>
+   <div class="panel" id="p1"><h3>الخطوة 1: تحديد عدد التأكسد لكل ذرة</h3>
+    <div class="hint">اختيار عدد التأكسد تحت كل مادة، ثم الضغط على «تحقق».</div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="chk1">تحقق</button><button class="btn alt" id="hint1">تلميح</button></div><div class="msg" id="m1"></div></div>
+   <div class="panel lock" id="p2"><h3>الخطوة 2: أي ذرة تأكسدت؟ وأيها اختُزلت؟</h3>
+    <div class="hint">مقارنة أعداد التأكسد في المتفاعلات والنواتج، ثم اختيار الإجابة.</div>
+    <div style="margin-top:8px">تأكسدت (زاد عدد تأكسدها): <span class="row" id="c-ox"></span></div>
+    <div style="margin-top:8px">اختُزلت (انخفض عدد تأكسدها): <span class="row" id="c-red"></span></div>
+    <div class="msg" id="m2"></div><div class="chg" id="chg"></div></div>
+   <div class="panel lock" id="p3"><h3>الخطوة 3: مساواة الإلكترونات المفقودة والمكتسبة</h3>
+    <div class="hint">تغيير المعاملات بالأزرار (+ / −) حتى يتوازن الميزان.</div>
+    <div class="scale"><div class="beam" id="beam"><div class="pan l" id="pl">مفقودة: 0</div><div class="pan r" id="pr">مكتسبة: 0</div></div><div class="post"></div></div>
+    <div class="msg" id="m3"></div></div>
+   <div class="panel lock" id="p4"><h3>الخطوة 4: موازنة بقية الذرات بالطريقة التقليدية</h3>
+    <div class="hint">إكمال المعاملات حتى يتساوى عدد كل نوع من الذرات في الطرفين.</div>
+    <table class="cnt" id="cnt"></table><div class="msg" id="m4"></div></div>
+   <div class="win" id="win"><div>أحسنتِ! المعادلة موزونة:</div><div class="fe" id="fe"></div><div id="wnote"></div></div>
+  </div>
+ </div>
+</main>
+<footer>محاكاة من تصميم دليل «الكيمياء التفاعلية» · المعادلات مأخوذة من أمثلة الكتاب ومسائله التدريبية، عدا الأخيرة فهي للإثراء.</footer>
+<script>
+const EQ=[
+ {f:['Cu','HNO3','Cu(NO3)2','NO2','H2O'],n:2,
+  c:[{Cu:1},{H:1,N:1,O:3},{Cu:1,N:2,O:6},{N:1,O:2},{H:2,O:1}],
+  x:[{Cu:0},{H:1,N:5,O:-2},{Cu:2,N:5,O:-2},{N:4,O:-2},{H:1,O:-2}],
+  ox:[0,'Cu'],red:[1,'N'],L:[[0,1,2]],G:[[3,1,1]],ans:[1,4,1,2,2],
+  note:'يتحول جزء فقط من HNO₃ إلى NO₂؛ لذلك حُسبت الإلكترونات المكتسبة من ذرات N في NO₂.'},
+ {f:['Fe','CuSO4','Cu','FeSO4'],n:2,
+  c:[{Fe:1},{Cu:1,S:1,O:4},{Cu:1},{Fe:1,S:1,O:4}],
+  x:[{Fe:0},{Cu:2,S:6,O:-2},{Cu:0},{Fe:2,S:6,O:-2}],
+  ox:[0,'Fe'],red:[1,'Cu'],L:[[0,1,2]],G:[[1,1,2]],ans:[1,1,1,1],note:'هذا تفاعل التجربة الاستهلالية للفصل (ص 103): يفقد Fe إلكترونين ويكسب Cu²⁺ إلكترونين، فتتساوى الإلكترونات (2 = 2) وتبقى المعاملات 1.'},
+ {f:['SnCl4','Fe','SnCl2','FeCl3'],n:2,
+  c:[{Sn:1,Cl:4},{Fe:1},{Sn:1,Cl:2},{Fe:1,Cl:3}],
+  x:[{Sn:4,Cl:-1},{Fe:0},{Sn:2,Cl:-1},{Fe:3,Cl:-1}],
+  ox:[1,'Fe'],red:[0,'Sn'],L:[[1,1,3]],G:[[0,1,2]],ans:[3,2,3,2],note:'من المسألة 16 (ص 114): تكسب 3 ذرات Sn ما تفقده ذرتا Fe، أي 6 إلكترونات.'},
+ {f:['HCl','HNO3','HClO','NO','H2O'],n:2,
+  c:[{H:1,Cl:1},{H:1,N:1,O:3},{H:1,Cl:1,O:1},{N:1,O:1},{H:2,O:1}],
+  x:[{H:1,Cl:-1},{H:1,N:5,O:-2},{H:1,Cl:1,O:-2},{N:2,O:-2},{H:1,O:-2}],
+  ox:[0,'Cl'],red:[1,'N'],L:[[0,1,2]],G:[[1,1,3]],ans:[3,2,3,2,1],note:''},
+ {f:['H2S','HNO3','S','NO','H2O'],n:2,
+  c:[{H:2,S:1},{H:1,N:1,O:3},{S:1},{N:1,O:1},{H:2,O:1}],
+  x:[{H:1,S:-2},{H:1,N:5,O:-2},{S:0},{N:2,O:-2},{H:1,O:-2}],
+  ox:[0,'S'],red:[1,'N'],L:[[0,1,2]],G:[[1,1,3]],ans:[3,2,3,2,4],note:''},
+ {f:['NH3','NO2','N2','H2O'],n:2,
+  c:[{N:1,H:3},{N:1,O:2},{N:2},{H:2,O:1}],
+  x:[{N:-3,H:1},{N:4,O:-2},{N:0},{H:1,O:-2}],
+  ox:[0,'N'],red:[1,'N'],L:[[0,1,3]],G:[[1,1,4]],ans:[8,6,7,12],note:'العنصر نفسه (N) تأكسد في NH₃ واختُزل في NO₂.'},
+ {f:['Fe2O3','CO','Fe','CO2'],n:2,
+  c:[{Fe:2,O:3},{C:1,O:1},{Fe:1},{C:1,O:2}],
+  x:[{Fe:3,O:-2},{C:2,O:-2},{Fe:0},{C:4,O:-2}],
+  ox:[1,'C'],red:[0,'Fe'],L:[[1,1,2]],G:[[0,2,3]],ans:[1,3,2,3],en:1,note:'إثراء من خارج الكتاب: في Fe₂O₃ ذرتا حديد، تكسب كل منهما 3 إلكترونات.'}
+];
+const AR={Cu:'النحاس',N:'النيتروجين',Fe:'الحديد',C:'الكربون',Cl:'الكلور',S:'الكبريت',H:'الهيدروجين',O:'الأكسجين'};
+let cur=0,stage=1,co=[],sel=[],pick={ox:null,red:null},solved={};try{solved=JSON.parse(localStorage.getItem('rb_solved')||'{}');}catch(_){}
+const $=id=>document.getElementById(id);
+const fmt=s=>s.replace(/(\d+)/g,'<sub>$1</sub>');
+const fmtU=s=>s.replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+const sgn=v=>v>0?'+'+v:(v<0?'−'+(-v):'0');
+function list(){$('eqlist').innerHTML=EQ.map((e,i)=>`<button class="eqbtn${i===cur?' sel':''}" data-i="${i}"><span class="f">${fmt(e.f.slice(0,e.n).join(' + '))} → …</span><span class="st">${e.en?'<small style="font-size:12px;color:#B7791F;font-weight:800">إثراء</small> ':''}${solved[i]?'⭐':''}</span></button>`).join('');
+ document.querySelectorAll('.eqbtn').forEach(b=>b.onclick=()=>load(+b.dataset.i));$('score').textContent=Object.keys(solved).length+' / '+EQ.length;}
+function load(i){cur=i;const e=EQ[i];co=e.f.map(()=>1);sel=e.f.map(()=>({}));pick={ox:null,red:null};setStage(1);list();
+ $('wtitle').textContent='المعادلة '+(i+1);['m1','m2','m3','m4'].forEach(m=>{$(m).textContent='';$(m).className='msg';});$('chg').innerHTML='';$('win').style.display='none';draw();}
+function setStage(s){stage=s;['p1','p2','p3','p4'].forEach((p,k)=>$(p).classList.toggle('lock',k+1>s));
+ document.querySelectorAll('.step').forEach(el=>{const n=+el.dataset.s;el.classList.toggle('on',n===s);el.classList.toggle('done',n<s);});}
+function draw(){const e=EQ[cur];let h='';e.f.forEach((f,i)=>{
+  if(i===e.n)h+='<div class="arrow">→</div>';else if(i>0)h+='<div class="plus">+</div>';
+  const els=Object.keys(e.c[i]);
+  h+=`<div class="sp"><div class="form"><span class="co">${co[i]>1?co[i]:''}</span><span>${fmt(f)}</span></div>
+  <div class="stp"><button data-d="-1" data-i="${i}" ${stage<3||co[i]<=1?'disabled':''}>−</button><button data-d="1" data-i="${i}" ${stage<3||co[i]>=15?'disabled':''}>+</button></div>
+  <div class="oxs">${els.map(el=>`<div class="oxrow"><span>${el}</span><select data-i="${i}" data-el="${el}" ${stage>1?'disabled':''}><option value="">؟</option>${[-4,-3,-2,-1,0,1,2,3,4,5,6,7].map(v=>`<option value="${v}" ${sel[i][el]===v?'selected':''}>${sgn(v)}</option>`).join('')}</select></div>`).join('')}</div></div>`;});
+ $('eq').innerHTML=h;
+ document.querySelectorAll('.stp button').forEach(b=>b.onclick=()=>{co[+b.dataset.i]+= +b.dataset.d;draw();upd();});
+ document.querySelectorAll('.oxrow select').forEach(s=>{s.onchange=()=>{sel[+s.dataset.i][s.dataset.el]=s.value===''?undefined:+s.value;s.className='';};
+  if(stage>1)s.className='good';});
+ upd();}
+function chk1(){const e=EQ[cur];let bad=0,empty=0;document.querySelectorAll('.oxrow select').forEach(s=>{const i=+s.dataset.i,el=s.dataset.el;const v=sel[i][el];
+  if(v===undefined){empty++;s.className='bad';}else if(v!==e.x[i][el]){bad++;s.className='bad';}else s.className='good';});
+ if(empty||bad){$('m1').className='msg bad';$('m1').textContent=empty?'بقيت خانات فارغة.':('يوجد '+bad+' عدد تأكسد غير صحيح؛ راجعي القواعد.');return;}
+ $('m1').className='msg good';$('m1').textContent='صحيح! كل أعداد التأكسد مضبوطة.';setStage(2);draw();chips();}
+function hint1(){const e=EQ[cur];for(let i=0;i<e.f.length;i++)for(const el in e.c[i]){if(sel[i][el]!==e.x[i][el]){$('m1').className='msg';
+  $('m1').textContent='تلميح: في '+fmtU(e.f[i])+' عدد تأكسد '+el+' = '+sgn(e.x[i][el])+'.';sel[i][el]=e.x[i][el];draw();return;}}}
+function chips(){const e=EQ[cur];const opts=[];for(let i=0;i<e.n;i++)for(const el in e.c[i])if(!(el==='O'&&e.x[i][el]===-2)&&!(el==='H'&&e.x[i][el]===1))opts.push([i,el]);
+ ['ox','red'].forEach(k=>{$('c-'+k).innerHTML=opts.map(([i,el])=>`<button class="chip" data-k="${k}" data-i="${i}" data-el="${el}">${el} في ${fmtU(e.f[i])}</button>`).join('');});
+ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const k=c.dataset.k;pick[k]=[+c.dataset.i,c.dataset.el];
+  document.querySelectorAll(`.chip[data-k="${k}"]`).forEach(x=>x.classList.remove('pick-'+k));c.classList.add('pick-'+k);chk2();});}
+function chk2(){const e=EQ[cur];if(!pick.ox||!pick.red)return;const okO=pick.ox[0]===e.ox[0]&&pick.ox[1]===e.ox[1],okR=pick.red[0]===e.red[0]&&pick.red[1]===e.red[1];
+ if(!(okO&&okR)){$('m2').className='msg bad';$('m2').textContent=!okO?'راجعي اختيار الذرة التي تأكسدت: تتبعي عددها من المتفاعلات إلى النواتج.':'راجعي اختيار الذرة التي اختُزلت.';return;}
+ const L=e.L[0],G=e.G[0];const o=e.x[e.ox[0]][e.ox[1]],r=e.x[e.red[0]][e.red[1]];
+ const on=o+L[2],rn=r-G[2];
+ $('chg').innerHTML=`<div class="chgc o">أكسدة: ${e.ox[1]} من ${sgn(o)} إلى ${sgn(on)}<br>فقد ${L[2]} e⁻ لكل ذرة</div><div class="chgc r">اختزال: ${e.red[1]} من ${sgn(r)} إلى ${sgn(rn)}<br>كسب ${G[2]} e⁻ لكل ذرة</div>`;
+ $('m2').className='msg good';$('m2').textContent='صحيح! '+fmtU(e.f[e.ox[0]])+' عامل مختزل، و'+fmtU(e.f[e.red[0]])+' عامل مؤكسد.';
+ document.querySelectorAll('.chip').forEach(c=>c.disabled=true);setStage(3);draw();}
+function eL(){const e=EQ[cur];return e.L.reduce((a,[i,n,d])=>a+co[i]*n*d,0);} function eG(){const e=EQ[cur];return e.G.reduce((a,[i,n,d])=>a+co[i]*n*d,0);}
+function counts(){const e=EQ[cur];const L={},R={};e.f.forEach((f,i)=>{for(const el in e.c[i]){const t=i<e.n?L:R;t[el]=(t[el]||0)+co[i]*e.c[i][el];}});return [L,R];}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function upd(){if(stage<3)return;const l=eL(),g=eG();$('pl').textContent='مفقودة: '+l;$('pr').textContent='مكتسبة: '+g;
+ const ang=Math.max(-12,Math.min(12,(g-l)*1.5));$('beam').style.transform=`rotate(${ang}deg)`;
+ if(stage===3){if(l===g){$('m3').className='msg good';$('m3').textContent='تساوت الإلكترونات المفقودة والمكتسبة ('+l+' e⁻). انتقلي إلى بقية الذرات.';setStage(4);draw();return;}
+  $('m3').className='msg';$('m3').textContent=l<g?'الإلكترونات المفقودة أقل: زيدي معامل المادة التي تتأكسد.':'الإلكترونات المكتسبة أقل: زيدي معامل المادة التي تُختزل.';}
+ if(stage>=4){const [L,R]=counts();const els=[...new Set([...Object.keys(L),...Object.keys(R)])];let all=true;
+  $('cnt').innerHTML='<tr><th>الذرة</th><th>المتفاعلات</th><th>النواتج</th><th></th></tr>'+els.map(el=>{const ok=L[el]===R[el];if(!ok)all=false;return `<tr><td>${el}</td><td>${L[el]||0}</td><td>${R[el]||0}</td><td class="${ok?'okc':'noc'}">${ok?'✓':'✗'}</td></tr>`;}).join('');
+  if(l!==g){all=false;$('m4').className='msg bad';$('m4').textContent='انتبهي: اختل تساوي الإلكترونات ('+l+' مقابل '+g+').';}
+  else if(!all){$('m4').className='msg';$('m4').textContent='وازني أولًا الذرات غير H وO، ثم الهيدروجين، ثم الأكسجين.';}
+  if(all){const g0=co.reduce((a,b)=>gcd(a,b));if(g0>1){$('m4').className='msg bad';$('m4').textContent='المعادلة موزونة، لكن يمكن قسمة كل المعاملات على '+g0+' لأبسط نسبة.';return;}
+   $('m4').className='msg good';$('m4').textContent='كل الذرات متوازنة.';const e=EQ[cur];
+   $('fe').innerHTML=e.f.map((f,i)=>(i===e.n?'→ ':(i?'+ ':''))+(co[i]>1?co[i]:'')+fmt(f)).join(' ');$('wnote').textContent=e.note;$('win').style.display='block';
+   document.querySelectorAll('.step').forEach(el=>el.classList.add('done'));solved[cur]=1;try{localStorage.setItem('rb_solved',JSON.stringify(solved));}catch(_){}list();}}}
+$('chk1').onclick=chk1;$('hint1').onclick=hint1;$('reset').onclick=()=>load(cur);
+load(0);
+</script>
+</body>
+</html>
