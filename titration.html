@@ -1131,7 +1131,7 @@ footer{
           <div class="rd">
             <small>حجم NaOH المضاف (mL)</small>
             <b id="rV">0.00</b>
-            <span class="note">القراءة الحالية للسحاحة</span>
+            <span class="note">قراءة السحاحة الآن — لعمود «حجم NaOH المضاف» في ورقتك</span>
           </div>
           <div class="rd">
             <small>pH</small>
@@ -1147,12 +1147,17 @@ footer{
           <div class="rd" id="rEbox">
             <small>حجم نقطة النهاية (mL)</small>
             <b id="rE">—</b>
-            <span class="note">الحجم لحظة تغيّر اللون — هذا ما تكتبينه في ورقتك</span>
+            <span class="note">الحجم لحظة تغيّر اللون — لجدول مقارنة الكاشفين</span>
           </div>
           <div class="rd" id="rXbox">
             <small>نسبة الخطأ في المعايرة</small>
             <b id="rX">—</b>
             <span class="note" id="rXnote">الفرق بين نقطة النهاية وحجم التكافؤ</span>
+          </div>
+          <div class="rd" id="rAbox">
+            <small>دقة قراءتك</small>
+            <b id="rA">—</b>
+            <span class="note" id="rAnote">تظهر بعد تغيّر لون الكاشف</span>
           </div>
         </div>
 
@@ -1769,6 +1774,17 @@ function updateUI(){
   $('rX').textContent=endV!==null&&unknown?'بعد الحساب':'—';
   $('rXbox').classList.remove('hl');
   $('rXnote').textContent=unknown?'يظهر بعد حساب التركيز المجهول':'الفرق بين نقطة النهاية وحجم التكافؤ';
+ }
+ if(endV!==null&&!unknown){
+  const d=V-veq(), ad=Math.abs(d);
+  const verdict=ad<0.5?'ممتاز 🌟':(ad<=1?'جيد 👍':'راجعي: هل أضفتِ قطرات بعد تغيّر اللون؟');
+  $('rA').textContent=(d>=0?'+':'−')+ad.toFixed(2)+' mL';
+  $('rAnote').textContent='أضفتِ '+f2(V)+' mL وحجم التكافؤ '+f2(veq())+' mL — '+verdict;
+  $('rAbox').classList.add('hl');
+ }else{
+  $('rA').textContent='—';
+  $('rAnote').textContent=unknown?'تظهر بعد حساب التركيز المجهول':'تظهر بعد تغيّر لون الكاشف';
+  $('rAbox').classList.remove('hl');
  }
  $('rX').classList.toggle('t',endV!==null&&unknown);
  $('unk').style.display=(unknown&&endV!==null)?'block':'none';
