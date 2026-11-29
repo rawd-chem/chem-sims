@@ -691,6 +691,14 @@ svg{display:block;max-width:100%}
   direction:rtl;
   line-height:1.35;
 }
+.rd .note{
+  display:block;
+  margin-top:3px;
+  color:var(--muted);
+  font-weight:600;
+  font-size:11px;
+  line-height:1.3;
+}
 .color-read{
   display:flex;
   align-items:center;
@@ -1114,6 +1122,7 @@ footer{
           <div class="rd">
             <small>حجم NaOH المضاف (mL)</small>
             <b id="rV">0.00</b>
+            <span class="note">القراءة الحالية للسحاحة</span>
           </div>
           <div class="rd">
             <small>pH</small>
@@ -1129,10 +1138,12 @@ footer{
           <div class="rd" id="rEbox">
             <small>حجم نقطة النهاية (mL)</small>
             <b id="rE">—</b>
+            <span class="note">الحجم لحظة تغيّر اللون — هذا ما تكتبينه في ورقتك</span>
           </div>
           <div class="rd" id="rXbox">
             <small>نسبة الخطأ في المعايرة</small>
             <b id="rX">—</b>
+            <span class="note" id="rXnote">الفرق بين نقطة النهاية وحجم التكافؤ</span>
           </div>
         </div>
 
@@ -1743,9 +1754,11 @@ function updateUI(){
   const e=(endV-veq())/veq()*100;
   $('rX').textContent=(e>=0?'+':'−')+Math.abs(e).toFixed(2)+'%';
   $('rXbox').classList.add('hl');
+  $('rXnote').textContent='مقارنة بحجم التكافؤ '+f2(veq())+' mL';
  }else{
   $('rX').textContent=endV!==null&&unknown?'بعد الحساب':'—';
   $('rXbox').classList.remove('hl');
+  $('rXnote').textContent=unknown?'يظهر بعد حساب التركيز المجهول':'الفرق بين نقطة النهاية وحجم التكافؤ';
  }
  $('rX').classList.toggle('t',endV!==null&&unknown);
  $('unk').style.display=(unknown&&endV!==null)?'block':'none';
