@@ -132,7 +132,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 20px;color:var(--muted);fon
    <div class="panel lock" id="p4"><h3>الخطوة 4: موازنة بقية الذرات بالطريقة التقليدية</h3>
     <div class="hint">إكمال المعاملات حتى يتساوى عدد كل نوع من الذرات في الطرفين.</div>
     <table class="cnt" id="cnt"></table><div class="msg" id="m4"></div></div>
-   <div class="win" id="win"><div>أحسنتِ! المعادلة موزونة:</div><div class="fe" id="fe"></div><div id="wnote"></div></div>
+   <div class="win" id="win"><div>أحسنت! المعادلة موزونة:</div><div class="fe" id="fe"></div><div id="wnote"></div></div>
   </div>
  </div>
 </main>
@@ -194,7 +194,7 @@ function draw(){const e=EQ[cur];let h='';e.f.forEach((f,i)=>{
  upd();}
 function chk1(){const e=EQ[cur];let bad=0,empty=0;document.querySelectorAll('.oxrow select').forEach(s=>{const i=+s.dataset.i,el=s.dataset.el;const v=sel[i][el];
   if(v===undefined){empty++;s.className='bad';}else if(v!==e.x[i][el]){bad++;s.className='bad';}else s.className='good';});
- if(empty||bad){$('m1').className='msg bad';$('m1').textContent=empty?'بقيت خانات فارغة.':('يوجد '+bad+' عدد تأكسد غير صحيح؛ راجعي القواعد.');return;}
+ if(empty||bad){$('m1').className='msg bad';$('m1').textContent=empty?'بقيت خانات فارغة.':('يوجد '+bad+' عدد تأكسد غير صحيح؛ راجع القواعد.');return;}
  $('m1').className='msg good';$('m1').textContent='صحيح! كل أعداد التأكسد مضبوطة.';setStage(2);draw();chips();}
 let hintAt=null;
 function ruleFor(e,i,el){
@@ -203,13 +203,13 @@ function ruleFor(e,i,el){
  if(n===1) return 'العنصر في صورته الحرة عدد تأكسده صفر.';
  if(el==='O') return 'الأكسجين في معظم مركباته عدد تأكسده −2.';
  if(el==='H') return 'الهيدروجين مع اللافلزات عدد تأكسده +1.';
- return 'مجموع أعداد التأكسد في المركب المتعادل = صفر؛ احسبي المجهول بعد وضع أعداد التأكسد المعروفة.';}
+ return 'مجموع أعداد التأكسد في المركب المتعادل = صفر؛ احسب المجهول بعد وضع أعداد التأكسد المعروفة.';}
 function hint1(){const e=EQ[cur];
  for(let i=0;i<e.f.length;i++)for(const el in e.c[i]){
   if(sel[i][el]===e.x[i][el]) continue;
   const key=i+'|'+el;
   if(hintAt!==key){hintAt=key;$('m1').className='msg';
-   $('m1').textContent='تلميح: في '+fmtU(e.f[i])+' انظري إلى '+el+'. '+ruleFor(e,i,el)+' (اضغطي «تلميح» مرة أخرى لعرض العدد.)';return;}
+   $('m1').textContent='تلميح: في '+fmtU(e.f[i])+' انظر إلى '+el+'. '+ruleFor(e,i,el)+' (اضغط «تلميح» مرة أخرى لعرض العدد.)';return;}
   $('m1').className='msg';
   $('m1').textContent='في '+fmtU(e.f[i])+' عدد تأكسد '+el+' = '+sgn(e.x[i][el])+'.';
   sel[i][el]=e.x[i][el];hintAt=null;draw();return;}}
@@ -221,7 +221,7 @@ function chips(){const e=EQ[cur];const opts=[];for(let i=0;i<e.n;i++)for(const e
 function chk2(){const e=EQ[cur];if(!pick.ox||!pick.red)return;const okO=pick.ox[0]===e.ox[0]&&pick.ox[1]===e.ox[1],okR=pick.red[0]===e.red[0]&&pick.red[1]===e.red[1];
  const mark=(k,good)=>{const c=document.querySelector(`.chip[data-k="${k}"].on`);if(!c)return;c.classList.remove('on');c.classList.add(good?'good':'bad');if(good&&!/^✓ /.test(c.textContent))c.textContent='✓ '+c.textContent;};
  mark('ox',okO);mark('red',okR);
- if(!(okO&&okR)){$('m2').className='msg bad';$('m2').textContent=!okO?'راجعي اختيار الذرة التي تأكسدت: تتبعي عددها من المتفاعلات إلى النواتج.':'راجعي اختيار الذرة التي اختُزلت.';return;}
+ if(!(okO&&okR)){$('m2').className='msg bad';$('m2').textContent=!okO?'راجع اختيار الذرة التي تأكسدت: تتبّع عددها من المتفاعلات إلى النواتج.':'راجع اختيار الذرة التي اختُزلت.';return;}
  const L=e.L[0],G=e.G[0];const o=e.x[e.ox[0]][e.ox[1]],r=e.x[e.red[0]][e.red[1]];
  const on=o+L[2],rn=r-G[2];
  $('chg').innerHTML=`<div class="chgc o">أكسدة: ${e.ox[1]} <span style="white-space:nowrap">من ${sgn(o)} إلى ${sgn(on)}</span><br>فقد ${L[2]} e⁻ لكل ذرة</div><div class="chgc r">اختزال: ${e.red[1]} <span style="white-space:nowrap">من ${sgn(r)} إلى ${sgn(rn)}</span><br>كسب ${G[2]} e⁻ لكل ذرة</div>`;
@@ -232,12 +232,12 @@ function counts(){const e=EQ[cur];const L={},R={};e.f.forEach((f,i)=>{for(const 
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 function upd(){if(stage<3)return;const l=eL(),g=eG();$('pl').textContent='مفقودة: '+l;$('pr').textContent='مكتسبة: '+g;
  const ang=Math.max(-12,Math.min(12,(g-l)*1.5));$('beam').style.transform=`rotate(${ang}deg)`;
- if(stage===3){if(l===g){$('m3').className='msg good';$('m3').textContent='تساوت الإلكترونات المفقودة والمكتسبة ('+l+' e⁻). انتقلي إلى بقية الذرات.';setStage(4);draw();return;}
-  $('m3').className='msg';$('m3').textContent=l<g?'الإلكترونات المفقودة أقل: زيدي معامل المادة التي تتأكسد.':'الإلكترونات المكتسبة أقل: زيدي معامل المادة التي تُختزل.';}
+ if(stage===3){if(l===g){$('m3').className='msg good';$('m3').textContent='تساوت الإلكترونات المفقودة والمكتسبة ('+l+' e⁻). انتقل إلى بقية الذرات.';setStage(4);draw();return;}
+  $('m3').className='msg';$('m3').textContent=l<g?'الإلكترونات المفقودة أقل: زِد معامل المادة التي تتأكسد.':'الإلكترونات المكتسبة أقل: زِد معامل المادة التي تُختزل.';}
  if(stage>=4){const [L,R]=counts();const els=[...new Set([...Object.keys(L),...Object.keys(R)])];let all=true;
   $('cnt').innerHTML='<tr><th>الذرة</th><th>المتفاعلات</th><th>النواتج</th><th></th></tr>'+els.map(el=>{const ok=L[el]===R[el];if(!ok)all=false;return `<tr><td>${el}</td><td>${L[el]||0}</td><td>${R[el]||0}</td><td class="${ok?'okc':'noc'}">${ok?'✓':'✗'}</td></tr>`;}).join('');
-  if(l!==g){all=false;$('m4').className='msg bad';$('m4').textContent='انتبهي: اختل تساوي الإلكترونات ('+l+' مقابل '+g+').';}
-  else if(!all){$('m4').className='msg';$('m4').textContent='وازني أولًا الذرات غير H وO، ثم الهيدروجين، ثم الأكسجين.';}
+  if(l!==g){all=false;$('m4').className='msg bad';$('m4').textContent='انتبه: اختل تساوي الإلكترونات ('+l+' مقابل '+g+').';}
+  else if(!all){$('m4').className='msg';$('m4').textContent='وازن أولًا الذرات غير H وO، ثم الهيدروجين، ثم الأكسجين.';}
   if(all){const g0=co.reduce((a,b)=>gcd(a,b));if(g0>1){$('m4').className='msg bad';$('m4').textContent='المعادلة موزونة، لكن يمكن قسمة كل المعاملات على '+g0+' لأبسط نسبة.';return;}
    $('m4').className='msg good';$('m4').textContent='كل الذرات متوازنة.';const e=EQ[cur];
    $('fe').innerHTML=e.f.map((f,i)=>(i===e.n?'→ ':(i?'+ ':''))+(co[i]>1?co[i]:'')+fmt(f)).join(' ');$('wnote').textContent=e.note;$('win').style.display='block';
