@@ -50,15 +50,17 @@ th{background:var(--navy);color:#fff;font-weight:800;padding:7px 6px;font-size:1
 td{border:1px solid var(--line);padding:7px 6px;text-align:center;font-weight:700}
 td.z{color:var(--ok)}
 .empty{color:var(--muted);font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:0 14px 12px;font-size:14px;font-weight:700;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-left:5px;vertical-align:-2px;border:1.5px solid}
 .foot{max-width:1180px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media (max-width:600px){.ctrls{grid-template-columns:1fr}.eqbox{font-size:20px}}
 </style>
 </head>
 <body>
 <header><div class="hwrap">
-  <div class="kicker">كيمياء ⁦2-1⁩ · الفصل 7 · ⁦7-3⁩ الحسابات المتعلقة بالغازات</div>
-  <h1>حجوم الغازات المتفاعلة</h1>
-  <p class="sub">كل صندوق = لتر واحد من الغاز عند درجة الحرارة والضغط نفسيهما، وفيه العدد نفسه من الجزيئات. اختر الحجوم، ثم شاهد الذرات تعيد ترتيب نفسها.</p>
+  <div class="kicker" id="kick">كيمياء ⁦2-1⁩ · الفصل 7 · ⁦7-3⁩ الحسابات المتعلقة بالغازات</div>
+  <h1 id="h1">حجوم الغازات المتفاعلة</h1>
+  <p class="sub" id="sub">كل صندوق = لتر واحد من الغاز عند درجة الحرارة والضغط نفسيهما، وفيه العدد نفسه من الجزيئات. اختر الحجوم، ثم شاهد الذرات تعيد ترتيب نفسها.</p>
 </div></header>
 
 <main>
@@ -66,11 +68,12 @@ td.z{color:var(--ok)}
     <div class="ctitle"><h2>1 · التفاعل</h2></div>
     <div class="row" id="rx"></div>
     <div class="eq"><div class="eqbox" id="eq"></div><button class="btn" id="coef">إظهار المعاملات</button></div>
-    <div class="ctitle" style="border-top:1px solid var(--line)"><h2>2 · حجوم المتفاعلات</h2><span class="lbl">باللتر (L)</span></div>
+    <div class="legend" id="legend"></div>
+    <div class="ctitle" style="border-top:1px solid var(--line)"><h2 id="h2b">2 · حجوم المتفاعلات</h2><span class="lbl" id="unit">باللتر (L)</span></div>
     <div class="ctrls" id="ctrls"></div>
     <div class="go"><button class="btn main" id="react">تفاعل ▶</button><button class="btn" id="again">إعادة</button></div>
     <div class="stage"><svg id="cv" viewBox="0 0 440 400"></svg></div>
-    <p class="note">كل جزيء مرسوم يمثل عددًا كبيرًا جدًا من الجزيئات الحقيقية؛ والمهم أن كل صندوق (لتر) فيه العدد نفسه منها: <b>6</b> في الرسم.</p>
+    <p class="note" id="note">كل جزيء مرسوم يمثل عددًا كبيرًا جدًا من الجزيئات الحقيقية؛ والمهم أن كل صندوق (لتر) فيه العدد نفسه منها: <b>6</b> في الرسم.</p>
   </section>
 
   <section class="card">
@@ -80,11 +83,11 @@ td.z{color:var(--ok)}
     <div id="tbl"></div>
   </section>
 </main>
-<div class="foot"><span>مبدأ أفوجادرو: الحجوم المتساوية من الغازات عند درجة الحرارة والضغط نفسيهما تحتوي العدد نفسه من الجزيئات.</span><span>محاكاة من تصميم دليل «الكيمياء التفاعلية» · أ. عبير حمود الخماش</span></div>
+<div class="foot"><span id="foot1">مبدأ أفوجادرو: الحجوم المتساوية من الغازات عند درجة الحرارة والضغط نفسيهما تحتوي العدد نفسه من الجزيئات.</span><span>محاكاة من تصميم دليل «الكيمياء التفاعلية» · أ. عبير حمود الخماش</span></div>
 
 <script>
-const AT={H:{r:5.5,f:'#FFFFFF',s:'#8C98AE'},O:{r:7.5,f:'#E0474C',s:'#B32D33'},N:{r:7.5,f:'#2F6FDB',s:'#1E52AA'},Cl:{r:8.5,f:'#3FAE63',s:'#2A8549'}};
-// molecule templates: list of [element, dx, dy]
+const Q=new URLSearchParams(location.search),COUNT=Q.get('mode')==='count';
+const AT={H:{r:5.5,f:'#FFFFFF',s:'#8C98AE',t:'#14203B',n:'هيدروجين'},O:{r:7.5,f:'#E0474C',s:'#B32D33',t:'#fff',n:'أكسجين'},N:{r:7.5,f:'#2F6FDB',s:'#1E52AA',t:'#fff',n:'نيتروجين'},Cl:{r:8.5,f:'#3FAE63',s:'#2A8549',t:'#fff',n:'كلور'}};
 const MOL={
  H2:{f:'H₂',a:[['H',-4.5,0],['H',4.5,0]]}, O2:{f:'O₂',a:[['O',-6,0],['O',6,0]]}, N2:{f:'N₂',a:[['N',-6,0],['N',6,0]]}, Cl2:{f:'Cl₂',a:[['Cl',-7,0],['Cl',7,0]]},
  H2O:{f:'H₂O',a:[['O',0,-2],['H',-8,5],['H',8,5]]}, NH3:{f:'NH₃',a:[['N',0,1],['H',-9,6],['H',9,6],['H',0,-9]]}, HCl:{f:'HCl',a:[['Cl',4,0],['H',-8,0]]}};
@@ -92,25 +95,33 @@ const RX=[
  {id:'w',name:'تكوين بخار الماء',A:'H2',B:'O2',P:'H2O',c:[2,1,2],pn:'بخار الماء',an:'الهيدروجين',bn:'الأكسجين'},
  {id:'n',name:'تكوين الأمونيا',A:'N2',B:'H2',P:'NH3',c:[1,3,2],pn:'الأمونيا',an:'النيتروجين',bn:'الهيدروجين'},
  {id:'c',name:'تكوين كلوريد الهيدروجين',A:'H2',B:'Cl2',P:'HCl',c:[1,1,2],pn:'كلوريد الهيدروجين',an:'الهيدروجين',bn:'الكلور'}];
-const PER=6, VMAX=4, BW=98, BH=82, GAP=8, ROWH=116, X0=10, W=440;
-let S={rx:RX[0],va:2,vb:1,done:false,anim:false,showC:false,log:{}};
+const PER=COUNT?1:6, VMAX=COUNT?6:4, SC=COUNT?2.1:1, BW=98, BH=82, GAP=8, ROWH=116, X0=10, W=440, CW=82, CH=72;
+const R0=RX.find(r=>r.id===Q.get('rx'))||RX[0];
+const DEF={w:COUNT?[2,1]:[2,1],n:COUNT?[1,3]:[1,1],c:[1,1]};
+let S={rx:R0,va:DEF[R0.id][0],vb:DEF[R0.id][1],done:false,anim:false,showC:false,log:{}};
 
 const fmt=v=>{const r=Math.round(v*100)/100;return(Number.isInteger(r)?r:r.toFixed(2))+' L'};
+const mt=n=>n===0?'صفر':n===1?'جزيء واحد':n===2?'جزيئان':n<=10?n+' جزيئات':n+' جزيئًا';
+const at=n=>n===1?'ذرة واحدة':n===2?'ذرتان':n<=10?n+' ذرات':n+' ذرة';
+const qty=n=>COUNT?mt(n):fmt(n/PER);
 const ns='http://www.w3.org/2000/svg';
 function mk(t,a,p){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 
 function boxesFor(count){const out=[];let n=count;while(n>0){const k=Math.min(PER,n);out.push(k);n-=k}return out}
-// lay out a section of boxes; returns {boxes:[{x,y,w,k}], slots:[[x,y]...], h}
-function section(y0,count){const ks=boxesFor(count);const boxes=[];const slots=[];let x=X0,y=y0+24;
+function section(y0,count){const boxes=[],slots=[];
+ if(COUNT){const per=Math.floor((W-2*X0)/CW);const rows=Math.max(1,Math.ceil(count/per));
+  for(let i=0;i<count;i++){const c=i%per,r=Math.floor(i/per);slots.push([W-X0-CW*(c+.5),y0+24+CH*(r+.5)])}
+  const used=Math.min(count,per)||1;boxes.push({x:W-X0-CW*used-4,y:y0+22,w:CW*used+8,h:CH*rows+4,cont:true});
+  return{boxes,slots,h:Math.max(24+CH*rows+16,70)}}
+ const ks=boxesFor(count);let x=X0,y=y0+24;
  ks.forEach(k=>{const w=k===PER?BW:Math.max(30,BW*k/PER);if(x+w>W-X0){x=X0;y+=BH+GAP+4}
-  boxes.push({x,y,w,k});const cols=k===PER?3:Math.ceil(k/2);
+  boxes.push({x,y,w,k,h:BH});const cols=k===PER?3:Math.ceil(k/2);
   for(let i=0;i<k;i++){const c=i%cols,r=Math.floor(i/cols);slots.push([x+w*(c+.5)/cols,y+19+r*32])}
   x+=w+GAP});
  const h=(boxes.length?boxes[boxes.length-1].y+BH:y0+24+BH)-y0+12;return{boxes,slots,h:Math.max(h,ROWH)}}
 
 function plan(){const R=S.rx,a=S.va*PER,b=S.vb*PER,[ca,cb,cp]=R.c;
  const n=Math.min(Math.floor(a/ca),Math.floor(b/cb));return{a,b,n,p:cp*n,la:a-ca*n,lb:b-cb*n}}
-
 function layout(){const P=plan();let y=8;const L={};
  L.A=section(y,P.a);L.A.y0=y;y+=L.A.h;L.B=section(y,P.b);L.B.y0=y;y+=L.B.h+26;L.arrowY=y-18;
  L.P=section(y,P.p);L.P.y0=y;y+=L.P.h;
@@ -118,71 +129,86 @@ function layout(){const P=plan();let y=8;const L={};
 
 function label(g,y,txt,sub){const t=mk('text',{x:W-X0,y:y+15,'text-anchor':'start','font-size':15,'font-weight':800,fill:'#14203B',direction:'rtl','font-family':'Tajawal, sans-serif'},g);t.textContent=txt;
  if(sub){const s=mk('text',{x:X0,y:y+15,'text-anchor':'start','font-size':14,'font-weight':800,fill:'#5B6A86','font-family':'Tajawal, sans-serif'},g);s.textContent=sub}}
-function drawBoxes(g,sec,cls){sec.boxes.forEach(b=>{mk('rect',{x:b.x,y:b.y,width:b.w,height:BH,rx:10,fill:cls==='left'?'#FFF7EA':'#F3F7FD',stroke:cls==='left'?'#F2A73B':'#9DB3D6','stroke-width':2,'stroke-dasharray':cls==='left'?'6 4':''},g);
- const t=mk('text',{x:b.x+b.w-6,y:b.y+BH-5,'text-anchor':'end','font-size':11,'font-weight':800,fill:'#7D8BA6','font-family':'Tajawal, sans-serif'},g);t.textContent=fmt(b.k/PER)})}
-function atomEl(g,el,x,y){const a=AT[el];return mk('circle',{cx:x,cy:y,r:a.r,fill:a.f,stroke:a.s,'stroke-width':1.6},g)}
+function drawBoxes(g,sec,cls){sec.boxes.forEach(b=>{if(!b.w)return;mk('rect',{x:b.x,y:b.y,width:b.w,height:b.h,rx:12,fill:cls==='left'?'#FFF7EA':'#F3F7FD',stroke:cls==='left'?'#F2A73B':'#9DB3D6','stroke-width':2,'stroke-dasharray':cls==='left'?'6 4':''},g);
+ if(!b.cont){const t=mk('text',{x:b.x+b.w-6,y:b.y+BH-5,'text-anchor':'end','font-size':11,'font-weight':800,fill:'#7D8BA6','font-family':'Tajawal, sans-serif'},g);t.textContent=fmt(b.k/PER)}})}
+function atomEl(g,el,x,y){const a=AT[el],gg=mk('g',{transform:`translate(${x} ${y})`},g);mk('circle',{cx:0,cy:0,r:a.r*SC,fill:a.f,stroke:a.s,'stroke-width':1.6},gg);
+ if(COUNT){const t=mk('text',{x:0,y:1,'text-anchor':'middle','dominant-baseline':'central','font-size':el.length>1?11:13,'font-weight':900,fill:a.t,'font-family':'Tajawal, sans-serif'},gg);t.textContent=el}
+ return gg}
 
-let atoms=[];// {el,fx,fy,tx,ty,node}
+let atoms=[];
 function render(after){
  const L=layout(),P=L.plan,R=S.rx,g=document.getElementById('cv');g.innerHTML='';g.setAttribute('viewBox',`0 0 ${W} ${L.H}`);
  const sA=MOL[R.A].f,sB=MOL[R.B].f,sP=MOL[R.P].f;
- label(g,L.A.y0,`${R.an}`,`${sA} · ${fmt(S.va)}`);drawBoxes(g,L.A);
- label(g,L.B.y0,`${R.bn}`,`${sB} · ${fmt(S.vb)}`);drawBoxes(g,L.B);
- // arrow
+ label(g,L.A.y0,R.an,`${sA} · ${qty(P.a)}`);drawBoxes(g,L.A);
+ label(g,L.B.y0,R.bn,`${sB} · ${qty(P.b)}`);drawBoxes(g,L.B);
  mk('path',{d:`M${W/2} ${L.arrowY-14} v20 m-9 -9 l9 9 l9 -9`,stroke:'#1A8F83','stroke-width':4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},g);
  const pg=mk('g',{id:'pg',opacity:after?1:0},g);
- label(pg,L.P.y0,`${R.pn} (ناتج)`,`${sP} · ${fmt(P.p/PER)}`);drawBoxes(pg,L.P);
- if(P.la+P.lb){label(pg,L.L.y0,'غاز لم يتفاعل',`${P.la?MOL[R.A].f:MOL[R.B].f} · ${fmt((P.la+P.lb)/PER)}`);drawBoxes(pg,L.L,'left')}
+ label(pg,L.P.y0,`${R.pn} (ناتج)`,`${sP} · ${qty(P.p)}`);drawBoxes(pg,L.P);
+ if(P.la+P.lb){label(pg,L.L.y0,COUNT?'لم يتفاعل':'غاز لم يتفاعل',`${P.la?MOL[R.A].f:MOL[R.B].f} · ${qty(P.la+P.lb)}`);drawBoxes(pg,L.L,'left')}
  if(!after){const t=mk('text',{x:W/2,y:L.P.y0+50,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#9AA6BC',direction:'rtl','font-family':'Tajawal, sans-serif',id:'ph'},g);t.textContent='اضغط «تفاعل» لترى النواتج'}
- // build atoms: reactant molecules
  const molsA=L.A.slots.map(([x,y])=>({k:R.A,x,y})),molsB=L.B.slots.map(([x,y])=>({k:R.B,x,y}));
- atoms=[];const ag=mk('g',{},g);
- const add=(m,tx,ty,tmplTo)=>{} ;
- // assign destinations
- const [ca,cb,cp]=R.c;let ia=0,ib=0,ip=0;
+ atoms=[];const ag=mk('g',{},g);const [ca,cb,cp]=R.c;let ia=0,ib=0,ip=0;
  for(let e=0;e<P.n;e++){const pool={};
-  const take=(list,idx,cnt)=>{for(let q=0;q<cnt;q++){const m=list[idx+q];MOL[m.k].a.forEach(([el,dx,dy])=>{(pool[el]=pool[el]||[]).push({el,fx:m.x+dx,fy:m.y+dy})})}};
+  const take=(list,idx,cnt)=>{for(let q=0;q<cnt;q++){const m=list[idx+q];MOL[m.k].a.forEach(([el,dx,dy])=>{(pool[el]=pool[el]||[]).push({el,fx:m.x+dx*SC,fy:m.y+dy*SC})})}};
   take(molsA,ia,ca);take(molsB,ib,cb);ia+=ca;ib+=cb;
-  for(let q=0;q<cp;q++){const [px,py]=L.P.slots[ip++];MOL[R.P].a.forEach(([el,dx,dy])=>{const at=pool[el].shift();at.tx=px+dx;at.ty=py+dy;atoms.push(at)})}}
- let il=0;const leftMove=(list,from)=>{for(let q=from;q<list.length;q++){const m=list[q];const[lx,ly]=L.L.slots[il++];MOL[m.k].a.forEach(([el,dx,dy])=>atoms.push({el,fx:m.x+dx,fy:m.y+dy,tx:lx+dx,ty:ly+dy}))}};
+  for(let q=0;q<cp;q++){const [px,py]=L.P.slots[ip++];MOL[R.P].a.forEach(([el,dx,dy])=>{const a=pool[el].shift();a.tx=px+dx*SC;a.ty=py+dy*SC;atoms.push(a)})}}
+ let il=0;const leftMove=(list,from)=>{for(let q=from;q<list.length;q++){const m=list[q];const[lx,ly]=L.L.slots[il++];MOL[m.k].a.forEach(([el,dx,dy])=>atoms.push({el,fx:m.x+dx*SC,fy:m.y+dy*SC,tx:lx+dx*SC,ty:ly+dy*SC}))}};
  leftMove(molsA,ia);leftMove(molsB,ib);
  atoms.forEach(a=>{a.node=atomEl(ag,a.el,after?a.tx:a.fx,after?a.ty:a.fy)});
  return L}
 
 function animate(){if(S.anim||S.done)return;S.anim=true;setBtns();const L=render(false);
  const ph=document.getElementById('ph');if(ph)ph.remove();const pg=document.getElementById('pg');
- const mx=W/2,my=L.arrowY;const t0=performance.now(),D=1700;
- atoms.forEach((a,i)=>{a.cx=(a.fx+a.tx)/2*.5+mx*.5+(Math.random()-.5)*60;a.cy=(a.fy+a.ty)/2*.5+my*.5+(Math.random()-.5)*30;a.d=Math.random()*250});
+ const mx=W/2,my=L.arrowY;const t0=performance.now(),D=COUNT?2000:1700;
+ atoms.forEach(a=>{a.cx=(a.fx+a.tx)/2*.5+mx*.5+(Math.random()-.5)*60;a.cy=(a.fy+a.ty)/2*.5+my*.5+(Math.random()-.5)*30;a.d=Math.random()*250});
  function f(now){let all=true;const pgO=Math.min(1,Math.max(0,(now-t0-700)/600));pg.setAttribute('opacity',pgO);
   atoms.forEach(a=>{let t=(now-t0-a.d)/D;if(t<1)all=false;t=Math.max(0,Math.min(1,t));const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,u=1-e;
-   const x=u*u*a.fx+2*u*e*a.cx+e*e*a.tx,y=u*u*a.fy+2*u*e*a.cy+e*e*a.ty;a.node.setAttribute('cx',x);a.node.setAttribute('cy',y)});
+   const x=u*u*a.fx+2*u*e*a.cx+e*e*a.tx,y=u*u*a.fy+2*u*e*a.cy+e*e*a.ty;a.node.setAttribute('transform',`translate(${x} ${y})`)});
   if(!all||pgO<1)requestAnimationFrame(f);else{S.anim=false;S.done=true;result();setBtns()}}
  requestAnimationFrame(f)}
 
-function result(){const P=plan(),R=S.rx,vp=P.p/PER,vl=(P.la+P.lb)/PER;const leftName=P.la?R.an:R.bn,leftF=P.la?MOL[R.A].f:MOL[R.B].f;
- let t=`تفاعل <b class="ltr">${fmt(P.n*R.c[0]/PER)}</b> من ${R.an} مع <b class="ltr">${fmt(P.n*R.c[1]/PER)}</b> من ${R.bn}، فتكوّن <b class="ltr">${fmt(vp)}</b> من ${R.pn}.`;
- t+=vl?` وبقي <b class="ltr">${fmt(vl)}</b> من ${leftName} <span class="ltr">${leftF}</span> دون تفاعل.`:' <b style="color:#1E9E6A">ولم يتبقَّ أي غاز دون تفاعل ✓</b>';
- t+=`<br>مجموع حجوم المتفاعلات <b class="ltr">${fmt(S.va+S.vb)}</b>، وحجم الغازات بعد التفاعل <b class="ltr">${fmt(vp+vl)}</b>.`;
+function atomCount(list){const c={};list.forEach(([k,n])=>MOL[k].a.forEach(([el])=>c[el]=(c[el]||0)+n));return c}
+function result(){const P=plan(),R=S.rx;const leftName=P.la?R.an:R.bn,leftF=P.la?MOL[R.A].f:MOL[R.B].f;let t;
+ if(COUNT){
+  t=`تفاعل ${mt(P.n*R.c[0])} من ${R.an} <span class="ltr">${MOL[R.A].f}</span> مع ${mt(P.n*R.c[1])} من ${R.bn} <span class="ltr">${MOL[R.B].f}</span>، فتكوّن <b>${mt(P.p)}</b> من ${R.pn} <span class="ltr">${MOL[R.P].f}</span>.`;
+  t+=(P.la+P.lb)?` وبقي ${mt(P.la+P.lb)} من ${leftName} دون تفاعل.`:' <b style="color:#1E9E6A">ولم يتبقَّ شيء دون تفاعل ✓</b>';
+  const b4=atomCount([[R.A,P.a],[R.B,P.b]]),af=atomCount([[R.P,P.p],[R.A,P.la],[R.B,P.lb]]);
+  t+=`<br>عدد الجزيئات: قبل التفاعل <b>${P.a+P.b}</b>، وبعده <b>${P.p+P.la+P.lb}</b>.<br>عدد الذرات: `+Object.keys(b4).map(el=>`<span class="ltr">${el}</span> قبل <b>${b4[el]}</b> وبعد <b>${af[el]||0}</b>`).join('، ')+(Object.keys(b4).every(el=>b4[el]===af[el])?' <b style="color:#1E9E6A">✓</b>':'');
+ }else{
+  const vp=P.p/PER,vl=(P.la+P.lb)/PER;
+  t=`تفاعل <b class="ltr">${fmt(P.n*R.c[0]/PER)}</b> من ${R.an} مع <b class="ltr">${fmt(P.n*R.c[1]/PER)}</b> من ${R.bn}، فتكوّن <b class="ltr">${fmt(vp)}</b> من ${R.pn}.`;
+  t+=vl?` وبقي <b class="ltr">${fmt(vl)}</b> من ${leftName} <span class="ltr">${leftF}</span> دون تفاعل.`:' <b style="color:#1E9E6A">ولم يتبقَّ أي غاز دون تفاعل ✓</b>';
+  t+=`<br>مجموع حجوم المتفاعلات <b class="ltr">${fmt(S.va+S.vb)}</b>، وحجم الغازات بعد التفاعل <b class="ltr">${fmt(vp+vl)}</b>.`}
  document.getElementById('msg').innerHTML=t;
- const key=R.id;(S.log[key]=S.log[key]||[]);const row=[S.va,S.vb,vp,vl?`${fmt(vl)} ${leftF}`:'لا شيء'];
+ const key=R.id;(S.log[key]=S.log[key]||[]);const lv=P.la+P.lb;
+ const row=[S.va,S.vb,COUNT?P.p:P.p/PER,lv?`${COUNT?lv:fmt(lv/PER)} ${leftF}`:'لا شيء'];
  if(!S.log[key].some(r=>r[0]===row[0]&&r[1]===row[1]))S.log[key].push(row);table()}
-function table(){const R=S.rx,rows=S.log[R.id]||[];const el=document.getElementById('tbl');
+function table(){const R=S.rx,rows=S.log[R.id]||[];const el=document.getElementById('tbl');const u=COUNT?'جزيئات':'L';
  if(!rows.length){el.innerHTML='<p class="note empty">لم تُسجَّل محاولات بعد.</p>';return}
- el.innerHTML=`<table><tr><th>${MOL[R.A].f} (L)</th><th>${MOL[R.B].f} (L)</th><th>${MOL[R.P].f} الناتج (L)</th><th>لم يتفاعل</th></tr>`+
+ el.innerHTML=`<table><tr><th>${MOL[R.A].f} (${u})</th><th>${MOL[R.B].f} (${u})</th><th>${MOL[R.P].f} الناتج (${u})</th><th>لم يتفاعل</th></tr>`+
   rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${Math.round(r[2]*100)/100}</td><td class="${r[3]==='لا شيء'?'z':''}"><span class="ltr">${r[3]}</span></td></tr>`).join('')+'</table>'}
 
 function eq(){const R=S.rx,c=R.c;const co=i=>`<span class="co">${S.showC?(c[i]===1?'':c[i]):'?'}</span>`;
  document.getElementById('eq').innerHTML=`${co(0)}${MOL[R.A].f} + ${co(1)}${MOL[R.B].f} → ${co(2)}${MOL[R.P].f}`;
- document.getElementById('coef').textContent=S.showC?'إخفاء المعاملات':'إظهار المعاملات'}
+ document.getElementById('coef').textContent=S.showC?'إخفاء المعاملات':'إظهار المعاملات';
+ const els=[...new Set([R.A,R.B].flatMap(k=>MOL[k].a.map(x=>x[0])))];
+ document.getElementById('legend').innerHTML='الذرات: '+els.map(e=>`<span><i style="background:${AT[e].f};border-color:${AT[e].s}"></i>${AT[e].n} <span class="ltr">${e}</span></span>`).join('')}
 function ctrls(){const R=S.rx,c=document.getElementById('ctrls');c.innerHTML='';
  [['va',R.an,MOL[R.A].f],['vb',R.bn,MOL[R.B].f]].forEach(([k,n,f])=>{const d=document.createElement('div');d.className='ctrl';
-  d.innerHTML=`<span class="nm">${n} <span class="ltr">${f}</span></span><span class="step"><button aria-label="زيادة">+</button><b>${S[k]} L</b><button aria-label="إنقاص">−</button></span>`;
+  d.innerHTML=`<span class="nm">${n} <span class="ltr">${f}</span></span><span class="step"><button aria-label="زيادة">+</button><b>${S[k]}${COUNT?'':' L'}</b><button aria-label="إنقاص">−</button></span>`;
   const [plus,minus]=d.querySelectorAll('button');plus.onclick=()=>{if(S.anim)return;S[k]=Math.min(VMAX,S[k]+1);reset()};minus.onclick=()=>{if(S.anim)return;S[k]=Math.max(1,S[k]-1);reset()};c.appendChild(d)})}
 function setBtns(){document.getElementById('react').disabled=S.anim||S.done}
 function reset(){S.done=false;ctrls();render(false);setBtns();
- document.getElementById('msg').innerHTML=`اضبط حجم ${S.rx.an} وحجم ${S.rx.bn}، ثم اضغط <b>«تفاعل»</b>. حاول أن تجد الحجوم التي لا يتبقى معها أي غاز دون تفاعل.`}
+ document.getElementById('msg').innerHTML=COUNT?`اضبط عدد جزيئات ${S.rx.an} و${S.rx.bn}، ثم اضغط <b>«تفاعل»</b> وراقب الذرات. عُدّ الذرات من كل نوع قبل التفاعل وبعده.`:`اضبط حجم ${S.rx.an} وحجم ${S.rx.bn}، ثم اضغط <b>«تفاعل»</b>. حاول أن تجد الحجوم التي لا يتبقى معها أي غاز دون تفاعل.`}
 function rxChips(){const r=document.getElementById('rx');r.innerHTML='';RX.forEach(R=>{const b=document.createElement('button');b.className='chip'+(S.rx===R?' on':'');b.textContent=R.name;
- b.onclick=()=>{if(S.anim)return;S.rx=R;S.va=R.id==='n'?1:2;S.vb=R.id==='n'?1:1;S.showC=false;rxChips();eq();table();reset()};r.appendChild(b)})}
+ b.onclick=()=>{if(S.anim)return;S.rx=R;[S.va,S.vb]=DEF[R.id];S.showC=false;rxChips();eq();table();reset()};r.appendChild(b)})}
+if(COUNT){document.title='إعادة ترتيب الذرات · الكيمياء التفاعلية';
+ document.getElementById('kick').textContent='كيمياء ⁦2-1⁩ · الفصل 5 · ⁦5-4⁩ حسابات المعادلات الكيميائية';
+ document.getElementById('h1').textContent='إعادة ترتيب الذرات';
+ document.getElementById('sub').textContent='اختر عدد جزيئات كل متفاعل، ثم شاهد الذرات تنفصل وتعيد ترتيب نفسها في جزيئات جديدة. هل يتغير عدد الذرات؟';
+ document.getElementById('h2b').textContent='2 · عدد جزيئات المتفاعلات';document.getElementById('unit').textContent='بالجزيئات';
+ document.getElementById('foot1').textContent='قانون حفظ الكتلة: الذرات لا تفنى ولا تُستحدث في التفاعل الكيميائي، بل يُعاد ترتيبها.';
+ document.getElementById('note').innerHTML='كل كرة ذرة، والحرف داخلها رمز العنصر؛ والذرات المتلاصقة جزيء واحد.'}
 document.getElementById('react').onclick=animate;
 document.getElementById('again').onclick=()=>{if(!S.anim)reset()};
 document.getElementById('coef').onclick=()=>{S.showC=!S.showC;eq()};
