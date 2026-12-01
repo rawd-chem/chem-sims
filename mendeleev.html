@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>على خطى مندليف · ترتيب بطاقات العناصر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C38;--navy2:#1B2B52;--teal:#39C2B2;--teal-d:#1A8F83;--mint:#7FE3D6;--ink:#14203B;--muted:#5B6A86;--line:#DCE5F0;--bench:#F4F7FB;--amber:#F2A73B;--amber-d:#B7791F;--ok:#1E9E6A;--bad:#D64545}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bench);color:var(--ink);font-family:Tajawal,system-ui,sans-serif}
+button{font-family:inherit}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 22px 16px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -60px -90px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(57,194,178,.35),transparent 70%)}
+.hwrap{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:relative;z-index:1}
+.kicker{color:var(--mint);font-weight:700;font-size:14px}
+h1{margin:2px 0 4px;font-size:clamp(22px,3.2vw,32px);font-weight:900}
+.sub{color:#C9D7E8;font-size:15px;margin:0}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px 6px 14px;font-size:14px}
+.step b{width:24px;height:24px;border-radius:50%;background:var(--teal-d);display:grid;place-items:center;font-size:13px}
+.step.done b{background:var(--amber)}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(15,28,56,.06)}
+.ctitle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ctitle h2{margin:0;font-size:17px;font-weight:800}
+.hint{color:var(--muted);font-size:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--teal)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:#3a2600}
+.btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* board */
+.bwrap{overflow-x:auto;padding:12px 12px 14px;direction:ltr}
+.board{direction:ltr;display:grid;grid-template-columns:62px repeat(8,minmax(78px,1fr));gap:6px;min-width:720px}
+.colh{border-radius:10px;padding:6px 4px;text-align:center;font-size:12.5px;font-weight:800;line-height:1.35;direction:rtl;color:#fff;min-height:52px;display:flex;align-items:center;justify-content:center}
+.colh.hid{background:#E9EDF5!important;color:#9AA6BC}
+.rowh{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--muted);direction:rtl;text-align:center;line-height:1.3}
+.slot{height:86px;border:2px dashed #C9D2E2;border-radius:12px;background:#FAFBFD;position:relative;cursor:pointer;transition:.12s}
+.slot.off{border:0;background:transparent;cursor:default}
+.slot.target{border-color:var(--teal);background:#EAF8F6}
+.slot.ok{border:2.5px solid var(--ok);background:#E9F7F0}
+.slot.bad{border:2.5px solid var(--bad);background:#FDEDED}
+.slot .el{position:absolute;inset:3px}
+.corner{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff}
+.slot.ok .corner{background:var(--ok)} .slot.bad .corner{background:var(--bad)}
+/* element card */
+.el{border-radius:10px;border:2px solid var(--c);background:#fff;padding:4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:grab;user-select:none;touch-action:none;position:relative}
+.el .sym{font-size:24px;font-weight:900;direction:ltr;line-height:1.05}
+.el .nm{font-size:12.5px;font-weight:800}
+.el .w{font-size:12px;font-weight:800;color:var(--muted);direction:ltr}
+.el .pr{font-size:11px;font-weight:800;color:#fff;background:var(--c);border-radius:6px;padding:1px 6px;direction:rtl;white-space:nowrap}
+.el .z{position:absolute;top:2px;right:5px;font-size:11px;font-weight:900;color:var(--amber-d);direction:ltr}
+.el .fire{position:absolute;top:1px;left:4px;font-size:13px;line-height:1}
+.el .fire i{display:none}
+.tray .el .fire{position:static;font-size:11px;font-weight:800;color:#B33A1F}
+.tray .el .fire i{display:inline;font-style:normal}
+.tray .el{height:120px}
+.el.sel{box-shadow:0 0 0 4px rgba(242,167,59,.55)}
+.slot .el .nm{display:none}
+.slot .el .sym{font-size:22px}
+.slot .el .pr{font-size:10px;padding:0 4px}
+/* tray */
+.tray{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 14px;min-height:120px;align-content:flex-start}
+.tray .el{width:100px}
+.tray.empty::after{content:"كل البطاقات على اللوحة. اضغط «تحقّق».";color:var(--muted);font-size:15px;padding:10px}
+.ghost{position:fixed;pointer-events:none;z-index:50;width:96px;height:108px;opacity:.92;transform:translate(-50%,-60%) rotate(-3deg);box-shadow:0 10px 30px rgba(15,28,56,.3)}
+/* status */
+.status{padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.score{font-size:18px;font-weight:900}
+.score b{direction:ltr;unicode-bidi:isolate}
+.msg{font-size:15px;color:var(--muted);flex:1;min-width:220px;line-height:1.7}
+.disc{display:none;padding:14px 16px;border-top:1px solid var(--line);background:linear-gradient(180deg,#FFF8EA,#fff);border-radius:0 0 18px 18px}
+.disc h3{margin:0 0 6px;font-size:17px;font-weight:900;color:var(--amber-d)}
+.disc p{margin:4px 0;font-size:15.5px;line-height:1.8}
+.disc b{direction:ltr;unicode-bidi:isolate}
+@media (max-width:700px){
+ .traycard{position:sticky;bottom:0;z-index:20;box-shadow:0 -8px 24px rgba(15,28,56,.18)}
+ .traycard .ctitle{padding:8px 12px}
+ .tray{flex-wrap:nowrap;overflow-x:auto;min-height:0;padding:8px 10px 10px}
+ .tray .el{flex:none;width:92px;height:112px}
+ .board{grid-template-columns:44px repeat(8,64px);min-width:0}
+ .slot{height:76px}
+ .colh{font-size:11px;min-height:58px}
+ .how{font-size:13.5px}
+}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:13px}
+.how{padding:10px 16px 14px;color:var(--muted);font-size:14.5px;line-height:1.8;margin:0}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div>
+    <div class="kicker">كيمياء ⁦2-1⁩ · الفصل 2 · ⁦2-1⁩ تطور الجدول الدوري الحديث</div>
+    <h1>على خطى مندليف: ترتيب البطاقات</h1>
+    <p class="sub">رتّب بطاقات العناصر حسب الكتلة، وضع المتشابهة في خواصها في عمود واحد، كما فعل مندليف عام 1869م.</p>
+  </div>
+  <div class="steps">
+    <div class="step" id="st1"><b>1</b>ترتيب الصينية حسب الكتلة</div>
+    <div class="step" id="st2"><b>2</b>وضع البطاقات في الأعمدة</div>
+    <div class="step" id="st3"><b>3</b>التحقق</div>
+    <div class="step" id="st4"><b>4</b>لغز الأرجون والبوتاسيوم</div>
+  </div>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="ctitle"><h2>لوحة مندليف</h2>
+      <div class="tools">
+        <button class="btn" id="hideH">إخفاء رؤوس الأعمدة (تحدٍّ)</button>
+        <button class="btn main" id="check">تحقّق ✓</button>
+      </div>
+    </div>
+    <p class="how">اضغط بطاقة من الصينية ثم اضغط الخانة المناسبة، أو اسحبها إليها. كل عمود لخاصية واحدة، والصفوف من الأخف (أعلى) إلى الأثقل (أسفل). لإرجاع بطاقة: اضغطها مرتين.</p>
+    <div class="bwrap"><div class="board" id="board"></div></div>
+    <div class="status">
+      <div class="score" id="score">على اللوحة: <b>0</b> من 20</div>
+      <div class="msg" id="msg">ابدأ بترتيب الصينية حسب الكتلة، ثم ضع البطاقات.</div>
+    </div>
+    <div class="disc" id="disc"></div>
+  </section>
+
+  <section class="card traycard">
+    <div class="ctitle"><h2>صينية البطاقات</h2>
+      <div class="tools"><button class="btn" id="sort">ترتيب حسب الكتلة ↑</button><button class="btn" id="shuffle">خلط</button></div>
+    </div>
+    <div class="tray" id="tray"></div>
+  </section>
+</main>
+<div class="foot"><span>الكتل الذرية والخواص كما في بطاقات نشاط مندليف (نسبة اتحاد العنصر مع الكلور أو الهيدروجين).</span><span>محاكاة من تصميم دليل «الكيمياء التفاعلية» · أ. عبير حمود الخماش <button class="btn" id="reset">إعادة البدء</button></span></div>
+
+<script>
+const COLS=[
+ {t:'يتحد مع الكلور 1:1',c:'#E0533D'},
+ {t:'يتحد مع الكلور 1:2',c:'#E88A2E'},
+ {t:'يتحد مع الكلور 1:3',c:'#B98A12'},
+ {t:'يتحد مع الهيدروجين 1:4',c:'#4E9A3A'},
+ {t:'يتحد مع الهيدروجين 1:3',c:'#1A8F83'},
+ {t:'يتحد مع الهيدروجين 1:2',c:'#2F80ED'},
+ {t:'يتحد مع الهيدروجين 1:1',c:'#7B5CD6'},
+ {t:'لا يتفاعل',c:'#5B6A86'}];
+// r = الصف الصحيح، c = العمود الصحيح
+const EL=[
+ {s:'H', n:'الهيدروجين',w:1.008,z:1, r:0,c:0},
+ {s:'He',n:'الهيليوم',  w:4.00, z:2, r:0,c:7},
+ {s:'Li',n:'الليثيوم',  w:6.94, z:3, r:1,c:0,f:1},
+ {s:'Be',n:'البيريليوم',w:9.01, z:4, r:1,c:1},
+ {s:'B', n:'البورون',   w:10.81,z:5, r:1,c:2},
+ {s:'C', n:'الكربون',   w:12.01,z:6, r:1,c:3},
+ {s:'N', n:'النيتروجين',w:14.01,z:7, r:1,c:4},
+ {s:'O', n:'الأكسجين',  w:16.00,z:8, r:1,c:5},
+ {s:'F', n:'الفلور',    w:19.00,z:9, r:1,c:6},
+ {s:'Ne',n:'النيون',    w:20.18,z:10,r:1,c:7},
+ {s:'Na',n:'الصوديوم',  w:22.99,z:11,r:2,c:0,f:1},
+ {s:'Mg',n:'الماغنسيوم',w:24.31,z:12,r:2,c:1},
+ {s:'Al',n:'الألومنيوم',w:26.98,z:13,r:2,c:2},
+ {s:'Si',n:'السيليكون', w:28.09,z:14,r:2,c:3},
+ {s:'P', n:'الفوسفور',  w:30.97,z:15,r:2,c:4},
+ {s:'S', n:'الكبريت',   w:32.06,z:16,r:2,c:5},
+ {s:'Cl',n:'الكلور',    w:35.45,z:17,r:2,c:6},
+ {s:'Ar',n:'الأرجون',   w:39.95,z:18,r:2,c:7},
+ {s:'K', n:'البوتاسيوم',w:39.10,z:19,r:3,c:0,f:1},
+ {s:'Ca',n:'الكالسيوم', w:40.08,z:20,r:3,c:1}];
+const ROWS=4;
+const active=(r,c)=>EL.some(e=>e.r===r&&e.c===c);
+const S={place:{},sel:null,order:[],checked:false,hideH:false,showZ:false,sorted:false};
+const $=q=>document.querySelector(q);
+const bySym=s=>EL.find(e=>e.s===s);
+const key=(r,c)=>r+'-'+c;
+const slotOf=sym=>Object.keys(S.place).find(k=>S.place[k]===sym);
+
+function cardHTML(e){
+  const col=COLS[e.c];
+  return `<div class="el ${S.sel===e.s?'sel':''}" data-s="${e.s}" style="--c:${col.c}">${S.showZ?`<span class="z">${e.z}</span>`:''}
+    <span class="sym">${e.s}</span><span class="nm">${e.n}</span><span class="w">${e.w.toFixed(e.w<2?3:2)}</span>
+    <span class="pr">${col.t.replace('يتحد مع ','مع ')}</span>${e.f?'<span class="fire" title="يشتعل على الماء">🔥<i>يشتعل على الماء</i></span>':''}</div>`;
+}
+function renderBoard(){
+  let h='<div></div>';
+  COLS.forEach(c=>h+=`<div class="colh ${S.hideH?'hid':''}" style="background:${c.c}">${S.hideH?'؟':c.t}</div>`);
+  for(let r=0;r<ROWS;r++){
+    h+=`<div class="rowh">الصف ${r+1}<span style="font-weight:500">${r===0?'الأخف':(r===ROWS-1?'الأثقل':'')}</span></div>`;
+    for(let c=0;c<8;c++){
+      if(!active(r,c)){h+='<div class="slot off"></div>';continue;}
+      const sym=S.place[key(r,c)], e=sym&&bySym(sym);
+      let st='';
+      if(S.checked&&e) st=(e.r===r&&e.c===c)?'ok':'bad';
+      h+=`<div class="slot ${st}" data-k="${key(r,c)}">${e?cardHTML(e):''}${st?`<span class="corner">${st==='ok'?'✓':'✗'}</span>`:''}</div>`;
+    }
+  }
+  $('#board').innerHTML=h;
+}
+function renderTray(){
+  const left=S.order.filter(s=>!slotOf(s));
+  const t=$('#tray'); t.innerHTML=left.map(s=>cardHTML(bySym(s))).join('');
+  t.classList.toggle('empty',!left.length);
+}
+function renderStatus(){
+  const n=Object.keys(S.place).length;
+  const ok=Object.entries(S.place).filter(([k,s])=>{const e=bySym(s);return key(e.r,e.c)===k;}).length;
+  $('#score').innerHTML=S.checked?`صحيح: <b>${ok}</b> من 20`:`على اللوحة: <b>${n}</b> من 20`;
+  $('#st2').classList.toggle('done',n===20);
+  const done=S.checked&&ok===20;
+  $('#st3').classList.toggle('done',S.checked);
+  if(!S.checked) $('#msg').textContent=n<20?(S.sel?'اضغط الخانة المناسبة لوضع البطاقة المختارة.':'اختر بطاقة من الصينية: اقرأ خاصيتها (الشريط الملون) وكتلتها.'):'اكتملت اللوحة. اضغط «تحقّق» لمعرفة الصحيح.';
+  else if(!done) $('#msg').textContent=`البطاقات ذات الإطار الأحمر في غير مكانها. انقلها، ثم اضغط «تحقّق» مرة أخرى. تلميح: الخاصية تحدد العمود، والكتلة تحدد الصف.`;
+  else $('#msg').textContent='أحسنت! اكتمل جدول مندليف. اقرأ لغز الأرجون والبوتاسيوم أدناه.';
+  const d=$('#disc');
+  if(done){
+    $('#st4').classList.add('done');
+    d.style.display='block';
+    d.innerHTML=`<h3>لغز الأرجون والبوتاسيوم</h3>
+      <p>كتلة الأرجون <b>39.95</b> أكبر من كتلة البوتاسيوم <b>39.10</b>، ومع ذلك وُضع الأرجون <u>قبل</u> البوتاسيوم؛ فلو رُتّبا بالكتلة فقط لوقع البوتاسيوم مع الغازات النبيلة والأرجون مع الفلزات القلوية!</p>
+      <p>الحل في الجدول الحديث: الترتيب حسب <b>العدد الذري</b>، لا الكتلة. الأرجون عدده الذري <b>18</b> والبوتاسيوم <b>19</b>.</p>
+      <p><button class="btn on" id="zbtn">${S.showZ?'إخفاء العدد الذري':'إظهار العدد الذري على البطاقات'}</button></p>`;
+    $('#zbtn').onclick=()=>{S.showZ=!S.showZ;renderAll();};
+  } else d.style.display='none';
+}
+function renderAll(){renderBoard();renderTray();renderStatus();bind();}
+
+function placeAt(sym,k){
+  const cur=slotOf(sym); if(cur) delete S.place[cur];
+  S.place[k]=sym; S.sel=null; S.checked=false; renderAll();
+}
+function toTray(sym){const k=slotOf(sym); if(k) delete S.place[k]; S.sel=null; S.checked=false; renderAll();}
+
+// النقر والسحب
+let drag=null;
+function bind(){
+  document.querySelectorAll('.el').forEach(el=>{
+    el.onpointerdown=ev=>{
+      ev.preventDefault();
+      drag={sym:el.dataset.s,x:ev.clientX,y:ev.clientY,moved:false,ghost:null,pid:ev.pointerId};
+    };
+    el.ondblclick=()=>{if(slotOf(el.dataset.s)) toTray(el.dataset.s);};
+  });
+  document.querySelectorAll('.slot:not(.off)').forEach(sl=>{
+    sl.onclick=ev=>{
+      if(ev.target.closest('.el')) return;
+      if(S.sel) placeAt(S.sel,sl.dataset.k);
+    };
+  });
+}
+let lastTap={s:null,t:0};
+window.addEventListener('pointermove',ev=>{
+  if(!drag) return;
+  if(!drag.moved&&Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y)>8){
+    drag.moved=true;
+    const g=document.createElement('div'); g.className='ghost'; g.innerHTML=cardHTML(bySym(drag.sym)); g.firstChild.style.width='100%';g.firstChild.style.height='100%';
+    document.body.appendChild(g); drag.ghost=g;
+  }
+  if(drag.moved){
+    drag.ghost.style.left=ev.clientX+'px'; drag.ghost.style.top=ev.clientY+'px';
+    document.querySelectorAll('.slot.target').forEach(s=>s.classList.remove('target'));
+    const t=document.elementFromPoint(ev.clientX,ev.clientY); const sl=t&&t.closest('.slot:not(.off)');
+    if(sl) sl.classList.add('target');
+  }
+});
+window.addEventListener('pointerup',ev=>{
+  if(!drag) return;
+  const d=drag; drag=null;
+  if(d.moved){
+    d.ghost.remove();
+    const t=document.elementFromPoint(ev.clientX,ev.clientY);
+    const sl=t&&t.closest('.slot:not(.off)'), tr=t&&t.closest('#tray');
+    if(sl) placeAt(d.sym,sl.dataset.k);
+    else if(tr) toTray(d.sym);
+    else renderAll();
+    return;
+  }
+  // نقرة: نقرتان سريعتان على بطاقة في اللوحة تعيدها إلى الصينية
+  const now=Date.now();
+  if(lastTap.s===d.sym&&now-lastTap.t<350&&slotOf(d.sym)){lastTap={s:null,t:0};toTray(d.sym);return;}
+  lastTap={s:d.sym,t:now};
+  const tgt=document.elementFromPoint(ev.clientX,ev.clientY); const sl=tgt&&tgt.closest('.slot:not(.off)');
+  if(S.sel&&S.sel!==d.sym&&sl){placeAt(S.sel,sl.dataset.k);return;} // وضع المختارة مكان بطاقة أخرى (تبديل)
+  S.sel=(S.sel===d.sym)?null:d.sym; renderAll();
+});
+
+function shuffle(){S.order=EL.map(e=>e.s).sort(()=>Math.random()-.5);S.sorted=false;$('#st1').classList.remove('done');renderAll();}
+$('#shuffle').onclick=shuffle;
+$('#sort').onclick=()=>{S.order=[...EL].sort((a,b)=>a.w-b.w).map(e=>e.s);S.sorted=true;$('#st1').classList.add('done');renderAll();};
+$('#check').onclick=()=>{S.checked=true;S.sel=null;renderAll();};
+$('#hideH').onclick=()=>{S.hideH=!S.hideH;$('#hideH').classList.toggle('on',S.hideH);renderAll();};
+$('#reset').onclick=()=>{S.place={};S.sel=null;S.checked=false;S.showZ=false;S.hideH=false;$('#hideH').classList.remove('on');document.querySelectorAll('.step').forEach(x=>x.classList.remove('done'));shuffle();};
+shuffle();
+</script>
+</body>
+</html>
