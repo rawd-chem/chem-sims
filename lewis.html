@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بناء تركيب لويس · الكيمياء التفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C38;--navy2:#1B2B52;--teal:#39C2B2;--teal-d:#1A8F83;--mint:#7FE3D6;--ink:#14203B;--muted:#5B6A86;--line:#DCE5F0;--bench:#F4F7FB;--amber:#F2A73B;--amber-d:#B7791F;--ok:#1E9E6A;--bad:#D64545;--un:#F08A24;--lp:#8B5CF6;--sh:#14A38F}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bench);color:var(--ink);font-family:Tajawal,system-ui,sans-serif}
+button{font-family:inherit}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 22px 14px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -60px -90px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(57,194,178,.35),transparent 70%)}
+.hwrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.kicker{color:var(--mint);font-weight:700;font-size:14px}
+h1{margin:2px 0 4px;font-size:clamp(22px,3.2vw,32px);font-weight:900}
+.sub{color:#C9D7E8;font-size:15px;margin:0;line-height:1.7}
+main{max-width:1180px;margin:0 auto;padding:14px 14px 24px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:960px){main{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(15,28,56,.06);min-width:0}
+.ctitle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ctitle h2{margin:0;font-size:16px;font-weight:800}
+.lbl{font-size:14px;font-weight:800;color:var(--muted);white-space:nowrap}
+.row{display:flex;gap:8px;align-items:center;padding:10px 14px;flex-wrap:nowrap;overflow-x:auto}
+.pick{flex:none;display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:4px 10px 4px 6px;cursor:pointer;color:var(--ink)}
+.pick svg{width:52px;height:52px;flex:none}
+.pick .t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.3}
+.pick .t b{font-size:14px;font-weight:800}
+.pick .t span{font-size:12px;color:var(--muted);font-weight:700}
+.pick.on{border-color:var(--amber);background:#FFF6E6;box-shadow:0 0 0 3px rgba(242,167,59,.3)}
+.pick.cen.on{border-color:var(--navy);background:#EEF2FA;box-shadow:0 0 0 3px rgba(15,28,56,.15)}
+.stage{position:relative;background:radial-gradient(circle at 50% 45%,#FFFFFF,#F2F6FB 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#cv{direction:ltr;display:block;width:100%;max-width:560px;margin:0 auto;touch-action:manipulation;user-select:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 14px 12px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:5px;vertical-align:-1px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--teal)}
+.btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.how{padding:8px 14px 2px;color:var(--muted);font-size:14px;line-height:1.8;margin:0}
+.how b{color:var(--ink)}
+.counts{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px 4px}
+.cnt{border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;background:#FFF3DF;color:#8A5A10;border:1px solid #F5D9A6}
+.cnt.ok{background:#E6F6EE;color:#13724C;border-color:#B5E3CB}
+.msg{padding:8px 14px 12px;font-size:15px;line-height:1.8;color:var(--ink);min-height:54px}
+.msg.warn{color:#9A3412}
+.res{display:none;margin:0 14px 14px;border-radius:14px;padding:12px 14px;background:linear-gradient(180deg,#E9F8F4,#fff);border:1.5px solid #A8E2D6}
+.res h3{margin:0 0 6px;font-size:18px;font-weight:900;color:var(--teal-d)}
+.res p{margin:3px 0;font-size:15px;line-height:1.8}
+.res .note{color:#8A5A10;font-weight:700}
+.targets{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px 14px}
+.tg{border:2px dashed #C9D2E2;border-radius:12px;padding:6px 12px;font-weight:900;font-size:17px;color:var(--muted);direction:ltr}
+.tg.ok{border:2px solid var(--ok);background:#E9F7F0;color:#13724C}
+.tg.ok::after{content:" ✓"}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.unp{animation:pulse 1.4s ease-in-out infinite}
+.slot{cursor:pointer}
+.hit{cursor:pointer}
+@media (max-width:600px){
+ .pick svg{width:44px;height:44px}
+ .pick .t span{display:none}
+ .how{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="kicker">كيمياء ⁦2-1⁩ · الفصل 4 · ⁦4-3⁩ التراكيب الجزيئية</div>
+  <h1>بناء تركيب لويس</h1>
+  <p class="sub">صِل الذرات بالإلكترونات المنفردة حول الذرة المركزية، حتى يكتمل حول كل ذرة ثمانية إلكترونات (وحول الهيدروجين إلكترونان).</p>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="ctitle"><h2>1 · الذرة المركزية</h2><span class="lbl">النقاط = إلكترونات التكافؤ</span></div>
+    <div class="row" id="cenRow"></div>
+    <div class="stage"><svg id="cv" viewBox="-235 -235 470 470" aria-label="لوحة البناء"></svg></div>
+    <div class="ctitle" style="border-top:0"><h2>2 · الذرات المرتبطة</h2><span class="lbl">اختر ذرة ثم اضغط على إلكترون منفرد</span></div>
+    <div class="row" id="palRow"></div>
+    <div class="tools">
+      <div class="legend"><span><i style="background:var(--un)"></i>إلكترون منفرد</span><span><i style="background:var(--lp)"></i>زوج غير رابط</span><span><i style="background:var(--sh)"></i>زوج مشترك (رابطة)</span></div>
+      <div style="display:flex;gap:8px"><button class="btn" id="lines">الروابط خطوطًا</button><button class="btn" id="clear">مسح</button></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="ctitle"><h2>عدد الإلكترونات حول كل ذرة</h2></div>
+    <div class="counts" id="counts"></div>
+    <div class="msg" id="msg"></div>
+    <div class="res" id="res"></div>
+    <p class="how"><b>الطريقة:</b> اختر الذرة المركزية، ثم اختر ذرة من «الذرات المرتبطة» واضغط على إلكترون منفرد <b style="color:var(--un)">برتقالي</b> حولها. إذا بقي حول ذرة أقل من 8 إلكترونات، <b>اضغط على الرابطة</b> لتتشارك الذرتان زوجًا آخر. لإزالة ذرة: اضغط عليها.</p>
+    <div class="ctitle" style="margin-top:8px;border-top:1px solid var(--line)"><h2>جزيئات للبناء</h2><span class="lbl">تظهر ✓ عند بناء الجزيء</span></div>
+    <div class="targets" id="targets"></div>
+  </section>
+</main>
+<div class="foot"><span>نموذج لويس: تمثيل إلكترونات التكافؤ بنقاط حول رمز العنصر.</span><span>محاكاة من تصميم دليل «الكيمياء التفاعلية» · أ. عبير حمود الخماش</span></div>
+
+<script>
+const E={
+ H:{n:'الهيدروجين',v:1,f:'#FFFFFF',s:'#8C98AE',t:'#14203B',r:24},
+ C:{n:'الكربون',v:4,f:'#3F4656',s:'#262B36',t:'#fff',r:32},
+ N:{n:'النيتروجين',v:5,f:'#2F6FDB',s:'#1E52AA',t:'#fff',r:31},
+ O:{n:'الأكسجين',v:6,f:'#E0474C',s:'#B32D33',t:'#fff',r:30},
+ F:{n:'الفلور',v:7,f:'#3FAE63',s:'#2A8549',t:'#fff',r:28},
+ Cl:{n:'الكلور',v:7,f:'#1C9C86',s:'#127565',t:'#fff',r:33}};
+const CEN=['C','N','O','H'], PAL=['H','O','N','F','Cl'];
+const DIR=[[0,-1],[1,0],[0,1],[-1,0]], L=136;
+const COL={un:'#F08A24',lp:'#8B5CF6',sh:'#14A38F'};
+const U0=el=>{const v=E[el].v;return v<=4?v:8-v};
+const TGT=el=>el==='H'?2:8;
+const SUB={0:'₀',1:'₁',2:'₂',3:'₃',4:'₄'};
+const KNOWN={
+ 'C|H4':['CH₄','الميثان'],'N|H3':['NH₃','الأمونيا'],'O|H2':['H₂O','الماء'],
+ 'C|O2':['CO₂','ثاني أكسيد الكربون'],'C|H1N1':['HCN','سيانيد الهيدروجين'],'C|H2O1':['CH₂O','الميثانال'],
+ 'C|Cl4':['CCl₄','رباعي كلوريد الكربون'],'C|F4':['CF₄','رباعي فلوريد الكربون'],'C|Cl1H3':['CH₃Cl','كلوروميثان'],
+ 'N|F3':['NF₃','ثلاثي فلوريد النيتروجين'],'N|Cl3':['NCl₃','ثلاثي كلوريد النيتروجين'],'O|F2':['OF₂','ثنائي فلوريد الأكسجين'],
+ 'O|Cl2':['OCl₂','ثنائي كلوريد الأكسجين'],'H|F1':['HF','فلوريد الهيدروجين'],'H|Cl1':['HCl','كلوريد الهيدروجين'],
+ 'H|H1':['H₂','جزيء الهيدروجين'],'N|N1':['N₂','جزيء النيتروجين'],'O|O1':['O₂','جزيء الأكسجين'],
+ 'O|F1H1':['HOF','حمض تحت الفلوروز'],'O|Cl1H1':['HOCl','حمض تحت الكلوروز']};
+const TARGETS=['CH₄','NH₃','H₂O','CO₂','HCN','CH₂O'];
+let S={c:'C',sides:[],bonds:[null,null,null,null],sel:'H',lines:false,done:new Set(),msg:'',warn:false};
+
+function initSides(v){const s=[0,0,0,0],so=[1,3,2,0],po=[0,2,3,1];
+ for(let k=0;k<Math.min(v,4);k++)s[so[k]]=1; for(let j=0;j<v-4;j++)s[po[j]]=2; return s}
+function setCentral(el){S.c=el;S.sides=initSides(E[el].v);S.bonds=[null,null,null,null];
+ const u=U0(el);
+ S.msg=`لذرة ${E[el].n} <b class="ltr">${el}</b> ${E[el].v===1?'إلكترون تكافؤ واحد':E[el].v+' إلكترونات تكافؤ'}، منها <b>${u===1?'إلكترون منفرد واحد':u+' إلكترونات منفردة'}</b> (البرتقالية). اختر ذرة من «الذرات المرتبطة» ثم اضغط على إلكترون منفرد.`;
+ S.warn=false;draw()}
+
+const ns='http://www.w3.org/2000/svg';
+function mk(tag,a,p){const e=document.createElementNS(ns,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function dot(g,x,y,c,cls){const d=mk('circle',{cx:x,cy:y,r:5.2,fill:c},g);if(cls)d.setAttribute('class',cls);d.style.pointerEvents='none';return d}
+// electrons on one side of an atom: n = 1 or 2
+function sideDots(g,x,y,r,i,n,kind){const[ux,uy]=DIR[i],vx=-uy,vy=ux,bx=x+ux*(r+13),by=y+uy*(r+13);
+ if(n===1)dot(g,bx,by,COL.un,kind==='static'?'':'unp');
+ if(n===2){dot(g,bx+vx*7,by+vy*7,COL.lp);dot(g,bx-vx*7,by-vy*7,COL.lp)}}
+function atom(g,x,y,el,extra){const e=E[el];const a=mk('g',extra||{},g);
+ mk('circle',{cx:x,cy:y,r:e.r,fill:e.f,stroke:e.s,'stroke-width':2.5},a);
+ const t=mk('text',{x:x,y:y+1,'text-anchor':'middle','dominant-baseline':'central','font-size':el.length>1?24:28,'font-weight':900,fill:e.t,'font-family':'Tajawal, sans-serif'},a);t.textContent=el;return a}
+function badge(g,x,y,r,val,tg){const bx=x+r*.8,by=y-r*.8,ok=val===tg;
+ mk('circle',{cx:bx,cy:by,r:12,fill:ok?'#1E9E6A':'#F2A73B',stroke:'#fff','stroke-width':2},g).style.pointerEvents='none';
+ const t=mk('text',{x:bx,y:by+1,'text-anchor':'middle','dominant-baseline':'central','font-size':14,'font-weight':900,fill:'#fff','font-family':'Tajawal, sans-serif'},g);t.textContent=val;t.style.pointerEvents='none'}
+
+// small Lewis icon for pickers
+function icon(el){const svg=mk('svg',{viewBox:'-50 -50 100 100'});const r=Math.min(E[el].r,26);
+ const e=E[el];mk('circle',{cx:0,cy:0,r:r,fill:e.f,stroke:e.s,'stroke-width':2.5},svg);
+ const t=mk('text',{x:0,y:1,'text-anchor':'middle','dominant-baseline':'central','font-size':el.length>1?19:23,'font-weight':900,fill:e.t,'font-family':'Tajawal, sans-serif'},svg);t.textContent=el;
+ const s=initSides(e.v);s.forEach((n,i)=>{const[ux,uy]=DIR[i],vx=-uy,vy=ux,bx=ux*(r+11),by=uy*(r+11);
+  if(n===1)mk('circle',{cx:bx,cy:by,r:4.6,fill:COL.un},svg);
+  if(n===2){mk('circle',{cx:bx+vx*6,cy:by+vy*6,r:4.6,fill:COL.lp},svg);mk('circle',{cx:bx-vx*6,cy:by-vy*6,r:4.6,fill:COL.lp},svg)}});
+ return svg}
+function buildPickers(){
+ const cr=document.getElementById('cenRow'),pr=document.getElementById('palRow');
+ cr.innerHTML='<span class="lbl">اختر:</span>';pr.innerHTML='';
+ CEN.forEach(el=>{const b=document.createElement('button');b.className='pick cen'+(S.c===el?' on':'');b.appendChild(icon(el));
+  b.insertAdjacentHTML('beforeend',`<span class="t"><b>${E[el].n}</b><span>${E[el].v} ${E[el].v===1?'إلكترون':'إلكترونات'} تكافؤ</span></span>`);
+  b.onclick=()=>{setCentral(el);buildPickers()};cr.appendChild(b)});
+ PAL.forEach(el=>{const b=document.createElement('button');b.className='pick'+(S.sel===el?' on':'');b.appendChild(icon(el));
+  b.insertAdjacentHTML('beforeend',`<span class="t"><b>${E[el].n}</b><span>${E[el].v} ${E[el].v===1?'إلكترون':'إلكترونات'} تكافؤ</span></span>`);
+  b.onclick=()=>{S.sel=el;buildPickers();draw()};pr.appendChild(b)})}
+
+function centralCount(){return E[S.c].v+S.bonds.reduce((a,b)=>a+(b?b.o:0),0)}
+function cenUnpaired(){return S.sides.reduce((a,n,j)=>a+(!S.bonds[j]&&n===1?1:0),0)}
+
+function draw(){
+ const g=document.getElementById('cv');g.innerHTML='';
+ const c=E[S.c],rc=c.r;
+ // bonds
+ S.bonds.forEach((b,i)=>{if(!b)return;const[ux,uy]=DIR[i],vx=-uy,vy=ux,rs=E[b.el].r;
+  const x1=ux*rc,y1=uy*rc,x2=ux*(L-rs),y2=uy*(L-rs),mx=(x1+x2)/2,my=(y1+y2)/2;
+  const bg=mk('g',{},g);
+  for(let k=0;k<b.o;k++){const off=(k-(b.o-1)/2)*(S.lines?10:15);
+   if(S.lines)mk('line',{x1:x1+vx*off,y1:y1+vy*off,x2:x2+vx*off,y2:y2+vy*off,stroke:'#14203B','stroke-width':4.5,'stroke-linecap':'round'},bg);
+   else{dot(bg,mx+ux*6.5+vx*off,my+uy*6.5+vy*off,COL.sh);dot(bg,mx-ux*6.5+vx*off,my-uy*6.5+vy*off,COL.sh)}}
+  const h=mk('line',{x1,y1,x2,y2,stroke:'rgba(20,163,143,0.001)','stroke-width':44,class:'hit'},g);
+  h.addEventListener('click',()=>addPair(i))});
+ // empty-side slots
+ S.sides.forEach((n,i)=>{if(S.bonds[i])return;const[ux,uy]=DIR[i];const x=ux*L,y=uy*L;
+  if(n===1){const sg=mk('g',{class:'slot'},g);
+   mk('circle',{cx:x,cy:y,r:E[S.sel].r,fill:'rgba(240,138,36,0.07)',stroke:COL.un,'stroke-width':2,'stroke-dasharray':'6 5'},sg);
+   const t=mk('text',{x:x,y:y+1,'text-anchor':'middle','dominant-baseline':'central','font-size':22,'font-weight':900,fill:'rgba(240,138,36,0.55)','font-family':'Tajawal, sans-serif'},sg);t.textContent='+'+S.sel;
+   sg.addEventListener('click',()=>tapSide(i))}
+  else{const h=mk('circle',{cx:x,cy:y,r:34,fill:'rgba(0,0,0,0.001)',class:'hit'},g);h.addEventListener('click',()=>tapSide(i))}
+  const h2=mk('circle',{cx:ux*(rc+13),cy:uy*(rc+13),r:16,fill:'rgba(0,0,0,0.001)',class:'hit'},g);h2.addEventListener('click',()=>tapSide(i))});
+ // central atom + its free electrons
+ const cg=atom(g,0,0,S.c);cg.addEventListener('click',()=>say(`الذرة المركزية ${E[S.c].n}. لتغييرها اختر ذرة أخرى من الأعلى.`));
+ S.sides.forEach((n,i)=>{if(!S.bonds[i]&&n)sideDots(g,0,0,rc,i,n)});
+ // side atoms
+ S.bonds.forEach((b,i)=>{if(!b)return;const[ux,uy]=DIR[i],x=ux*L,y=uy*L,e=E[b.el];
+  const a=atom(g,x,y,b.el,{class:'hit'});a.addEventListener('click',()=>removeAt(i));
+  const n=e.v-b.o,u=U0(b.el)-b.o,p=(n-u)/2;const outer=[(i+2)%4,(i+1)%4,(i+3)%4];let k=0;
+  for(let q=0;q<p;q++)sideDots(g,x,y,e.r,outer[k++],2);
+  for(let q=0;q<u;q++)sideDots(g,x,y,e.r,outer[k++],1)});
+ // badges
+ badge(g,0,0,rc,centralCount(),TGT(S.c));
+ S.bonds.forEach((b,i)=>{if(!b)return;const[ux,uy]=DIR[i];badge(g,ux*L,uy*L,E[b.el].r,E[b.el].v+b.o,TGT(b.el))});
+ status()}
+
+function say(t,w){S.msg=t;S.warn=!!w;status()}
+function tapSide(i){const n=S.sides[i];
+ if(n===2)return say('في هذا الجانب <b style="color:#8B5CF6">زوج إلكترونات غير رابط</b> مكتمل، فلا ترتبط به ذرة. ابحث عن إلكترون منفرد برتقالي.',true);
+ if(n===0)return say('لم يبقَ في هذا الجانب إلكترونات؛ انتقل إلكترونه إلى رابطة.',true);
+ S.bonds[i]={el:S.sel,o:1};S.sides[i]=0;S.msg='';hint();draw()}
+function addPair(i){const b=S.bonds[i];
+ if(b.o>=3)return say('هذه رابطة ثلاثية؛ ثلاثة أزواج مشتركة هي الحد الأعلى.',true);
+ if(U0(b.el)-b.o<=0)return say(b.el==='H'?'لا يمكن: <b>الهيدروجين</b> له إلكترون واحد فقط، فيكوّن رابطة أحادية واحدة.':`لا يمكن: لم يبقَ في ذرة <b class="ltr">${b.el}</b> إلكترون منفرد تشارك به.`,true);
+ const j=[0,1,2,3].find(k=>!S.bonds[k]&&S.sides[k]===1);
+ if(j===undefined)return say(`لا يمكن: لم يبقَ في الذرة المركزية <b class="ltr">${S.c}</b> إلكترون منفرد تشارك به.`,true);
+ S.sides[j]=0;b.o++;S.msg='';hint();draw()}
+function removeAt(i){const b=S.bonds[i];S.bonds[i]=null;S.sides[i]=1;
+ for(let k=1;k<b.o;k++){const j=[0,1,2,3].find(q=>q!==i&&!S.bonds[q]&&S.sides[q]===0);if(j!==undefined)S.sides[j]=1}
+ S.msg=`أُزيلت ذرة <b class="ltr">${b.el}</b>.`;S.warn=false;hint(true);draw()}
+
+function formula(){const cnt={};S.bonds.forEach(b=>{if(b)cnt[b.el]=(cnt[b.el]||0)+1});
+ const ks=Object.keys(cnt).sort();const key=S.c+'|'+ks.map(k=>k+cnt[k]).join('');
+ if(KNOWN[key])return KNOWN[key];
+ return[S.c+ks.map(k=>k+(cnt[k]>1?SUB[cnt[k]]:'')).join(''),''] }
+function isDone(){return S.bonds.some(b=>b)&&centralCount()===TGT(S.c)&&S.bonds.every(b=>!b||E[b.el].v+b.o===TGT(b.el))}
+
+function hint(keep){if(isDone())return;
+ const cu=cenUnpaired();const lack=S.bonds.map((b,i)=>b&&E[b.el].v+b.o<TGT(b.el)?i:-1).filter(i=>i>=0);
+ let t='';
+ if(lack.length&&cu>0){const b=S.bonds[lack[0]];t=`حول ذرة <b class="ltr">${b.el}</b> ${E[b.el].v+b.o} إلكترونات فقط، وما زال فيها وفي الذرة المركزية إلكترون منفرد. <b>اضغط على الرابطة</b> بينهما لتتشاركا زوجًا آخر.`}
+ else if(lack.length){const b=S.bonds[lack[0]];t=`ذرة <b class="ltr">${b.el}</b> تحتاج إلكترونًا آخر، لكن الذرة المركزية لم يبقَ فيها إلكترون منفرد. جرّب ذرة أخرى مكانها.`}
+ else if(cu>0){t=`حول الذرة المركزية <b class="ltr">${S.c}</b> ${centralCount()} ${centralCount()===1?'إلكترون':'إلكترونات'}، وما زال فيها ${cu===1?'إلكترون منفرد':cu+' إلكترونات منفردة'}. أضف ذرة أخرى، أو اضغط على رابطة لتشارك زوجًا آخر.`}
+ if(t)S.msg=(keep&&S.msg?S.msg+' ':'')+t,S.warn=false}
+
+function bondText(){const c={1:0,2:0,3:0};S.bonds.forEach(b=>{if(b)c[b.o]++});
+ const one={1:'أحادية',2:'ثنائية',3:'ثلاثية'},two={1:'أحاديتان',2:'ثنائيتان',3:'ثلاثيتان'};const parts=[];
+ [1,2,3].forEach(o=>{const n=c[o];if(!n)return;parts.push(n===1?`رابطة ${one[o]}`:n===2?`رابطتان ${two[o]}`:`${n} روابط ${one[o]}`)});
+ return parts.join(' و')}
+function lpText(){const n=S.sides.reduce((a,v,j)=>a+(!S.bonds[j]&&v===2?1:0),0);
+ return n===0?'لا يوجد':n===1?'زوج واحد':n===2?'زوجان':n+' أزواج'}
+
+function status(){
+ const cs=document.getElementById('counts');cs.innerHTML='';
+ const add=(el,val)=>{const d=document.createElement('span');const tg=TGT(el);d.className='cnt'+(val===tg?' ok':'');
+  d.innerHTML=`<span class="ltr">${el}</span>: ${val} من ${tg}${val===tg?' ✓':''}`;cs.appendChild(d)};
+ add(S.c,centralCount());S.bonds.forEach(b=>{if(b)add(b.el,E[b.el].v+b.o)});
+ const m=document.getElementById('msg');m.innerHTML=S.msg;m.className='msg'+(S.warn?' warn':'');
+ const r=document.getElementById('res');
+ if(isDone()){const[f,name]=formula();if(TARGETS.includes(f))S.done.add(f);
+  const nb=S.bonds.filter(b=>b).length;
+  let note='';if(S.c==='H')note='<p class="note">لاحظ: ارتبط الهيدروجين بذرة واحدة فقط؛ لذلك لا يكون ذرةً مركزية.</p>';
+  r.innerHTML=`<h3>اكتمل الجزيء ✓ <span class="ltr" style="font-size:22px">${f}</span>${name?' · '+name:''}</h3>
+   <p>الذرة المركزية: <b class="ltr">${S.c}</b> (ترتبط ${nb===1?'بذرة واحدة':nb===2?'بذرتين':'بـ'+nb+' ذرات'})</p>
+   <p>الروابط حولها: <b>${bondText()}</b></p>
+   <p>الأزواج غير الرابطة عليها: <b>${lpText()}</b></p>${note}`;
+  r.style.display='block';if(!S.warn){m.innerHTML='حول كل ذرة العدد المكتمل من الإلكترونات.';m.className='msg'}}
+ else r.style.display='none';
+ const tg=document.getElementById('targets');tg.innerHTML='';
+ TARGETS.forEach(f=>{const s=document.createElement('span');s.className='tg'+(S.done.has(f)?' ok':'');s.textContent=f;tg.appendChild(s)})}
+
+document.getElementById('lines').onclick=e=>{S.lines=!S.lines;e.target.classList.toggle('on',S.lines);draw()};
+document.getElementById('clear').onclick=()=>{setCentral(S.c)};
+buildPickers();setCentral('C');
+</script>
+</body>
+</html>
