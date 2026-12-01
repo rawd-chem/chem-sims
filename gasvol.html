@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حجوم الغازات المتفاعلة · الكيمياء التفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C38;--navy2:#1B2B52;--teal:#39C2B2;--teal-d:#1A8F83;--mint:#7FE3D6;--ink:#14203B;--muted:#5B6A86;--line:#DCE5F0;--bench:#F4F7FB;--amber:#F2A73B;--amber-d:#B7791F;--ok:#1E9E6A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bench);color:var(--ink);font-family:Tajawal,system-ui,sans-serif}
+button{font-family:inherit}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 22px 14px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -60px -90px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(57,194,178,.35),transparent 70%)}
+.hwrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.kicker{color:var(--mint);font-weight:700;font-size:14px}
+h1{margin:2px 0 4px;font-size:clamp(22px,3.2vw,32px);font-weight:900}
+.sub{color:#C9D7E8;font-size:15px;margin:0;line-height:1.7}
+main{max-width:1180px;margin:0 auto;padding:14px 14px 24px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:960px){main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(15,28,56,.06);min-width:0}
+.ctitle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ctitle h2{margin:0;font-size:16px;font-weight:800}
+.lbl{font-size:14px;font-weight:800;color:var(--muted)}
+.row{display:flex;gap:8px;align-items:center;padding:10px 14px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.chip.on{border-color:var(--navy);background:#EEF2FA;box-shadow:0 0 0 3px rgba(15,28,56,.12)}
+.eq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 14px 12px}
+.eqbox{direction:ltr;font-size:24px;font-weight:900;background:#F6F8FC;border:1px solid var(--line);border-radius:12px;padding:6px 14px}
+.eqbox .co{display:inline-block;min-width:22px;text-align:center;border-bottom:2px dashed #9AA6BC;color:var(--amber-d);margin-right:2px}
+.ctrls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px}
+.ctrl{border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#FBFCFE}
+.ctrl .nm{font-weight:800;font-size:15px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;font-weight:900;cursor:pointer;color:var(--ink);line-height:1}
+.step b{direction:ltr;min-width:48px;text-align:center;font-size:20px;font-weight:900}
+.go{display:flex;gap:8px;padding:0 14px 12px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:800;font-size:15px;cursor:pointer;color:var(--ink)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:#3a2600;font-size:16px;padding:10px 26px}
+.btn:disabled{opacity:.45;cursor:default}
+.stage{background:radial-gradient(circle at 50% 40%,#FFFFFF,#F2F6FB 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#cv{direction:ltr;display:block;width:100%;max-width:600px;margin:0 auto}
+.note{padding:8px 14px 12px;color:var(--muted);font-size:14px;line-height:1.8;margin:0}
+.msg{padding:12px 14px;font-size:15.5px;line-height:1.9;min-height:60px}
+.msg b{color:var(--ink)}
+table{width:calc(100% - 28px);margin:0 14px 14px;border-collapse:collapse;font-size:14.5px}
+th{background:var(--navy);color:#fff;font-weight:800;padding:7px 6px;font-size:13.5px}
+td{border:1px solid var(--line);padding:7px 6px;text-align:center;font-weight:700}
+td.z{color:var(--ok)}
+.empty{color:var(--muted);font-weight:600}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:600px){.ctrls{grid-template-columns:1fr}.eqbox{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="kicker">كيمياء ⁦2-1⁩ · الفصل 7 · ⁦7-3⁩ الحسابات المتعلقة بالغازات</div>
+  <h1>حجوم الغازات المتفاعلة</h1>
+  <p class="sub">كل صندوق = لتر واحد من الغاز عند درجة الحرارة والضغط نفسيهما، وفيه العدد نفسه من الجزيئات. اختر الحجوم، ثم شاهد الذرات تعيد ترتيب نفسها.</p>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="ctitle"><h2>1 · التفاعل</h2></div>
+    <div class="row" id="rx"></div>
+    <div class="eq"><div class="eqbox" id="eq"></div><button class="btn" id="coef">إظهار المعاملات</button></div>
+    <div class="ctitle" style="border-top:1px solid var(--line)"><h2>2 · حجوم المتفاعلات</h2><span class="lbl">باللتر (L)</span></div>
+    <div class="ctrls" id="ctrls"></div>
+    <div class="go"><button class="btn main" id="react">تفاعل ▶</button><button class="btn" id="again">إعادة</button></div>
+    <div class="stage"><svg id="cv" viewBox="0 0 440 400"></svg></div>
+    <p class="note">كل جزيء مرسوم يمثل عددًا كبيرًا جدًا من الجزيئات الحقيقية؛ والمهم أن كل صندوق (لتر) فيه العدد نفسه منها: <b>6</b> في الرسم.</p>
+  </section>
+
+  <section class="card">
+    <div class="ctitle"><h2>النتيجة</h2></div>
+    <div class="msg" id="msg"></div>
+    <div class="ctitle" style="border-top:1px solid var(--line)"><h2>جدول المحاولات</h2><button class="btn" id="clr" style="padding:5px 12px;font-size:13px">مسح الجدول</button></div>
+    <div id="tbl"></div>
+  </section>
+</main>
+<div class="foot"><span>مبدأ أفوجادرو: الحجوم المتساوية من الغازات عند درجة الحرارة والضغط نفسيهما تحتوي العدد نفسه من الجزيئات.</span><span>محاكاة من تصميم دليل «الكيمياء التفاعلية» · أ. عبير حمود الخماش</span></div>
+
+<script>
+const AT={H:{r:5.5,f:'#FFFFFF',s:'#8C98AE'},O:{r:7.5,f:'#E0474C',s:'#B32D33'},N:{r:7.5,f:'#2F6FDB',s:'#1E52AA'},Cl:{r:8.5,f:'#3FAE63',s:'#2A8549'}};
+// molecule templates: list of [element, dx, dy]
+const MOL={
+ H2:{f:'H₂',a:[['H',-4.5,0],['H',4.5,0]]}, O2:{f:'O₂',a:[['O',-6,0],['O',6,0]]}, N2:{f:'N₂',a:[['N',-6,0],['N',6,0]]}, Cl2:{f:'Cl₂',a:[['Cl',-7,0],['Cl',7,0]]},
+ H2O:{f:'H₂O',a:[['O',0,-2],['H',-8,5],['H',8,5]]}, NH3:{f:'NH₃',a:[['N',0,1],['H',-9,6],['H',9,6],['H',0,-9]]}, HCl:{f:'HCl',a:[['Cl',4,0],['H',-8,0]]}};
+const RX=[
+ {id:'w',name:'تكوين بخار الماء',A:'H2',B:'O2',P:'H2O',c:[2,1,2],pn:'بخار الماء',an:'الهيدروجين',bn:'الأكسجين'},
+ {id:'n',name:'تكوين الأمونيا',A:'N2',B:'H2',P:'NH3',c:[1,3,2],pn:'الأمونيا',an:'النيتروجين',bn:'الهيدروجين'},
+ {id:'c',name:'تكوين كلوريد الهيدروجين',A:'H2',B:'Cl2',P:'HCl',c:[1,1,2],pn:'كلوريد الهيدروجين',an:'الهيدروجين',bn:'الكلور'}];
+const PER=6, VMAX=4, BW=98, BH=82, GAP=8, ROWH=116, X0=10, W=440;
+let S={rx:RX[0],va:2,vb:1,done:false,anim:false,showC:false,log:{}};
+
+const fmt=v=>{const r=Math.round(v*100)/100;return(Number.isInteger(r)?r:r.toFixed(2))+' L'};
+const ns='http://www.w3.org/2000/svg';
+function mk(t,a,p){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+
+function boxesFor(count){const out=[];let n=count;while(n>0){const k=Math.min(PER,n);out.push(k);n-=k}return out}
+// lay out a section of boxes; returns {boxes:[{x,y,w,k}], slots:[[x,y]...], h}
+function section(y0,count){const ks=boxesFor(count);const boxes=[];const slots=[];let x=X0,y=y0+24;
+ ks.forEach(k=>{const w=k===PER?BW:Math.max(30,BW*k/PER);if(x+w>W-X0){x=X0;y+=BH+GAP+4}
+  boxes.push({x,y,w,k});const cols=k===PER?3:Math.ceil(k/2);
+  for(let i=0;i<k;i++){const c=i%cols,r=Math.floor(i/cols);slots.push([x+w*(c+.5)/cols,y+19+r*32])}
+  x+=w+GAP});
+ const h=(boxes.length?boxes[boxes.length-1].y+BH:y0+24+BH)-y0+12;return{boxes,slots,h:Math.max(h,ROWH)}}
+
+function plan(){const R=S.rx,a=S.va*PER,b=S.vb*PER,[ca,cb,cp]=R.c;
+ const n=Math.min(Math.floor(a/ca),Math.floor(b/cb));return{a,b,n,p:cp*n,la:a-ca*n,lb:b-cb*n}}
+
+function layout(){const P=plan();let y=8;const L={};
+ L.A=section(y,P.a);L.A.y0=y;y+=L.A.h;L.B=section(y,P.b);L.B.y0=y;y+=L.B.h+26;L.arrowY=y-18;
+ L.P=section(y,P.p);L.P.y0=y;y+=L.P.h;
+ const left=P.la+P.lb;L.L=section(y,left);L.L.y0=y;y+=left?L.L.h:0;L.H=y+6;L.plan=P;return L}
+
+function label(g,y,txt,sub){const t=mk('text',{x:W-X0,y:y+15,'text-anchor':'start','font-size':15,'font-weight':800,fill:'#14203B',direction:'rtl','font-family':'Tajawal, sans-serif'},g);t.textContent=txt;
+ if(sub){const s=mk('text',{x:X0,y:y+15,'text-anchor':'start','font-size':14,'font-weight':800,fill:'#5B6A86','font-family':'Tajawal, sans-serif'},g);s.textContent=sub}}
+function drawBoxes(g,sec,cls){sec.boxes.forEach(b=>{mk('rect',{x:b.x,y:b.y,width:b.w,height:BH,rx:10,fill:cls==='left'?'#FFF7EA':'#F3F7FD',stroke:cls==='left'?'#F2A73B':'#9DB3D6','stroke-width':2,'stroke-dasharray':cls==='left'?'6 4':''},g);
+ const t=mk('text',{x:b.x+b.w-6,y:b.y+BH-5,'text-anchor':'end','font-size':11,'font-weight':800,fill:'#7D8BA6','font-family':'Tajawal, sans-serif'},g);t.textContent=fmt(b.k/PER)})}
+function atomEl(g,el,x,y){const a=AT[el];return mk('circle',{cx:x,cy:y,r:a.r,fill:a.f,stroke:a.s,'stroke-width':1.6},g)}
+
+let atoms=[];// {el,fx,fy,tx,ty,node}
+function render(after){
+ const L=layout(),P=L.plan,R=S.rx,g=document.getElementById('cv');g.innerHTML='';g.setAttribute('viewBox',`0 0 ${W} ${L.H}`);
+ const sA=MOL[R.A].f,sB=MOL[R.B].f,sP=MOL[R.P].f;
+ label(g,L.A.y0,`${R.an}`,`${sA} · ${fmt(S.va)}`);drawBoxes(g,L.A);
+ label(g,L.B.y0,`${R.bn}`,`${sB} · ${fmt(S.vb)}`);drawBoxes(g,L.B);
+ // arrow
+ mk('path',{d:`M${W/2} ${L.arrowY-14} v20 m-9 -9 l9 9 l9 -9`,stroke:'#1A8F83','stroke-width':4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},g);
+ const pg=mk('g',{id:'pg',opacity:after?1:0},g);
+ label(pg,L.P.y0,`${R.pn} (ناتج)`,`${sP} · ${fmt(P.p/PER)}`);drawBoxes(pg,L.P);
+ if(P.la+P.lb){label(pg,L.L.y0,'غاز لم يتفاعل',`${P.la?MOL[R.A].f:MOL[R.B].f} · ${fmt((P.la+P.lb)/PER)}`);drawBoxes(pg,L.L,'left')}
+ if(!after){const t=mk('text',{x:W/2,y:L.P.y0+50,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#9AA6BC',direction:'rtl','font-family':'Tajawal, sans-serif',id:'ph'},g);t.textContent='اضغط «تفاعل» لترى النواتج'}
+ // build atoms: reactant molecules
+ const molsA=L.A.slots.map(([x,y])=>({k:R.A,x,y})),molsB=L.B.slots.map(([x,y])=>({k:R.B,x,y}));
+ atoms=[];const ag=mk('g',{},g);
+ const add=(m,tx,ty,tmplTo)=>{} ;
+ // assign destinations
+ const [ca,cb,cp]=R.c;let ia=0,ib=0,ip=0;
+ for(let e=0;e<P.n;e++){const pool={};
+  const take=(list,idx,cnt)=>{for(let q=0;q<cnt;q++){const m=list[idx+q];MOL[m.k].a.forEach(([el,dx,dy])=>{(pool[el]=pool[el]||[]).push({el,fx:m.x+dx,fy:m.y+dy})})}};
+  take(molsA,ia,ca);take(molsB,ib,cb);ia+=ca;ib+=cb;
+  for(let q=0;q<cp;q++){const [px,py]=L.P.slots[ip++];MOL[R.P].a.forEach(([el,dx,dy])=>{const at=pool[el].shift();at.tx=px+dx;at.ty=py+dy;atoms.push(at)})}}
+ let il=0;const leftMove=(list,from)=>{for(let q=from;q<list.length;q++){const m=list[q];const[lx,ly]=L.L.slots[il++];MOL[m.k].a.forEach(([el,dx,dy])=>atoms.push({el,fx:m.x+dx,fy:m.y+dy,tx:lx+dx,ty:ly+dy}))}};
+ leftMove(molsA,ia);leftMove(molsB,ib);
+ atoms.forEach(a=>{a.node=atomEl(ag,a.el,after?a.tx:a.fx,after?a.ty:a.fy)});
+ return L}
+
+function animate(){if(S.anim||S.done)return;S.anim=true;setBtns();const L=render(false);
+ const ph=document.getElementById('ph');if(ph)ph.remove();const pg=document.getElementById('pg');
+ const mx=W/2,my=L.arrowY;const t0=performance.now(),D=1700;
+ atoms.forEach((a,i)=>{a.cx=(a.fx+a.tx)/2*.5+mx*.5+(Math.random()-.5)*60;a.cy=(a.fy+a.ty)/2*.5+my*.5+(Math.random()-.5)*30;a.d=Math.random()*250});
+ function f(now){let all=true;const pgO=Math.min(1,Math.max(0,(now-t0-700)/600));pg.setAttribute('opacity',pgO);
+  atoms.forEach(a=>{let t=(now-t0-a.d)/D;if(t<1)all=false;t=Math.max(0,Math.min(1,t));const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,u=1-e;
+   const x=u*u*a.fx+2*u*e*a.cx+e*e*a.tx,y=u*u*a.fy+2*u*e*a.cy+e*e*a.ty;a.node.setAttribute('cx',x);a.node.setAttribute('cy',y)});
+  if(!all||pgO<1)requestAnimationFrame(f);else{S.anim=false;S.done=true;result();setBtns()}}
+ requestAnimationFrame(f)}
+
+function result(){const P=plan(),R=S.rx,vp=P.p/PER,vl=(P.la+P.lb)/PER;const leftName=P.la?R.an:R.bn,leftF=P.la?MOL[R.A].f:MOL[R.B].f;
+ let t=`تفاعل <b class="ltr">${fmt(P.n*R.c[0]/PER)}</b> من ${R.an} مع <b class="ltr">${fmt(P.n*R.c[1]/PER)}</b> من ${R.bn}، فتكوّن <b class="ltr">${fmt(vp)}</b> من ${R.pn}.`;
+ t+=vl?` وبقي <b class="ltr">${fmt(vl)}</b> من ${leftName} <span class="ltr">${leftF}</span> دون تفاعل.`:' <b style="color:#1E9E6A">ولم يتبقَّ أي غاز دون تفاعل ✓</b>';
+ t+=`<br>مجموع حجوم المتفاعلات <b class="ltr">${fmt(S.va+S.vb)}</b>، وحجم الغازات بعد التفاعل <b class="ltr">${fmt(vp+vl)}</b>.`;
+ document.getElementById('msg').innerHTML=t;
+ const key=R.id;(S.log[key]=S.log[key]||[]);const row=[S.va,S.vb,vp,vl?`${fmt(vl)} ${leftF}`:'لا شيء'];
+ if(!S.log[key].some(r=>r[0]===row[0]&&r[1]===row[1]))S.log[key].push(row);table()}
+function table(){const R=S.rx,rows=S.log[R.id]||[];const el=document.getElementById('tbl');
+ if(!rows.length){el.innerHTML='<p class="note empty">لم تُسجَّل محاولات بعد.</p>';return}
+ el.innerHTML=`<table><tr><th>${MOL[R.A].f} (L)</th><th>${MOL[R.B].f} (L)</th><th>${MOL[R.P].f} الناتج (L)</th><th>لم يتفاعل</th></tr>`+
+  rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${Math.round(r[2]*100)/100}</td><td class="${r[3]==='لا شيء'?'z':''}"><span class="ltr">${r[3]}</span></td></tr>`).join('')+'</table>'}
+
+function eq(){const R=S.rx,c=R.c;const co=i=>`<span class="co">${S.showC?(c[i]===1?'':c[i]):'?'}</span>`;
+ document.getElementById('eq').innerHTML=`${co(0)}${MOL[R.A].f} + ${co(1)}${MOL[R.B].f} → ${co(2)}${MOL[R.P].f}`;
+ document.getElementById('coef').textContent=S.showC?'إخفاء المعاملات':'إظهار المعاملات'}
+function ctrls(){const R=S.rx,c=document.getElementById('ctrls');c.innerHTML='';
+ [['va',R.an,MOL[R.A].f],['vb',R.bn,MOL[R.B].f]].forEach(([k,n,f])=>{const d=document.createElement('div');d.className='ctrl';
+  d.innerHTML=`<span class="nm">${n} <span class="ltr">${f}</span></span><span class="step"><button aria-label="زيادة">+</button><b>${S[k]} L</b><button aria-label="إنقاص">−</button></span>`;
+  const [plus,minus]=d.querySelectorAll('button');plus.onclick=()=>{if(S.anim)return;S[k]=Math.min(VMAX,S[k]+1);reset()};minus.onclick=()=>{if(S.anim)return;S[k]=Math.max(1,S[k]-1);reset()};c.appendChild(d)})}
+function setBtns(){document.getElementById('react').disabled=S.anim||S.done}
+function reset(){S.done=false;ctrls();render(false);setBtns();
+ document.getElementById('msg').innerHTML=`اضبط حجم ${S.rx.an} وحجم ${S.rx.bn}، ثم اضغط <b>«تفاعل»</b>. حاول أن تجد الحجوم التي لا يتبقى معها أي غاز دون تفاعل.`}
+function rxChips(){const r=document.getElementById('rx');r.innerHTML='';RX.forEach(R=>{const b=document.createElement('button');b.className='chip'+(S.rx===R?' on':'');b.textContent=R.name;
+ b.onclick=()=>{if(S.anim)return;S.rx=R;S.va=R.id==='n'?1:2;S.vb=R.id==='n'?1:1;S.showC=false;rxChips();eq();table();reset()};r.appendChild(b)})}
+document.getElementById('react').onclick=animate;
+document.getElementById('again').onclick=()=>{if(!S.anim)reset()};
+document.getElementById('coef').onclick=()=>{S.showC=!S.showC;eq()};
+document.getElementById('clr').onclick=()=>{S.log[S.rx.id]=[];table()};
+rxChips();eq();table();reset();
+</script>
+</body>
+</html>
