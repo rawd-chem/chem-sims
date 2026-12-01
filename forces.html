@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قوى التجاذب بين الجزيئات · الكيمياء التفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C38;--navy2:#1B2B52;--teal:#39C2B2;--teal-d:#1A8F83;--mint:#7FE3D6;--ink:#14203B;--muted:#5B6A86;--line:#DCE5F0;--bench:#F4F7FB;--amber:#F2A73B;--amber-d:#B7791F;--ok:#1E9E6A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bench);color:var(--ink);font-family:Tajawal,system-ui,sans-serif}
+button{font-family:inherit}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 22px 14px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -60px -90px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(57,194,178,.35),transparent 70%)}
+.hwrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.kicker{color:var(--mint);font-weight:700;font-size:14px}
+h1{margin:2px 0 4px;font-size:clamp(22px,3.2vw,32px);font-weight:900}
+.sub{color:#C9D7E8;font-size:15px;margin:0;line-height:1.7}
+.tabs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tab{border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;cursor:pointer}
+.tab.on{background:var(--amber);border-color:var(--amber);color:#3a2600}
+main{max-width:1180px;margin:0 auto;padding:14px 14px 24px;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(15,28,56,.06);min-width:0}
+.ctitle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ctitle h2{margin:0;font-size:16px;font-weight:800}
+.lbl{font-size:14px;font-weight:700;color:var(--muted)}
+.tctl{display:flex;align-items:center;gap:10px;padding:12px 14px;flex-wrap:wrap}
+.tread{font-size:28px;font-weight:900;direction:ltr;min-width:120px;text-align:center;background:#FFF4E0;border:2px solid #F5D9A6;border-radius:14px;padding:2px 12px;color:#8A5A10}
+input[type=range]{flex:1;min-width:200px;accent-color:#E0533D;height:28px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--teal)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:#3a2600}
+.bset{display:flex;gap:6px;flex-wrap:wrap}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px}
+@media (max-width:860px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.box{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#FBFCFE}
+.bh{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;gap:6px}
+.bh b{font-size:17px;font-weight:900}
+.bh small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.st{border-radius:999px;padding:3px 10px;font-weight:900;font-size:13.5px;color:#fff;white-space:nowrap}
+.st.gas{background:#5AA9E6}.st.liquid{background:#1A8F83}.st.solid{background:#6B4FA0}
+canvas{display:block;width:100%;background:#F2F6FB}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+table{width:calc(100% - 28px);margin:12px 14px 14px;border-collapse:collapse;font-size:14.5px}
+th{background:var(--navy);color:#fff;font-weight:800;padding:7px 6px;font-size:13.5px}
+td{border:1px solid var(--line);padding:7px 6px;text-align:center;font-weight:800}
+td.q{color:#9AA6BC}
+.log{padding:0 14px 12px;font-size:14px;color:var(--muted);line-height:1.8;min-height:30px}
+.log b{color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-weight:900;font-size:15px;cursor:pointer;direction:ltr}
+.chip.on{border-color:var(--navy);background:#EEF2FA}
+.meter{margin:6px 14px 4px;height:14px;background:#EEF1F6;border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#F2A73B,#E0533D);border-radius:999px;transition:width .4s}
+.note{padding:6px 14px 12px;color:var(--muted);font-size:14px;line-height:1.8;margin:0}
+.note b{color:var(--ink)}
+.cnt{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;gap:8px}
+.cnt .big{font-size:30px;font-weight:900;color:#E0533D;direction:ltr}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:8px 14px 12px;font-size:14px;font-weight:700;color:var(--muted)}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-left:5px;vertical-align:-2px;border:1.5px solid rgba(0,0,0,.25)}
+.timer{font-size:22px;font-weight:900;direction:ltr;background:#EEF2FA;border-radius:12px;padding:2px 12px}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hide{display:none!important}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 12px}
+.pair .cnt{flex-wrap:wrap}
+@media (max-width:600px){.pair .cnt .big{font-size:24px}.pair b{font-size:15px!important}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="kicker">كيمياء ⁦2-1⁩ · الفصل 6 · ⁦6-2⁩ قوى التجاذب</div>
+  <h1>قوى التجاذب بين الجزيئات</h1>
+  <p class="sub">جذب ضعيف بين الجزيئات يحدد هل المادة غاز أم سائل أم صلب، وكم تتبخر بسرعة.</p>
+  <div class="tabs"><button class="tab" id="tb1">لماذا اليود صلب؟ (قوى التشتت)</button><button class="tab" id="tb2">أيهما يتبخر أسرع؟ (قطبي وغير قطبي)</button></div>
+</div></header>
+
+<main id="p1">
+  <section class="card">
+    <div class="ctitle"><h2>درجة الحرارة</h2><span class="lbl">حرّك المؤشر وراقب حالة كل هالوجين</span></div>
+    <div class="tctl">
+      <div class="tread" id="tr">25 °C</div>
+      <input type="range" dir="ltr" id="tsl" min="-230" max="200" step="1" value="25" aria-label="درجة الحرارة">
+    </div>
+    <div class="tctl" style="padding-top:0">
+      <div class="bset"><button class="btn" data-d="-10">−10</button><button class="btn" data-d="-1">−1</button><button class="btn" data-d="1">+1</button><button class="btn" data-d="10">+10</button></div>
+      <button class="btn main" id="room">حرارة الغرفة (25 °C)</button>
+    </div>
+    <div class="grid4" id="g4"></div>
+    <div class="log" id="log">حرّك مؤشر درجة الحرارة؛ وعند تحوّل أي هالوجين من حالة إلى أخرى تُسجَّل درجة التحول في الجدول.</div>
+  </section>
+  <div class="two">
+    <section class="card">
+      <div class="ctitle"><h2>درجات التحوّل المكتشفة</h2><span class="lbl">تظهر عند عبورها</span></div>
+      <table id="tb"></table>
+    </section>
+    <section class="card">
+      <div class="ctitle"><h2>عدسة مكبّرة: جزيئان متجاوران</h2></div>
+      <div class="chips" id="zc"></div>
+      <canvas id="zoom" width="360" height="170"></canvas>
+      <div class="lbl" style="padding:6px 14px 0">قوة قوى التشتت بين الجزيئين</div>
+      <div class="meter"><i id="mt"></i></div>
+      <p class="note">السحابة الإلكترونية تتحرك باستمرار، فيصير أحد طرفي الجزيء سالبًا جزئيًا <b>(δ−)</b> والآخر موجبًا جزئيًا <b>(δ+)</b> لحظةً، فيجذب الجزيء المجاور: هذه <b>قوى التشتت</b>. وكلما كبرت السحابة (إلكترونات أكثر) تشوّهت أكثر وكان التجاذب أقوى.</p>
+    </section>
+  </div>
+</main>
+
+<main id="p2" class="hide">
+  <section class="card">
+    <div class="ctitle"><h2>سائلان في كأسين مفتوحين</h2><span class="lbl">الجزيئات في السائلين متساوية في الكتلة والحجم</span></div>
+    <div class="legend"><span><i style="background:#E0474C"></i>طرف سالب جزئيًا (δ−)</span><span><i style="background:#6FA8DC"></i>طرف موجب جزئيًا (δ+)</span><span><i style="background:#B7BDC8"></i>جزيء غير قطبي</span><span style="color:#B7791F">- - - تجاذب بين الأقطاب</span></div>
+    <div class="tctl">
+      <div class="tread" id="tr2">25 °C</div>
+      <input type="range" dir="ltr" id="tsl2" min="10" max="90" step="1" value="25" aria-label="درجة الحرارة">
+    </div>
+    <div class="tctl" style="padding-top:0">
+      <button class="btn main" id="go">▶ تشغيل</button><button class="btn" id="rs">إعادة</button>
+      <span class="lbl">الزمن:</span><span class="timer" id="tm">0 s</span><span class="lbl">(يتوقف تلقائيًا عند <span class="ltr">30 s</span>)</span>
+    </div>
+    <div class="pair">
+      <div class="box"><div class="cnt"><div><b style="font-size:17px">سائل قطبي</b><small class="lbl" style="display:block">جزيئات ذات قطبين</small></div><div><small class="lbl">تبخّر</small> <span class="big" id="c0">0</span></div></div><canvas id="e0" width="260" height="280"></canvas></div>
+      <div class="box"><div class="cnt"><div><b style="font-size:17px">سائل غير قطبي</b><small class="lbl" style="display:block">جزيئات بلا أقطاب</small></div><div><small class="lbl">تبخّر</small> <span class="big" id="c1">0</span></div></div><canvas id="e1" width="260" height="280"></canvas></div>
+    </div>
+    <div class="log" id="log2">اضغط «تشغيل» وراقب عدد الجزيئات التي تغادر كل كأس خلال 30 ثانية.</div>
+  </section>
+</main>
+<div class="foot"><span>درجات الانصهار والغليان للهالوجينات من القيم المرجعية (تقريبًا).</span><span>محاكاة من تصميم دليل «الكيمياء التفاعلية» · أ. عبير حمود الخماش</span></div>
+
+<script>
+const Q=new URLSearchParams(location.search);
+const HAL=[
+ {f:'F₂',n:'الفلور',M:38,e:18,mp:-220,bp:-188,r:6,col:'#D7E07A',dk:'#9DA83A',cl:'215,224,122'},
+ {f:'Cl₂',n:'الكلور',M:71,e:34,mp:-101,bp:-34,r:7.8,col:'#9CC63A',dk:'#5E8A16',cl:'156,198,58'},
+ {f:'Br₂',n:'البروم',M:160,e:70,mp:-7,bp:59,r:9.4,col:'#A8452A',dk:'#6E2610',cl:'168,69,42'},
+ {f:'I₂',n:'اليود',M:254,e:106,mp:114,bp:184,r:11,col:'#6A3A9A',dk:'#3F1F63',cl:'106,58,154'}];
+const SN={gas:'غاز',liquid:'سائل',solid:'صلب'};
+const stateOf=(h,T)=>T<h.mp?'solid':T<h.bp?'liquid':'gas';
+const W1=220,H1=170,N1=8;
+let T=25,prevT=25,zi=3,disc=HAL.map(()=>({mp:false,bp:false}));
+const g4=document.getElementById('g4');
+const boxes=HAL.map((h,i)=>{const d=document.createElement('div');d.className='box';
+ d.innerHTML=`<div class="bh"><div><b class="ltr">${h.f}</b> <span style="font-weight:800">${h.n}</span><small>${h.e} إلكترونًا · <span class="ltr">${h.M} g/mol</span></small></div><span class="st" id="s${i}"></span></div><canvas width="${W1}" height="${H1}"></canvas>`;
+ g4.appendChild(d);const cv=d.querySelector('canvas');
+ const mols=[];for(let k=0;k<N1;k++)mols.push({x:20+Math.random()*(W1-40),y:20+Math.random()*(H1-40),vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2,a:Math.random()*6.28,va:(Math.random()-.5)*.08,ph:Math.random()*6.28});
+ return{h,cv,ctx:cv.getContext('2d'),mols,state:stateOf(h,T)}});
+
+function lattice(h,k){const L=h.r*4.4+6,R=h.r*2.6+6,cols=4,x0=(W1-cols*L)/2+L/2;const c=k%cols,r=Math.floor(k/cols);return[x0+c*L,H1-8-R/2-r*R]}
+function drawMol(ctx,x,y,a,h,d,s){s=s||1;const r=h.r*s;ctx.save();ctx.translate(x,y);ctx.rotate(a);
+ const rx=r*2.6,ry=r*1.45;ctx.fillStyle=`rgba(${h.cl},0.22)`;ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,6.283);ctx.fill();
+ const sg=d>=0?1:-1,m=Math.abs(d);
+ ctx.fillStyle=`rgba(224,71,76,${0.55*m})`;ctx.beginPath();ctx.ellipse(sg*rx*.5,0,rx*.5,ry*.9,0,0,6.283);ctx.fill();
+ ctx.fillStyle=`rgba(80,140,220,${0.4*m})`;ctx.beginPath();ctx.ellipse(-sg*rx*.5,0,rx*.5,ry*.9,0,0,6.283);ctx.fill();
+ [-1,1].forEach(q=>{ctx.beginPath();ctx.arc(q*r*.95,0,r,0,6.283);ctx.fillStyle=h.col;ctx.fill();ctx.lineWidth=1.4*s;ctx.strokeStyle=h.dk;ctx.stroke()});
+ ctx.restore()}
+function stepBox(b,t,dt){const h=b.h,st=b.state,pol=h.r/11,TK=T+273;
+ const vg=(0.6+2.6*Math.sqrt(TK/300)/Math.sqrt(h.M/38));
+ const bandH=Math.max(70,2*(h.r*2.6+6)*1.9);
+ b.mols.forEach((m,k)=>{
+  if(st==='solid'){const[lx,ly]=lattice(h,k);const amp=1.2*Math.min(1.2,TK/(h.mp+273));
+   m.x+=(lx-m.x)*.08+(Math.random()-.5)*amp;m.y+=(ly-m.y)*.08+(Math.random()-.5)*amp;m.a+=(0-m.a)*.1;m.vx=m.vy=0}
+  else{const sp=st==='gas'?vg:0.55;
+   if(Math.hypot(m.vx,m.vy)<.05){m.vx=(Math.random()-.5);m.vy=(Math.random()-.5)}
+   const cur=Math.hypot(m.vx,m.vy);m.vx=m.vx/cur*sp+(Math.random()-.5)*(st==='gas'?.05:.25);m.vy=m.vy/cur*sp+(Math.random()-.5)*(st==='gas'?.05:.25);
+   m.x+=m.vx;m.y+=m.vy;m.a+=m.va*(st==='gas'?1:.4);
+   const top=st==='gas'?h.r*2:H1-bandH,pad=h.r*2.6;
+   if(m.x<pad){m.x=pad;m.vx=Math.abs(m.vx)}if(m.x>W1-pad){m.x=W1-pad;m.vx=-Math.abs(m.vx)}
+   if(m.y<top+h.r*1.5){if(st==='liquid')m.y+=(top+h.r*1.5-m.y)*.2;else m.y=top+h.r*1.5;m.vy=Math.abs(m.vy)}
+   if(m.y>H1-h.r*1.6){m.y=H1-h.r*1.6;m.vy=-Math.abs(m.vy)}}});
+ const ctx=b.ctx;ctx.clearRect(0,0,W1,H1);
+ if(st!=='gas'){ctx.fillStyle=st==='liquid'?`rgba(${h.cl},0.12)`:`rgba(${h.cl},0.08)`;const top=st==='liquid'?H1-bandH+4:H1-2*(h.r*2.6+6)-14;ctx.fillRect(0,top,W1,H1-top)}
+ b.mols.forEach(m=>{const d=st==='gas'?Math.sin(t*3+m.ph)*pol:Math.sin(t*2.2)*pol;drawMol(ctx,m.x,m.y,m.a,h,d)})}
+
+function setT(v){prevT=T;T=Math.max(-230,Math.min(200,v));document.getElementById('tsl').value=T;document.getElementById('tr').textContent=T+' °C';
+ const msgs=[];HAL.forEach((h,i)=>{[['mp','ينصهر/يتجمد'],['bp','يغلي/يتكثف']].forEach(([k,w])=>{if((prevT<h[k])!==(T<h[k])){if(!disc[i][k])disc[i][k]=true;
+   const up=T>prevT;msgs.push(`<b class="ltr">${h.f}</b> ${k==='mp'?(up?'انصهر':'تجمّد'):(up?'غلى':'تكثّف')} عند <b class="ltr">${h[k]} °C</b>`)}})});
+ boxes.forEach((b,i)=>{b.state=stateOf(b.h,T);const s=document.getElementById('s'+i);s.className='st '+b.state;s.textContent=SN[b.state]});
+ if(msgs.length)document.getElementById('log').innerHTML=msgs.join('، ')+'.';table()}
+function table(){document.getElementById('tb').innerHTML='<tr><th>الهالوجين</th><th>عدد الإلكترونات</th><th>درجة الانصهار</th><th>درجة الغليان</th><th>حالته عند 25 °C</th></tr>'+
+ HAL.map((h,i)=>`<tr><td><span class="ltr">${h.f}</span></td><td>${h.e}</td><td class="${disc[i].mp?'':'q'}">${disc[i].mp?`<span class="ltr">${h.mp} °C</span>`:'؟'}</td><td class="${disc[i].bp?'':'q'}">${disc[i].bp?`<span class="ltr">${h.bp} °C</span>`:'؟'}</td><td>${SN[stateOf(h,25)]}</td></tr>`).join('')}
+document.getElementById('tsl').oninput=e=>setT(+e.target.value);
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>setT(T+ +b.dataset.d));
+document.getElementById('room').onclick=()=>setT(25);
+// zoom
+const zc=document.getElementById('zc');HAL.forEach((h,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=h.f;b.onclick=()=>{zi=i;zchips()};zc.appendChild(b)});
+function zchips(){[...zc.children].forEach((b,i)=>b.classList.toggle('on',i===zi));document.getElementById('mt').style.width=(HAL[zi].e/106*100)+'%'}
+const zx=document.getElementById('zoom').getContext('2d');zx.direction='ltr';
+function drawZoom(t){const h=HAL[zi],s=2.3,pol=h.r/11,d=Math.sin(t*2.2)*pol;zx.clearRect(0,0,360,170);
+ const gap=h.r*s*2.6*2+18,x1=180-gap/2,x2=180+gap/2;
+ zx.strokeStyle=`rgba(183,121,31,${0.25+0.6*Math.abs(d)})`;zx.lineWidth=1+5*Math.abs(d);zx.setLineDash([6,5]);zx.beginPath();zx.moveTo(x1+h.r*s*2.2,85);zx.lineTo(x2-h.r*s*2.2,85);zx.stroke();zx.setLineDash([]);
+ drawMol(zx,x1,85,0,h,d,s);drawMol(zx,x2,85,0,h,d,s);
+ if(Math.abs(d)>.15){zx.font='900 17px Tajawal';zx.textAlign='center';const sg=d>=0?1:-1;
+  [[x1,'1'],[x2,'2']].forEach(([x])=>{zx.fillStyle='#C0392B';zx.fillText('δ−',x+sg*h.r*s*1.9,85-h.r*s*1.6-4);zx.fillStyle='#2F6FDB';zx.fillText('δ+',x-sg*h.r*s*1.9,85-h.r*s*1.6-4)})}}
+// ---------- tab 2: evaporation
+const W2=260,H2=280,N2=30;let T2=25,run=false,tsec=0,ev=[];
+function mkLiquid(){return Array.from({length:N2},()=>({x:40+Math.random()*(W2-80),y:H2-20-Math.random()*110,vx:(Math.random()-.5),vy:(Math.random()-.5),a:Math.random()*6.28,esc:false}))}
+function resetEv(){ev=[0,1].map(p=>({p,ctx:document.getElementById('e'+p).getContext('2d'),mols:mkLiquid(),n:0}));tsec=0;run=false;
+ document.getElementById('go').textContent='▶ تشغيل';document.getElementById('tm').textContent='0 s';document.getElementById('c0').textContent=0;document.getElementById('c1').textContent=0;
+ document.getElementById('log2').textContent='اضغط «تشغيل» وراقب عدد الجزيئات التي تغادر كل كأس خلال 30 ثانية.'}
+function rate(p){return(p?0.55:0.13)*Math.exp((T2-25)/22)}
+function stepEv(b,dt){const left=b.mols.filter(m=>!m.esc);const level=H2-14-(left.length/N2)*140;
+ if(run&&left.length&&Math.random()<rate(b.p)*dt){const top=left.reduce((a,m)=>m.y<a.y?m:a);top.esc=true;top.vy=-2.2-Math.random();top.vx=(Math.random()-.5)*1.5}
+ const sp=0.35+0.5*(T2-10)/80;
+ b.mols.forEach(m=>{if(m.esc){m.x+=m.vx;m.y+=m.vy;m.a+=.1;return}
+  if(run){m.vx+=(Math.random()-.5)*.4;m.vy+=(Math.random()-.5)*.4;const c=Math.hypot(m.vx,m.vy)||1;m.vx=m.vx/c*sp;m.vy=m.vy/c*sp;m.x+=m.vx;m.y+=m.vy;m.a+=(Math.random()-.5)*.15}
+  if(m.x<42){m.x=42;m.vx=Math.abs(m.vx)}if(m.x>W2-42){m.x=W2-42;m.vx=-Math.abs(m.vx)}
+  if(m.y<level+8){m.y+=(level+8-m.y)*.2;m.vy=Math.abs(m.vy)}if(m.y>H2-24){m.y=H2-24;m.vy=-Math.abs(m.vy)}});
+ b.mols=b.mols.filter(m=>{if(m.esc&&m.y<-10){b.n++;return false}return true});
+ const ctx=b.ctx;ctx.clearRect(0,0,W2,H2);
+ ctx.fillStyle=b.p?'rgba(183,189,200,0.18)':'rgba(111,168,220,0.16)';ctx.fillRect(30,level,W2-60,H2-14-level);
+ ctx.strokeStyle='#8FA3C0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(30,110);ctx.lineTo(30,H2-12);ctx.lineTo(W2-30,H2-12);ctx.lineTo(W2-30,110);ctx.stroke();
+ if(!b.p){const L=b.mols.filter(m=>!m.esc);ctx.setLineDash([3,3]);ctx.strokeStyle='rgba(183,121,31,0.85)';ctx.lineWidth=2;
+  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const dx=L[i].x-L[j].x,dy=L[i].y-L[j].y;if(dx*dx+dy*dy<28*28){ctx.beginPath();ctx.moveTo(L[i].x,L[i].y);ctx.lineTo(L[j].x,L[j].y);ctx.stroke()}}ctx.setLineDash([])}
+ b.mols.forEach(m=>{ctx.save();ctx.translate(m.x,m.y);ctx.rotate(m.a);[-1,1].forEach(q=>{ctx.beginPath();ctx.arc(q*5.5,0,6,0,6.283);ctx.fillStyle=b.p?'#B7BDC8':(q<0?'#E0474C':'#6FA8DC');ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle='rgba(0,0,0,.3)';ctx.stroke()});ctx.restore()});
+ document.getElementById('c'+b.p).textContent=b.n}
+document.getElementById('tsl2').oninput=e=>{T2=+e.target.value;document.getElementById('tr2').textContent=T2+' °C'};
+document.getElementById('go').onclick=()=>{if(tsec>=30)resetEv();run=!run;document.getElementById('go').textContent=run?'⏸ إيقاف':'▶ تشغيل'};
+document.getElementById('rs').onclick=resetEv;
+// ---------- tabs + loop
+function tab(n){document.getElementById('p1').classList.toggle('hide',n!==1);document.getElementById('p2').classList.toggle('hide',n!==2);
+ document.getElementById('tb1').classList.toggle('on',n===1);document.getElementById('tb2').classList.toggle('on',n===2);CUR=n;
+ if(n===2){document.querySelector('.kicker').textContent='كيمياء ⁦2-1⁩ · الفصل 6 · ⁦6-2⁩ قوى التجاذب (مختبر الكيمياء: مقارنة معدلات التبخر)'}else{document.querySelector('.kicker').textContent='كيمياء ⁦2-1⁩ · الفصل 6 · ⁦6-2⁩ قوى التجاذب'}}
+let CUR=1;document.getElementById('tb1').onclick=()=>tab(1);document.getElementById('tb2').onclick=()=>tab(2);
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+ if(CUR===1){boxes.forEach(b=>stepBox(b,t,dt));drawZoom(t)}
+ else{if(run){tsec+=dt;if(tsec>=30){tsec=30;run=false;document.getElementById('go').textContent='▶ تشغيل من جديد';
+    document.getElementById('log2').innerHTML=`مرّت 30 ثانية: تبخّر <b>${ev[0].n}</b> من السائل القطبي و<b>${ev[1].n}</b> من السائل غير القطبي عند <b class="ltr">${T2} °C</b>.`}
+   document.getElementById('tm').textContent=Math.floor(tsec)+' s'}
+  ev.forEach(b=>stepEv(b,dt))}
+ requestAnimationFrame(loop)}
+resetEv();zchips();setT(25);document.getElementById('log').textContent='حرّك مؤشر درجة الحرارة؛ وعند تحوّل أي هالوجين من حالة إلى أخرى تُسجَّل درجة التحول في الجدول.';
+tab(Q.get('tab')==='evap'?2:1);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
