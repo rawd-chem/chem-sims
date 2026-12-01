@@ -203,7 +203,7 @@ function draw(){
 function say(t,w){S.msg=t;S.warn=!!w;status()}
 function tapSide(i){const n=S.sides[i];
  if(n===2)return say('في هذا الجانب <b style="color:#8B5CF6">زوج إلكترونات غير رابط</b> مكتمل، فلا ترتبط به ذرة. ابحث عن إلكترون منفرد برتقالي.',true);
- if(n===0)return say('لم يبقَ في هذا الجانب إلكترونات؛ انتقل إلكترونه إلى رابطة.',true);
+ if(n===0)return say(S.c==='H'?'للهيدروجين إلكترون واحد فقط، ولا توجد إلكترونات في هذا الجانب.':'لم يبقَ في هذا الجانب إلكترونات؛ انتقل إلكترونه إلى رابطة.',true);
  S.bonds[i]={el:S.sel,o:1};S.sides[i]=0;S.msg='';hint();draw()}
 function addPair(i){const b=S.bonds[i];
  if(b.o>=3)return say('هذه رابطة ثلاثية؛ ثلاثة أزواج مشتركة هي الحد الأعلى.',true);
@@ -221,7 +221,9 @@ function formula(){const cnt={};S.bonds.forEach(b=>{if(b)cnt[b.el]=(cnt[b.el]||0
  return[S.c+ks.map(k=>k+(cnt[k]>1?SUB[cnt[k]]:'')).join(''),''] }
 function isDone(){return S.bonds.some(b=>b)&&centralCount()===TGT(S.c)&&S.bonds.every(b=>!b||E[b.el].v+b.o===TGT(b.el))}
 
-function hint(keep){if(isDone())return;
+function hint(keep){
+ if(S.c==='H'&&S.bonds.some(b=>b)){const m='ارتبط <b>الهيدروجين</b> بذرة واحدة فاكتمل حوله إلكترونان، ولم يبقَ فيه إلكترون منفرد لذرة ثانية؛ <b>لذلك لا يكون الهيدروجين ذرةً مركزية</b>.';S.msg=(keep&&S.msg?S.msg+' ':'')+m;S.warn=false;return}
+ if(isDone())return;
  const cu=cenUnpaired();const lack=S.bonds.map((b,i)=>b&&E[b.el].v+b.o<TGT(b.el)?i:-1).filter(i=>i>=0);
  let t='';
  if(lack.length&&cu>0){const b=S.bonds[lack[0]];t=`حول ذرة <b class="ltr">${b.el}</b> ${E[b.el].v+b.o} إلكترونات فقط، وما زال فيها وفي الذرة المركزية إلكترون منفرد. <b>اضغط على الرابطة</b> بينهما لتتشاركا زوجًا آخر.`}
@@ -245,12 +247,12 @@ function status(){
  const r=document.getElementById('res');
  if(isDone()){const[f,name]=formula();if(TARGETS.includes(f))S.done.add(f);
   const nb=S.bonds.filter(b=>b).length;
-  let note='';if(S.c==='H')note='<p class="note">لاحظ: ارتبط الهيدروجين بذرة واحدة فقط؛ لذلك لا يكون ذرةً مركزية.</p>';
+  let note='';
   r.innerHTML=`<h3>اكتمل الجزيء ✓ <span class="ltr" style="font-size:22px">${f}</span>${name?' · '+name:''}</h3>
    <p>الذرة المركزية: <b class="ltr">${S.c}</b> (ترتبط ${nb===1?'بذرة واحدة':nb===2?'بذرتين':'بـ'+nb+' ذرات'})</p>
    <p>الروابط حولها: <b>${bondText()}</b></p>
    <p>الأزواج غير الرابطة عليها: <b>${lpText()}</b></p>${note}`;
-  r.style.display='block';if(!S.warn){m.innerHTML='حول كل ذرة العدد المكتمل من الإلكترونات.';m.className='msg'}}
+  r.style.display='block';if(!S.warn&&S.c!=='H'){m.innerHTML='حول كل ذرة العدد المكتمل من الإلكترونات.';m.className='msg'}}
  else r.style.display='none';
  const tg=document.getElementById('targets');tg.innerHTML='';
  TARGETS.forEach(f=>{const s=document.createElement('span');s.className='tg'+(S.done.has(f)?' ok':'');s.textContent=f;tg.appendChild(s)})}
