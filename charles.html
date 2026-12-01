@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قانون شارل · الكيمياء التفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C38;--navy2:#1B2B52;--teal:#39C2B2;--teal-d:#1A8F83;--mint:#7FE3D6;--ink:#14203B;--muted:#5B6A86;--line:#DCE5F0;--bench:#F4F7FB;--amber:#F2A73B;--red:#E0533D}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bench);color:var(--ink);font-family:Tajawal,system-ui,sans-serif}
+button{font-family:inherit}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 22px 14px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -60px -90px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(57,194,178,.35),transparent 70%)}
+.hwrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.kicker{color:var(--mint);font-weight:700;font-size:14px}
+h1{margin:2px 0 4px;font-size:clamp(22px,3.2vw,32px);font-weight:900}
+.sub{color:#C9D7E8;font-size:15px;margin:0;line-height:1.7}
+main{max-width:1180px;margin:0 auto;padding:14px 14px 24px;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(15,28,56,.06);min-width:0}
+.ctitle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ctitle h2{margin:0;font-size:16px;font-weight:800}
+.lbl{font-size:14px;font-weight:700;color:var(--muted)}
+.tctl{display:flex;align-items:center;gap:10px;padding:12px 14px;flex-wrap:wrap}
+.reads{display:flex;gap:10px;flex-wrap:wrap;padding:12px 14px 0}
+.rd{border-radius:14px;padding:4px 14px;text-align:center;min-width:110px}
+.rd small{display:block;font-size:13px;font-weight:800}
+.rd b{display:block;font-size:27px;font-weight:900;direction:ltr}
+.rK{background:#FFF4E0;border:2px solid #F5D9A6;color:#8A5A10}
+.rC{background:#FDECEA;border:2px solid #F3C4BC;color:#9B3424}
+.rV{background:#E6F7F4;border:2px solid #B4E6DE;color:#11695F}
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px;cursor:pointer;color:var(--ink)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:#3a2600}
+.btn.alt{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.bset{display:flex;gap:6px;flex-wrap:wrap;direction:ltr}
+input[type=range]{flex:1;min-width:200px;accent-color:var(--red);height:28px;direction:ltr}
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+canvas{display:block;width:100%}
+.msg{margin:0 14px 12px;padding:9px 12px;border-radius:12px;background:#FFF4E0;border:1px solid #F5D9A6;color:#6b4508;font-weight:800;font-size:15px;line-height:1.7;min-height:44px}
+table{width:calc(100% - 28px);margin:12px 14px 14px;border-collapse:collapse;font-size:15px}
+th{background:var(--navy);color:#fff;font-weight:800;padding:7px 6px;font-size:13.5px}
+td{border:1px solid var(--line);padding:7px 6px;text-align:center;font-weight:800;direction:ltr}
+.note{padding:0 14px 12px;color:var(--muted);font-size:13.5px;line-height:1.8;margin:0}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="kicker">كيمياء ⁦2-1⁩ · الفصل 7 · ⁦7-1⁩ قوانين الغازات</div>
+  <h1>تسخين الغاز عند ضغط ثابت: قانون شارل</h1>
+  <p class="sub">غاز محبوس تحت مكبس يتحرك بحرية، فيبقى الضغط ثابتًا. تغيير درجة الحرارة وقراءة الحجم من المسطرة، ثم تسجيل القراءات ورسمها.</p>
+</div></header>
+
+<main>
+<section class="card">
+  <div class="ctitle"><h2>١. درجة الحرارة</h2><span class="lbl">الضغط ثابت، وكمية الغاز ثابتة</span></div>
+  <div class="reads">
+    <div class="rd rK"><small>بالكلفن</small><b id="rK">300 K</b></div>
+    <div class="rd rC"><small>بالسيليزية</small><b id="rC">27 °C</b></div>
+    <div class="rd rV"><small>حجم الغاز</small><b id="rV">150 mL</b></div>
+  </div>
+  <div class="tctl">
+    <input type="range" id="sl" min="50" max="600" step="1" value="300">
+    <div class="bset"><button class="btn" data-d="-10">−10</button><button class="btn" data-d="-1">−1</button><button class="btn" data-d="1">+1</button><button class="btn" data-d="10">+10</button></div>
+  </div>
+  <div class="tctl" style="padding-top:0">
+    <button class="btn main" id="rec">📌 تسجيل القراءة</button>
+    <button class="btn alt" id="ext">مدّ الخط حتى الحجم صفر</button>
+    <button class="btn" id="clr">مسح القراءات</button>
+  </div>
+  <div class="msg" id="msg">تحريك المؤشر لتغيير درجة الحرارة، ثم الضغط على «تسجيل القراءة».</div>
+</section>
+
+<div class="two">
+<section class="card">
+  <div class="ctitle"><h2>٢. الأسطوانة</h2><span class="lbl">الحجم يُقرأ من المسطرة بالمليلتر</span></div>
+  <canvas id="cy"></canvas>
+</section>
+<section class="card">
+  <div class="ctitle"><h2>٣. التمثيل البياني: الحجم ودرجة الحرارة</h2></div>
+  <canvas id="gr"></canvas>
+  <p class="note">المحور الأفقي درجة الحرارة بالكلفن (وتحتها بالسيليزية)، والرأسي حجم الغاز بالمليلتر. كل نقطة حمراء قراءة مسجلة.</p>
+</section>
+</div>
+
+<section class="card">
+  <div class="ctitle"><h2>٤. القراءات المسجلة</h2></div>
+  <table><thead><tr><th>درجة الحرارة (K)</th><th>درجة الحرارة <span dir="ltr">(°C)</span></th><th>الحجم (mL)</th><th>الحجم ÷ درجة الحرارة بالكلفن</th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+</main>
+<div class="foot"><span>غاز مثالي: الحجم ⁦150 mL⁩ عند ⁦300 K⁩. الغازات الحقيقية تتحول إلى سوائل قبل الوصول إلى درجات الحرارة المنخفضة جدًا.</span><span>محاكاة من تصميم دليل «الكيمياء التفاعلية» · أ. عبير حمود الخماش</span></div>
+
+<script>
+const k=0.5; let T=300, ext=false; const REC=[];
+const V=t=>k*t;
+const minus=s=>String(s).replace('-','−');
+const fmtV=v=>(Math.round(v*10)/10).toString();
+const sl=document.getElementById('sl');
+function setT(t){T=Math.max(50,Math.min(600,Math.round(t)));sl.value=T;
+  document.getElementById('rK').textContent=T+' K';document.getElementById('rC').textContent=minus(T-273)+' °C';document.getElementById('rV').textContent=fmtV(V(T))+' mL';drawGraph()}
+sl.addEventListener('input',e=>setT(+e.target.value));
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>setT(T+ +b.dataset.d));
+const msg=h=>document.getElementById('msg').innerHTML=h;
+document.getElementById('rec').onclick=()=>{
+  if(REC.some(r=>r===T)){msg('القراءة عند ⁦'+T+' K⁩ مسجلة من قبل.');return}
+  REC.push(T);REC.sort((a,b)=>a-b);renderTable();drawGraph();
+  msg('سُجّلت القراءة: ⁦'+T+' K⁩ (⁦'+minus(T-273)+' °C⁩) والحجم ⁦'+fmtV(V(T))+' mL⁩.')};
+document.getElementById('ext').onclick=()=>{
+  if(REC.length<2){msg('يلزم تسجيل قراءتين على الأقل قبل مدّ الخط.');return}
+  ext=true;drawGraph();msg('مُدّ الخط المتقطع حتى أصبح الحجم صفرًا عند ⁦0 K⁩، أي ⁦−273 °C⁩. هذه الدرجة تسمى <b>الصفر المطلق</b>: أدنى درجة حرارة ممكنة نظريًا.')};
+document.getElementById('clr').onclick=()=>{REC.length=0;ext=false;renderTable();drawGraph();msg('مُسحت القراءات.')};
+function renderTable(){document.getElementById('tb').innerHTML=REC.length?REC.map(t=>'<tr><td>'+t+'</td><td>'+minus(t-273)+'</td><td>'+fmtV(V(t))+'</td><td>'+(V(t)/t).toFixed(2)+'</td></tr>').join(''):'<tr><td colspan="4" style="color:#9AA6BC">لا توجد قراءات بعد</td></tr>'}
+renderTable();
+
+// ---------- cylinder ----------
+const cy=document.getElementById('cy'), cc=cy.getContext('2d');
+const CW=320, CH=400, cx0=110, cx1=250, yb=372, ytop=40, VMAX=320;
+const yOf=v=>yb-(yb-ytop)*v/VMAX;
+const P=[];for(let i=0;i<34;i++)P.push({x:cx0+15+Math.random()*(cx1-cx0-30),y:yb-20-Math.random()*120,a:Math.random()*6.28});
+let py=yOf(V(T));
+function drawCyl(){
+  const r=window.devicePixelRatio||1;if(cy.width!==CW*r){cy.width=CW*r;cy.height=CH*r}
+  cc.setTransform(r,0,0,r,0,0);cc.clearRect(0,0,CW,CH);
+  py+=(yOf(V(T))-py)*0.12;
+  // gas
+  cc.fillStyle='rgba(90,169,230,.10)';cc.fillRect(cx0,py,cx1-cx0,yb-py);
+  const sp=0.6+T/110;
+  for(const p of P){p.a+=(Math.random()-.5)*0.5;p.x+=Math.cos(p.a)*sp;p.y+=Math.sin(p.a)*sp;
+    if(p.x<cx0+6){p.x=cx0+6;p.a=Math.PI-p.a}if(p.x>cx1-6){p.x=cx1-6;p.a=Math.PI-p.a}
+    if(p.y<py+16){p.y=py+16;p.a=-p.a}if(p.y>yb-6){p.y=yb-6;p.a=-p.a}
+    cc.fillStyle='#2F6FB3';cc.beginPath();cc.arc(p.x,p.y,4.2,0,7);cc.fill()}
+  // walls
+  cc.strokeStyle='#7C8DA8';cc.lineWidth=4;cc.beginPath();cc.moveTo(cx0,ytop-14);cc.lineTo(cx0,yb);cc.lineTo(cx1,yb);cc.lineTo(cx1,ytop-14);cc.stroke();
+  // piston + weight
+  cc.fillStyle='#E0533D';cc.fillRect(cx0+2,py-12,cx1-cx0-4,12);
+  cc.fillStyle='#3A465E';cc.fillRect((cx0+cx1)/2-4,py-34,8,22);
+  cc.fillStyle='#55627C';cc.fillRect((cx0+cx1)/2-26,py-56,52,22);
+  cc.fillStyle='#fff';cc.font='800 11px Tajawal';cc.textAlign='center';cc.direction='rtl';cc.fillText('ثقل',(cx0+cx1)/2,py-41);
+  // ruler (on the left)
+  cc.strokeStyle='#14203B';cc.fillStyle='#14203B';cc.lineWidth=1.2;cc.direction='ltr';cc.textAlign='right';
+  for(let v=0;v<=VMAX;v+=10){const y=yOf(v);const big=v%50==0;cc.beginPath();cc.moveTo(cx0-6,y);cc.lineTo(cx0-6-(big?16:8),y);cc.stroke();
+    if(big){cc.font='800 13px Tajawal';cc.fillText(String(v),cx0-26,y+4)}}
+  cc.font='800 13px Tajawal';cc.textAlign='center';cc.fillText('mL',cx0-40,ytop-20);
+  // pointer at piston bottom
+  cc.strokeStyle='#E0533D';cc.lineWidth=2;cc.setLineDash([5,4]);cc.beginPath();cc.moveTo(cx0-24,py);cc.lineTo(cx0+2,py);cc.stroke();cc.setLineDash([]);
+  // thermometer on right
+  const tx=cx1+40, t0=yb-10, t1=ytop+10;cc.fillStyle='#EEF1F6';cc.strokeStyle='#9FB0C8';cc.lineWidth=2;
+  cc.beginPath();cc.roundRect?cc.roundRect(tx-7,t1,14,t0-t1,7):cc.rect(tx-7,t1,14,t0-t1);cc.fill();cc.stroke();
+  const th=t0-(t0-t1)*(T-50)/550;cc.fillStyle='#E0533D';cc.fillRect(tx-4,th,8,t0-th);cc.beginPath();cc.arc(tx,t0+6,11,0,7);cc.fill();
+  requestAnimationFrame(drawCyl);
+}
+requestAnimationFrame(drawCyl);
+
+// ---------- graph ----------
+const gr=document.getElementById('gr'), gc=gr.getContext('2d');
+let GW=520, GH=380; const ML=52, MR=16, MT=28, MB=62;
+const gx=t=>ML+(GW-ML-MR)*t/600, gy=v=>GH-MB-(GH-MT-MB)*v/320;
+function drawGraph(){
+  GW=Math.round(Math.max(330,Math.min(640,gr.clientWidth||520)));GH=Math.round(Math.max(320,GW*0.72));
+  const r=window.devicePixelRatio||1;gr.width=GW*r;gr.height=GH*r;gc.setTransform(r,0,0,r,0,0);
+  gc.fillStyle='#fff';gc.fillRect(0,0,GW,GH);
+  gc.strokeStyle='#E6ECF4';gc.lineWidth=1;
+  for(let t=0;t<=600;t+=100){gc.beginPath();gc.moveTo(gx(t),gy(0));gc.lineTo(gx(t),gy(320));gc.stroke()}
+  for(let v=0;v<=300;v+=50){gc.beginPath();gc.moveTo(gx(0),gy(v));gc.lineTo(gx(600),gy(v));gc.stroke()}
+  gc.strokeStyle='#14203B';gc.lineWidth=1.6;gc.beginPath();gc.moveTo(gx(0),gy(320));gc.lineTo(gx(0),gy(0));gc.lineTo(gx(600),gy(0));gc.stroke();
+  gc.fillStyle='#14203B';gc.direction='ltr';gc.font='800 12px Tajawal';
+  gc.textAlign='center';for(let t=0;t<=600;t+=100){gc.fillText(String(t),gx(t),gy(0)+16)}
+  gc.fillStyle='#9B3424';gc.font='700 11px Tajawal';[[0,'−273'],[273,'0'],[573,'300']].forEach(([t,s])=>{gc.fillText(s,gx(t),gy(0)+31);gc.beginPath();gc.moveTo(gx(t),gy(0));gc.lineTo(gx(t),gy(0)+5);gc.stroke()});
+  gc.fillStyle='#14203B';gc.font='800 12px Tajawal';gc.textAlign='right';for(let v=0;v<=300;v+=50)gc.fillText(String(v),gx(0)-6,gy(v)+4);
+  // axis titles
+  pair('درجة الحرارة','(K)',(gx(0)+gx(600))/2+60,GH-10,'#14203B');pair('بالسيليزية','(°C)',gx(0)+40,GH-10,'#9B3424');
+  pair('الحجم','(mL)',ML+20,16,'#14203B');
+  // line through recorded points
+  if(REC.length>=2){const a=REC[0],b=REC[REC.length-1];gc.strokeStyle='#1A8F83';gc.lineWidth=2.6;gc.beginPath();gc.moveTo(gx(a),gy(V(a)));gc.lineTo(gx(b),gy(V(b)));gc.stroke();
+    if(ext){gc.setLineDash([7,6]);gc.strokeStyle='#E0533D';gc.beginPath();gc.moveTo(gx(a),gy(V(a)));gc.lineTo(gx(0),gy(0));gc.stroke();gc.setLineDash([]);
+      gc.fillStyle='#E0533D';gc.beginPath();gc.arc(gx(0),gy(0),6,0,7);gc.fill();
+      const s='الصفر المطلق: الحجم صفر';gc.font='800 12.5px Tajawal';gc.direction='rtl';gc.textAlign='left';
+      gc.fillStyle='rgba(255,255,255,.9)';gc.fillRect(gx(0)+8,gy(0)-30,gc.measureText(s).width+8,19);gc.fillStyle='#B0341F';gc.fillText(s,gx(0)+12,gy(0)-16)}}
+  REC.forEach(t=>{gc.fillStyle='#E0533D';gc.strokeStyle='#fff';gc.lineWidth=2;gc.beginPath();gc.arc(gx(t),gy(V(t)),6,0,7);gc.fill();gc.stroke()});
+  // current
+  gc.strokeStyle='rgba(242,167,59,.9)';gc.lineWidth=2;gc.setLineDash([4,4]);gc.beginPath();gc.moveTo(gx(T),gy(0));gc.lineTo(gx(T),gy(V(T)));gc.lineTo(gx(0),gy(V(T)));gc.stroke();gc.setLineDash([]);
+  gc.fillStyle='#F2A73B';gc.beginPath();gc.arc(gx(T),gy(V(T)),5,0,7);gc.fill();
+}
+function pair(ar,un,cx,y,col){gc.font='800 13px Tajawal';gc.direction='rtl';const wa=gc.measureText(ar).width;gc.direction='ltr';const wu=gc.measureText(un).width;const tot=wa+wu+5;
+  gc.fillStyle=col;gc.textAlign='left';gc.direction='ltr';gc.fillText(un,cx-tot/2,y);gc.direction='rtl';gc.textAlign='right';gc.fillText(ar,cx+tot/2,y);gc.textAlign='center'}
+setT(300);
+document.fonts&&document.fonts.ready.then(drawGraph);
+window.addEventListener('resize',drawGraph);
+</script>
+</body>
+</html>

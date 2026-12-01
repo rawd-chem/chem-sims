@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خريطة حالات الماء · الكيمياء التفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C38;--navy2:#1B2B52;--teal:#39C2B2;--teal-d:#1A8F83;--mint:#7FE3D6;--ink:#14203B;--muted:#5B6A86;--line:#DCE5F0;--bench:#F4F7FB;--amber:#F2A73B;--red:#E0533D}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bench);color:var(--ink);font-family:Tajawal,system-ui,sans-serif}
+button{font-family:inherit}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 22px 14px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -60px -90px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(57,194,178,.35),transparent 70%)}
+.hwrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.kicker{color:var(--mint);font-weight:700;font-size:14px}
+h1{margin:2px 0 4px;font-size:clamp(22px,3.2vw,32px);font-weight:900}
+.sub{color:#C9D7E8;font-size:15px;margin:0;line-height:1.7}
+main{max-width:1180px;margin:0 auto;padding:14px 14px 24px;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(15,28,56,.06);min-width:0}
+.ctitle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ctitle h2{margin:0;font-size:16px;font-weight:800}
+.lbl{font-size:14px;font-weight:700;color:var(--muted)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:12px 14px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:14px;padding:5px 12px;font-weight:800;font-size:14px;cursor:pointer;text-align:center;line-height:1.35;color:var(--ink)}
+.chip b{display:block;font-size:16px;font-weight:900;direction:ltr}
+.chip.on{border-color:var(--navy);background:#EEF2FA}
+.tctl{display:flex;align-items:center;gap:10px;padding:0 14px 14px;flex-wrap:wrap}
+.tread{font-size:28px;font-weight:900;direction:ltr;min-width:130px;text-align:center;background:#FFF4E0;border:2px solid #F5D9A6;border-radius:14px;padding:2px 12px;color:#8A5A10}
+.pread{font-size:20px;font-weight:900;direction:ltr;text-align:center;background:#EEF2FA;border:2px solid #D3DCEC;border-radius:14px;padding:4px 12px;color:var(--navy2)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:800;font-size:15px;cursor:pointer;color:var(--ink)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:#3a2600}
+.btn:disabled{opacity:.5}
+input[type=range]{flex:1;min-width:200px;accent-color:var(--red);height:28px;direction:ltr}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+canvas{display:block;width:100%;touch-action:none}
+#dg{cursor:crosshair}
+.state{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.badge{border-radius:999px;padding:4px 14px;font-weight:900;font-size:17px;color:#fff;background:#888}
+.b-solid{background:#6B4FA0}.b-liquid{background:#1A8F83}.b-gas{background:#3E8FD0}.b-sc{background:#C2457E}.b-mix{background:#B7791F}
+.desc{font-size:15px;font-weight:700;color:var(--muted);line-height:1.7}
+.msg{margin:0 14px 12px;padding:9px 12px;border-radius:12px;background:#FFF4E0;border:1px solid #F5D9A6;color:#6b4508;font-weight:800;font-size:15px;line-height:1.7;min-height:44px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:8px 14px 12px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-left:5px;vertical-align:-2px;border:1px solid rgba(0,0,0,.15)}
+table{width:calc(100% - 28px);margin:12px 14px 14px;border-collapse:collapse;font-size:14.5px}
+th{background:var(--navy);color:#fff;font-weight:800;padding:7px 6px;font-size:13.5px}
+td{border:1px solid var(--line);padding:7px 6px;text-align:center;font-weight:800}
+td.q{color:#9AA6BC}
+td.p{direction:ltr}
+.note{padding:0 14px 12px;color:var(--muted);font-size:13.5px;line-height:1.8;margin:0}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="kicker">كيمياء ⁦2-1⁩ · الفصل 6 · ⁦6-4⁩ تغيرات الحالة الفيزيائية</div>
+  <h1>خريطة حالات الماء: مخطط الحالة الفيزيائية</h1>
+  <p class="sub">اختيار الضغط، ثم تسخين الجليد من ⁦−30 °C⁩، ومشاهدة متى ينصهر ومتى يغلي، وأين يقع ذلك على المخطط.</p>
+</div></header>
+
+<main>
+<section class="card">
+  <div class="ctitle"><h2>١. اختيار الضغط</h2><span class="lbl">الضغط يبقى ثابتًا أثناء التسخين</span></div>
+  <div class="chips" id="chips"></div>
+  <div class="tctl">
+    <span class="lbl">درجة الحرارة</span>
+    <div class="tread" id="tread">−30 °C</div>
+    <div class="pread" id="pread">1 atm</div>
+    <button class="btn main" id="heat">▶ تسخين من ⁦−30 °C⁩</button>
+    <button class="btn" id="pause" disabled>⏸ إيقاف مؤقت</button>
+  </div>
+  <div class="tctl"><span class="lbl">أو تحريك درجة الحرارة يدويًا:</span><input type="range" id="sl" min="0" max="1000" value="0"></div>
+</section>
+
+<div class="two">
+<section class="card">
+  <div class="ctitle"><h2>٢. مخطط الحالة الفيزيائية للماء</h2><span class="lbl">يمكن الضغط على أي نقطة في المخطط</span></div>
+  <canvas id="dg"></canvas>
+  <div class="legend">
+    <span><i style="background:#E4DAF6"></i>صلب (جليد)</span>
+    <span><i style="background:#CFF1EC"></i>سائل (ماء)</span>
+    <span><i style="background:#DCEBFB"></i>غاز (بخار)</span>
+    <span><i style="background:#F8DDEB"></i>فوق النقطة الحرجة</span>
+    <span><i style="background:#E0533D;border-radius:50%"></i>حالة الماء الآن</span>
+  </div>
+  <p class="note">المحور الأفقي درجة الحرارة، والرأسي الضغط. الخطوط الداكنة تفصل بين الحالات، والخط البرتقالي المتقطع هو الضغط المختار. المخطط ليس بمقياس رسم حقيقي.</p>
+</section>
+<section class="card">
+  <div class="ctitle"><h2>٣. جزيئات الماء</h2><span class="lbl">الأحمر أكسجين، والأبيض هيدروجين</span></div>
+  <canvas id="bx"></canvas>
+  <div class="state"><span class="badge" id="badge">صلب</span><span class="desc" id="desc"></span></div>
+  <div class="msg" id="msg">اختيار ضغط من الأعلى، ثم الضغط على «تسخين».</div>
+</section>
+</div>
+
+<section class="card">
+  <div class="ctitle"><h2>٤. سجل النتائج</h2><span class="lbl">يمتلئ تلقائيًا بعد كل تسخين كامل</span></div>
+  <table><thead><tr><th>الضغط</th><th>ينصهر الجليد عند</th><th>يغلي الماء عند</th><th>ملاحظة</th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+</main>
+<div class="foot"><span>درجات الغليان محسوبة من ضغط بخار الماء (تقريبًا)، وقيم النقطتين الثلاثية والحرجة مرجعية.</span><span>محاكاة من تصميم دليل «الكيمياء التفاعلية» · أ. عبير حمود الخماش</span></div>
+
+<script>
+// ---------- physics ----------
+const ant=T=>Math.pow(10,8.07131-1730.63/(233.426+T))/760;
+const K=0.006/ant(0.01);
+const Pvap=T=>K*ant(T);
+const Tb=P=>1730.63/(8.07131-Math.log10(P*760/K))-233.426;
+const Psub=T=>0.006*Math.exp(-6134*(1/(T+273.15)-1/273.16));
+const Tsub=P=>1/(1/273.16-Math.log(P/0.006)/6134)-273.15;
+const TC=374, PC=Pvap(374);
+// schematic axes (piecewise linear)
+const TX=[[-30,0],[0,.13],[0.01,.19],[100,.56],[120,.63],[374,.90],[400,1]];
+// pressure: linear up to 2 atm, logarithmic above (keeps the curve smooth)
+const lg=P=>P<=2?P:2+Math.log(P/2), ilg=u=>u<=2?u:2*Math.exp(u-2);
+const PY=[[0,0],[0.006,.17],[0.5,.40],[1,.52],[2,.63],[lg(PC),.86],[lg(260),1]];
+function pw(tab,v){for(let i=1;i<tab.length;i++){if(v<=tab[i][0]||i==tab.length-1){const[a,fa]=tab[i-1],[b,fb]=tab[i];return fa+(fb-fa)*(v-a)/(b-a)}}}
+function ipw(tab,f){for(let i=1;i<tab.length;i++){if(f<=tab[i][1]||i==tab.length-1){const[a,fa]=tab[i-1],[b,fb]=tab[i];return a+(b-a)*(f-fa)/(fb-fa)}}}
+const fx=T=>pw(TX,T), tx=f=>ipw(TX,f), fy=P=>pw(PY,lg(P)), py=f=>ilg(ipw(PY,f));
+const xm=yf=>.19+(.13-.19)*(yf-.17)/(1-.17);  // melting line (leans left, as for water)
+function state(T,P){
+  if(Math.abs(P-0.006)<1e-9) return T<0.01-1e-9?'solid':'gas';
+  if(P<0.006) return (T<0.01&&P>Psub(T))?'solid':'gas';
+  if(fx(T)<xm(fy(P))-1e-12) return 'solid';
+  if(T>=TC) return P>=PC?'sc':'gas';
+  return P>Pvap(T)?'liquid':'gas';
+}
+// ---------- formatting ----------
+const minus=s=>String(s).replace('-','−');
+function fmtT(T){ if(T>=-0.0005&&T<0.0099) return '0'; if(Math.abs(T-0.01)<0.0006) return '0.01'; return minus(Math.round(T)); }
+function fmtP(P){ if(P<0.01) return (+P.toFixed(3)).toString(); if(P<10) return (+P.toFixed(2)).toString(); return Math.round(P).toString(); }
+const L=s=>'⁦'+s+'⁩';
+
+// ---------- presets ----------
+const PRE=[
+ {p:0.004,name:'ضغط منخفض جدًا'},
+ {p:0.006,name:'ضغط منخفض'},
+ {p:0.5,name:'قمة جبل عالٍ جدًا'},
+ {p:1,name:'جدة (سطح البحر)'},
+ {p:2,name:'قدر الضغط'},
+ {p:250,name:'ضغط عالٍ جدًا'}];
+const LOG={}; PRE.forEach(o=>LOG[o.p]={m:'',b:'',n:''});
+let P=1, xf=0, T=-30, preset=1;
+let running=false, paused=false, hold=0, holdMode=null, runP=null;
+let mode='solid';
+
+const chips=document.getElementById('chips');
+PRE.forEach(o=>{const b=document.createElement('button');b.className='chip';b.innerHTML=o.name+'<b>'+fmtP(o.p)+' atm</b>';b.onclick=()=>{if(running)stopRun();setP(o.p,true)};o.el=b;chips.appendChild(b)});
+function setP(p,isPre){P=p;preset=isPre?p:null;PRE.forEach(o=>o.el.classList.toggle('on',isPre&&o.p===p));document.getElementById('pread').textContent=fmtP(P)+' atm';update(true)}
+function setX(f){xf=Math.max(0,Math.min(1,f));T=tx(xf);document.getElementById('sl').value=Math.round(xf*1000)}
+
+// ---------- table ----------
+function renderTable(){
+  document.getElementById('tb').innerHTML=PRE.map(o=>{const r=LOG[o.p];const c=v=>v?'<td>'+v+'</td>':'<td class="q">؟</td>';
+    return '<tr><td class="p">'+fmtP(o.p)+' atm</td>'+c(r.m)+c(r.b)+(r.n?'<td>'+r.n+'</td>':'<td class="q">—</td>')+'</tr>'}).join('');
+}
+renderTable();
+
+// ---------- messages ----------
+const NAME={solid:'صلب',liquid:'سائل',gas:'غاز',sc:'فوق النقطة الحرجة'};
+const DESC={solid:'جليد: الجزيئات متراصة في ترتيب منتظم وتهتز في أماكنها.',liquid:'ماء سائل: الجزيئات متقاربة وتنزلق بعضها فوق بعض.',gas:'بخار ماء: الجزيئات متباعدة وتتحرك بسرعة في كل الوعاء.',sc:'فوق النقطة الحرجة لا يوجد سائل ولا غاز منفصلان، ولا تظهر فقاعات غليان.'};
+const MIXD={sl:['جليد + ماء','على الخط الفاصل بين الصلب والسائل: جليد وماء معًا (انصهار أو تجمد).'],lg:['ماء + بخار','على الخط الفاصل بين السائل والغاز: ماء وبخار معًا (غليان أو تكاثف).'],sg:['جليد + بخار','على الخط الفاصل بين الصلب والغاز: جليد وبخار معًا (تسامٍ).'],tri:['جليد + ماء + بخار','النقطة الثلاثية: الحالات الثلاث معًا.'],crit:['النقطة الحرجة','النقطة الحرجة: بعدها لا يمكن أن يوجد الماء سائلًا.']};
+function setMsg(h){document.getElementById('msg').innerHTML=h}
+
+// ---------- diagram ----------
+const dg=document.getElementById('dg'), dc=dg.getContext('2d');
+let DW=560, DH=400; const ML=50, MR=12, MT=30, MB=46; let PWd=DW-ML-MR, PHd=DH-MT-MB;
+function sizeDiag(){const w=Math.round(Math.max(330,Math.min(620,dg.clientWidth||560)));if(w!==DW||!bg){DW=w;DH=Math.round(Math.max(330,w*0.74));PWd=DW-ML-MR;PHd=DH-MT-MB;bg=null}}
+const X=f=>ML+f*PWd, Y=f=>MT+(1-f)*PHd;
+let bg=null;
+function buildBg(){
+  bg=document.createElement('canvas');bg.width=PWd;bg.height=PHd;const c=bg.getContext('2d');const im=c.createImageData(PWd,PHd);
+  const col={solid:[228,218,246],liquid:[207,241,236],gas:[220,235,251],sc:[248,221,235]};
+  for(let j=0;j<PHd;j++){const p=py(1-(j+.5)/PHd);for(let i=0;i<PWd;i++){const t=tx((i+.5)/PWd);const k=col[state(t,p)];const o=(j*PWd+i)*4;im.data[o]=k[0];im.data[o+1]=k[1];im.data[o+2]=k[2];im.data[o+3]=255}}
+  c.putImageData(im,0,0);
+}
+// boundary polylines in fraction space
+const CURV={sub:[],melt:[],vap:[]};
+for(let t=-30;t<=0.01;t+=0.25)CURV.sub.push([fx(Math.min(t,0.01)),fy(Psub(Math.min(t,0.01)))]);
+CURV.sub.push([fx(0.01),fy(0.006)]);
+CURV.melt=[[.19,.17],[xm(1),1]];
+for(let i=0;i<=400;i++){const t=0.01+(TC-0.01)*i/400;CURV.vap.push([fx(t),fy(Pvap(t))])}
+function drawDiagram(){
+  sizeDiag();const r=window.devicePixelRatio||1;dg.width=DW*r;dg.height=DH*r;dc.setTransform(r,0,0,r,0,0);
+  dc.clearRect(0,0,DW,DH);dc.fillStyle='#fff';dc.fillRect(0,0,DW,DH);
+  if(!bg)buildBg();dc.drawImage(bg,ML,MT);
+  // curves
+  dc.strokeStyle='#22304F';dc.lineWidth=2.6;dc.lineJoin='round';
+  for(const k in CURV){dc.beginPath();CURV[k].forEach(([a,b],i)=>i?dc.lineTo(X(a),Y(b)):dc.moveTo(X(a),Y(b)));dc.stroke()}
+  // axes
+  dc.strokeStyle='#14203B';dc.lineWidth=1.6;dc.beginPath();dc.moveTo(X(0),Y(1));dc.lineTo(X(0),Y(0));dc.lineTo(X(1),Y(0));dc.stroke();
+  dc.font='700 12px Tajawal';dc.fillStyle='#14203B';dc.direction='ltr';
+  // T ticks
+  [[0,'0'],[0.01,'0.01'],[100,'100'],[374,'374']].forEach(([t,s],i)=>{const x=X(fx(t));
+    dc.setLineDash([3,4]);dc.strokeStyle='rgba(20,32,59,.35)';dc.lineWidth=1;dc.beginPath();dc.moveTo(x,Y(0));dc.lineTo(x,Y(1));dc.stroke();dc.setLineDash([]);
+    dc.textAlign='center';dc.fillText(s,x+(i==0?-8:i==1?10:0),Y(0)+16)});
+  // P ticks
+  [[0.006,'0.006'],[0.5,'0.5'],[1,'1'],[2,'2'],[PC,'218']].forEach(([p,s])=>{const y=Y(fy(p));
+    dc.setLineDash([3,4]);dc.strokeStyle='rgba(20,32,59,.35)';dc.lineWidth=1;dc.beginPath();dc.moveTo(X(0),y);dc.lineTo(X(1),y);dc.stroke();dc.setLineDash([]);
+    dc.textAlign='right';dc.fillText(s,X(0)-6,y+4)});
+  dc.font='800 13px Tajawal';dc.direction='rtl';dc.textAlign='center';
+  pair('درجة الحرارة','(°C)',X(.5),DH-8);pair('الضغط','(atm)',ML+40,15);
+  // region labels
+  dc.font='900 17px Tajawal';
+  dc.fillStyle='#5A3F8E';dc.fillText('صلب',X(.07),Y(.75));
+  dc.fillStyle='#14756B';dc.fillText('سائل',X(.42),Y(.75));
+  dc.fillStyle='#2D6FAE';dc.fillText('غاز',X(.70),Y(.30));
+  
+  // special points
+  const tp=[X(.19),Y(.17)], cp=[X(.90),Y(.86)];
+  [[tp,'النقطة الثلاثية',18,22],[cp,'النقطة الحرجة',-10,18]].forEach(([q,s,dx,dy])=>{dc.fillStyle='#14203B';dc.beginPath();dc.arc(q[0],q[1],5,0,7);dc.fill();
+    dc.font='800 12.5px Tajawal';dc.textAlign=dx>0?'left':'right';dc.direction='rtl';
+    dc.fillStyle='rgba(255,255,255,.85)';const w=dc.measureText(s).width;const tx0=dx>0?q[0]+dx:q[0]+dx-w;dc.fillRect(tx0-3,q[1]+dy-12,w+6,17);
+    dc.fillStyle='#14203B';dc.textAlign='left';dc.fillText(s,tx0,q[1]+dy)});
+  // pressure line
+  if(preset!==null||true){const y=Y(fy(P));dc.setLineDash([8,6]);dc.strokeStyle='#F2A73B';dc.lineWidth=2.4;dc.beginPath();dc.moveTo(X(0),y);dc.lineTo(X(1),y);dc.stroke();dc.setLineDash([])}
+  // current point
+  const px=X(xf), pyy=Y(fy(P));
+  dc.fillStyle='rgba(224,83,61,.25)';dc.beginPath();dc.arc(px,pyy,13,0,7);dc.fill();
+  dc.fillStyle='#E0533D';dc.strokeStyle='#fff';dc.lineWidth=2.5;dc.beginPath();dc.arc(px,pyy,7,0,7);dc.fill();dc.stroke();
+}
+
+function pair(ar,un,cx,y){dc.font='800 13px Tajawal';dc.direction='rtl';const wa=dc.measureText(ar).width;dc.direction='ltr';const wu=dc.measureText(un).width;const tot=wa+wu+5;
+  dc.fillStyle='#14203B';dc.textAlign='left';dc.direction='ltr';dc.fillText(un,cx-tot/2,y);dc.direction='rtl';dc.textAlign='right';dc.fillText(ar,cx+tot/2,y);dc.textAlign='center'}
+// boundary proximity (in canvas px) for tapped points
+function nearBoundary(f,g){
+  const p=[X(f),Y(g)];const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  if(d(p,[X(.19),Y(.17)])<10) return {k:'tri',f:.19,g:.17};
+  if(d(p,[X(.90),Y(.86)])<10) return {k:'crit',f:.90,g:.86};
+  let best=null;
+  for(const k in CURV){const c=CURV[k];for(let i=1;i<c.length;i++){const a=[X(c[i-1][0]),Y(c[i-1][1])],b=[X(c[i][0]),Y(c[i][1])];
+    const vx=b[0]-a[0],vy=b[1]-a[1];let t=((p[0]-a[0])*vx+(p[1]-a[1])*vy)/(vx*vx+vy*vy||1);t=Math.max(0,Math.min(1,t));
+    const q=[a[0]+t*vx,a[1]+t*vy];const dd=d(p,q);if(dd<8&&(!best||dd<best.d))best={k:{sub:'sg',melt:'sl',vap:'lg'}[k],d:dd,f:(q[0]-ML)/PWd,g:1-(q[1]-MT)/PHd}}}
+  return best;
+}
+let onLine=null;
+function pointerDiag(e){
+  if(running)stopRun();
+  const r=dg.getBoundingClientRect();const lx=(e.clientX-r.left)*DW/r.width, ly=(e.clientY-r.top)*DH/r.height;
+  let f=(lx-ML)/PWd, g=1-(ly-MT)/PHd; f=Math.max(0,Math.min(1,f)); g=Math.max(0.02,Math.min(1,g));
+  const nb=nearBoundary(f,g);
+  if(nb){f=nb.f;g=nb.g;onLine=nb.k;
+    const pr=PRE.find(o=>Math.abs(fy(o.p)-g)<0.03);
+    if(pr&&nb.k==='lg'&&pr.p>0.006&&pr.p<PC){g=fy(pr.p);f=fx(Tb(pr.p))}
+    if(pr&&nb.k==='sl'&&pr.p>0.006){g=fy(pr.p);f=xm(g)}}
+  else onLine=null;
+  let p=py(g); const pre=PRE.find(o=>Math.abs(fy(o.p)-g)<0.015); if(pre)p=pre.p;
+  setX(f); P=p; preset=pre?p:null; PRE.forEach(o=>o.el.classList.toggle('on',preset===o.p));
+  document.getElementById('pread').textContent=fmtP(P)+' atm';
+  update(false);
+}
+let drag=false;
+dg.addEventListener('pointerdown',e=>{drag=true;dg.setPointerCapture(e.pointerId);pointerDiag(e)});
+dg.addEventListener('pointermove',e=>{if(drag)pointerDiag(e)});
+dg.addEventListener('pointerup',()=>drag=false);
+
+// ---------- update UI ----------
+function curState(){
+  if(hold>0&&holdMode) return holdMode;
+  if(onLine) return onLine;
+  return state(T,P);
+}
+function update(clearLine){
+  if(clearLine)onLine=null;
+  const s=curState();mode=s;
+  document.getElementById('tread').textContent=(onLine==='tri'?'0.01':onLine==='crit'?'374':onLine==='lg'?String(Math.round(Tb(P))):onLine==='sl'?'0':fmtT(T))+' °C';
+  const b=document.getElementById('badge'), d=document.getElementById('desc');
+  if(MIXD[s]){b.textContent=MIXD[s][0];b.className='badge b-mix';d.textContent=MIXD[s][1]}
+  else{b.textContent=NAME[s];b.className='badge b-'+s;d.textContent=DESC[s]}
+  if(onLine==='tri'){P=0.006;document.getElementById('pread').textContent='0.006 atm'}
+  if(onLine==='crit'){document.getElementById('pread').textContent='218 atm'}
+  drawDiagram();
+}
+
+// ---------- heating run ----------
+const heatBtn=document.getElementById('heat'), pauseBtn=document.getElementById('pause');
+heatBtn.onclick=()=>{onLine=null;running=true;paused=false;runP=preset;setX(0);hold=0;holdMode=null;pauseBtn.disabled=false;pauseBtn.textContent='⏸ إيقاف مؤقت';
+  setMsg('يُسخَّن الجليد عند ضغط ⁦'+fmtP(P)+' atm⁩ ...'); if(runP!==null){LOG[runP]={m:'',b:'',n:''};renderTable()} update(false)};
+pauseBtn.onclick=()=>{if(!running)return;paused=!paused;pauseBtn.textContent=paused?'▶ متابعة':'⏸ إيقاف مؤقت'};
+function stopRun(){running=false;paused=false;hold=0;holdMode=null;pauseBtn.disabled=true;pauseBtn.textContent='⏸ إيقاف مؤقت'}
+document.getElementById('sl').addEventListener('input',e=>{if(running)stopRun();setX(e.target.value/1000);update(true)});
+
+function crossing(a,b){ // binary search for state change between xf a and b
+  const sa=state(tx(a),P);for(let i=0;i<40;i++){const m=(a+b)/2;if(state(tx(m),P)===sa)a=m;else b=m}return b;}
+function event(from,to,xc){
+  setX(xc);
+  let tdisp, html, mix;
+  const r=runP!==null?LOG[runP]:null;
+  if(from==='solid'&&to==='liquid'){tdisp='0';mix='sl';html='انصهر الجليد عند ⁦0 °C⁩: جليد وماء معًا على الخط الفاصل بين الصلب والسائل.';if(r)r.m=L('0 °C')}
+  else if(from==='liquid'&&to==='gas'){const tb=Math.round(Tb(P));tdisp=String(tb);mix='lg';html='غلى الماء عند ⁦'+tb+' °C⁩: ماء وبخار معًا على الخط الفاصل بين السائل والغاز.';if(r)r.b=L(tb+' °C')}
+  else if(from==='solid'&&to==='gas'&&Math.abs(P-0.006)<1e-9){tdisp='0.01';mix='tri';html='عند ⁦0.01 °C⁩ و⁦0.006 atm⁩ وُجد الجليد والماء والبخار معًا (النقطة الثلاثية)، ثم تحول كله إلى بخار.';if(r){r.m=L('0.01 °C');r.b=L('0.01 °C');r.n='الحالات الثلاث معًا عند '+L('0.01 °C')}}
+  else if(from==='solid'&&to==='gas'){const ts=Math.round(Tsub(P));tdisp=minus(ts);mix='sg';html='تحوّل الجليد إلى بخار مباشرة دون أن ينصهر عند ⁦'+minus(ts)+' °C⁩ (تسامٍ). لم يتكوّن ماء سائل.';if(r){r.m='لم ينصهر';r.b='لم يتكوّن سائل';r.n='تسامى الجليد عند '+L(minus(ts)+' °C')}}
+  else if(from==='liquid'&&to==='sc'){tdisp='374';mix='crit';html='عند ⁦374 °C⁩ تجاوز الماء النقطة الحرجة دون أن يغلي: لا يمكن أن يبقى سائلًا بعدها.';if(r){r.b='لم يغلِ';r.n='تجاوز النقطة الحرجة عند '+L('374 °C')}}
+  else {mix=null;html='تغيرت الحالة.'}
+  hold=1.9; holdMode=mix; setMsg(html); renderTable();
+  update(false); if(tdisp)document.getElementById('tread').textContent=tdisp+' °C';
+}
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(running&&!paused){
+    if(hold>0){hold-=dt;if(hold<=0){hold=0;holdMode=null;update(false)}}
+    else{
+      const nx=Math.min(1,xf+dt*0.085);
+      const s0=state(T,P), s1=state(tx(nx),P);
+      if(s0!==s1){event(s0,s1,crossing(xf,nx))}
+      else{setX(nx);update(false);
+        if(nx>=1){const r=runP!==null?LOG[runP]:null;
+          if(r){if(!r.m)r.m='—';if(!r.b)r.b=state(400,P)==='gas'?'—':'لم يغلِ';renderTable()}
+          stopRun();setMsg('انتهى التسخين عند ⁦400 °C⁩. النتائج في السجل أسفل الصفحة؛ ويمكن اختيار ضغط آخر وإعادة التسخين.')}}
+    }
+  }
+  drawBox(dt);
+  requestAnimationFrame(frame);
+}
+
+// ---------- molecules box ----------
+const bx=document.getElementById('bx'), bc=bx.getContext('2d');
+const BW=320, BH=280, N=36;
+const M=[];for(let i=0;i<N;i++)M.push({x:30+Math.random()*260,y:200+Math.random()*60,vx:0,vy:0,a:Math.random()*6.28,va:0});
+function slots(n,x0,x1,yb){const out=[];const sp=27;const cols=Math.max(1,Math.floor((x1-x0)/sp));const off=x0+((x1-x0)-(cols-1)*sp)/2;
+  for(let i=0;i<n;i++){const r=Math.floor(i/cols),c=i%cols;out.push([off+c*sp+(r%2?sp/4:-sp/4),yb-r*25])}return out}
+function roles(m){
+  // returns per-molecule role: 's' solid slot / 'l' liquid / 'g' gas / 'c' supercritical
+  const R=[];const S={};
+  if(m==='solid'){const sl=slots(N,24,BW-24,BH-18);for(let i=0;i<N;i++){R.push('s');S[i]=sl[i]}}
+  else if(m==='liquid'){for(let i=0;i<N;i++)R.push('l')}
+  else if(m==='gas'){for(let i=0;i<N;i++)R.push('g')}
+  else if(m==='sc'||m==='crit'){for(let i=0;i<N;i++)R.push('c')}
+  else if(m==='sl'){const sl=slots(18,BW/2+6,BW-14,BH-18);for(let i=0;i<N;i++){if(i<18){R.push('s');S[i]=sl[i]}else R.push('lL')}}
+  else if(m==='lg'){for(let i=0;i<N;i++)R.push(i<26?'l':'g')}
+  else if(m==='sg'){const sl=slots(24,24,BW-24,BH-18);for(let i=0;i<N;i++){if(i<24){R.push('s');S[i]=sl[i]}else R.push('g')}}
+  else if(m==='tri'){const sl=slots(12,BW/2+6,BW-14,BH-18);for(let i=0;i<N;i++){if(i<12){R.push('s');S[i]=sl[i]}else R.push(i<26?'lL':'g')}}
+  return {R,S};
+}
+let bubbles=[];
+function drawBox(dt){
+  const r=window.devicePixelRatio||1;if(bx.width!==BW*r){bx.width=BW*r;bx.height=BH*r}
+  bc.setTransform(r,0,0,r,0,0);bc.clearRect(0,0,BW,BH);
+  const g=bc.createLinearGradient(0,0,0,BH);g.addColorStop(0,'#F6F9FD');g.addColorStop(1,'#EAF1F9');bc.fillStyle=g;bc.fillRect(0,0,BW,BH);
+  const {R,S}=roles(mode);
+  const nl=R.filter(x=>x==='l'||x==='lL').length;
+  const liqTop=BH-8-Math.ceil(nl/(R.includes('lL')?5:10))*25-6;
+  // liquid body
+  if(nl){bc.fillStyle='rgba(57,194,178,.18)';const x1=R.includes('lL')?BW/2+2:BW-6;bc.fillRect(6,liqTop,x1-6,BH-6-liqTop)}
+  if(mode==='sc'||mode==='crit'){bc.fillStyle='rgba(194,69,126,.08)';bc.fillRect(0,0,BW,BH)}
+  const Tk=Math.max(50,T+273);const gs=1.5+Tk/220;
+  for(let i=0;i<N;i++){const m=M[i];const ro=R[i];
+    if(ro==='s'){const[sx,sy]=S[i];const amp=0.6+Math.max(0,(T+30))/40;m.x+=(sx-m.x)*0.12+(Math.random()-.5)*amp;m.y+=(sy-m.y)*0.12+(Math.random()-.5)*amp;m.a+=(0-m.a)*0.1;}
+    else{
+      let x0=12,x1=BW-12,y0=12,y1=BH-12,sp=gs;
+      if(ro==='l'||ro==='lL'){y0=liqTop+10;if(ro==='lL')x1=BW/2-6;sp=0.9}
+      if(ro==='g'&&nl)y1=liqTop-4;
+      if(ro==='g'&&(mode==='sg'||mode==='tri'))y1=Math.min(y1,BH-18-25*(mode==='sg'?3:3)-12);
+      if(ro==='c')sp=1.3;
+      m.vx+=(Math.random()-.5)*0.6;m.vy+=(Math.random()-.5)*0.6;
+      const v=Math.hypot(m.vx,m.vy)||1;m.vx=m.vx/v*sp;m.vy=m.vy/v*sp;
+      if(m.y<y0-2)m.vy=Math.abs(m.vy)+0.8; if(m.y>y1+2)m.vy=-Math.abs(m.vy)-0.8;
+      if(m.x<x0-2)m.vx=Math.abs(m.vx)+0.8; if(m.x>x1+2)m.vx=-Math.abs(m.vx)-0.8;
+      m.x+=m.vx;m.y+=m.vy;
+      if(m.y>=y0&&m.y<=y1){if(m.y<y0+1&&m.vy<0)m.vy=-m.vy;if(m.y>y1-1&&m.vy>0)m.vy=-m.vy}
+      if(m.x>=x0&&m.x<=x1){if(m.x<x0+1&&m.vx<0)m.vx=-m.vx;if(m.x>x1-1&&m.vx>0)m.vx=-m.vx}
+      m.a+=(ro==='g'?0.08:0.03)*(Math.random()-.3);
+    }
+    drawMol(m.x,m.y,m.a);
+  }
+  // bubbles while boiling
+  if(mode==='lg'){if(Math.random()<0.25)bubbles.push({x:20+Math.random()*(BW-40),y:BH-10,r:2+Math.random()*4});}
+  bubbles=bubbles.filter(b=>b.y>liqTop&&mode==='lg');
+  bubbles.forEach(b=>{b.y-=1.4;b.r+=0.03;bc.strokeStyle='rgba(26,143,131,.7)';bc.lineWidth=1.5;bc.beginPath();bc.arc(b.x,b.y,b.r,0,7);bc.stroke()});
+  bc.strokeStyle='#9FB0C8';bc.lineWidth=3;bc.strokeRect(2,2,BW-4,BH-4);
+}
+function drawMol(x,y,a){
+  const d=8.5;const h1=[x+Math.cos(a-0.92)*d,y+Math.sin(a-0.92)*d],h2=[x+Math.cos(a+0.92)*d,y+Math.sin(a+0.92)*d];
+  bc.fillStyle='#fff';bc.strokeStyle='#8A9AB5';bc.lineWidth=1;
+  [h1,h2].forEach(h=>{bc.beginPath();bc.arc(h[0],h[1],4,0,7);bc.fill();bc.stroke()});
+  bc.fillStyle='#E0533D';bc.strokeStyle='#A8321F';bc.beginPath();bc.arc(x,y,7,0,7);bc.fill();bc.stroke();
+}
+
+setX(0);setP(1,true);
+document.fonts&&document.fonts.ready.then(()=>update(false));
+window.addEventListener('resize',()=>drawDiagram());
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
