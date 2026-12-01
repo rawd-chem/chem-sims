@@ -23,7 +23,8 @@ h1{margin:2px 0 4px;font-size:clamp(22px,3.2vw,32px);font-weight:900}
 .step b{width:24px;height:24px;border-radius:50%;background:var(--teal-d);display:grid;place-items:center;font-size:13px}
 .step.done b{background:var(--amber)}
 main{max-width:1180px;margin:0 auto;padding:16px 16px 28px;display:grid;grid-template-columns:430px 1fr;gap:16px}
-@media (max-width:960px){main{grid-template-columns:1fr}}
+@media (max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
+.col,.card,.temp{min-width:0}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(15,28,56,.06)}
 .ctitle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .ctitle h2{margin:0;font-size:17px;font-weight:800}
@@ -64,6 +65,28 @@ input[type=range]{width:100%;accent-color:var(--gas);height:28px}
 .tbtns button:hover{border-color:var(--teal)}
 .legend{display:flex;gap:14px;justify-content:center;font-size:13px;font-weight:700;color:var(--muted)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:5px;vertical-align:-1px}
+.tsticky{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);border-radius:0;padding:10px 14px 10px;gap:6px;box-shadow:0 6px 12px -8px rgba(15,28,56,.18)}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tlab{font-weight:800;font-size:15px}
+.tsticky .tbig b{font-size:30px}
+.tsticky .tbtns button{padding:5px 10px;font-size:13.5px}
+.tsticky input[type=range]{height:24px}
+@media (max-width:700px){
+ .tsticky{padding:8px 10px}
+ .tsticky .tbig b{font-size:26px}
+ .tsticky .tbtns{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:2px}
+ .tsticky .tbtns button{flex:none;padding:4px 10px}
+ .tlab{font-size:14px}
+ .legend{font-size:12px;gap:10px}
+ .group{gap:6px;padding:8px 10px 10px}
+ .grow{grid-template-columns:30px 96px 1fr 70px;gap:8px}
+ .tile{height:58px}
+ .tile .sym{font-size:22px}
+ .tile .nm{font-size:12px}
+ .atom{height:58px}
+ .state{height:46px;font-size:13px}
+ .state .ico{font-size:14px}
+}
 /* info card */
 .info{padding:14px 16px;display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center}
 .bigtile{height:110px;border-radius:14px;border:2px solid #E7C64A;background:var(--alks);position:relative}
@@ -121,18 +144,15 @@ svg text{font-family:Tajawal,system-ui,sans-serif}
   <div class="col">
     <section class="card">
       <div class="ctitle"><h2>المجموعة 1: الفلزات القلوية</h2><span class="hint">الدورة · العنصر · حجم الذرة · الحالة</span></div>
-      <div class="group" id="group"></div>
-    </section>
-    <section class="card">
-      <div class="ctitle"><h2>درجة الحرارة</h2><span class="hint">حالة كل عنصر عند هذه الدرجة</span></div>
-      <div class="temp">
-        <div class="tbig"><b id="tval">25</b><span>⁦°C⁩</span></div>
+      <div class="temp tsticky">
+        <div class="trow"><span class="tlab">درجة الحرارة</span><div class="tbig"><b id="tval">25</b><span>⁦°C⁩</span></div>
+          <div class="legend"><span><i style="background:var(--solid)"></i>صلب</span><span><i style="background:var(--liquid)"></i>سائل</span><span><i style="background:var(--gas)"></i>غاز</span></div></div>
         <input type="range" id="trange" min="0" max="1400" step="1" value="25" aria-label="درجة الحرارة">
         <div class="tbtns">
           <button data-d="-1">−1</button><button data-t="0">0</button><button data-t="25">25</button><button data-t="30">30</button><button data-t="35">35</button><button data-t="100">100</button><button data-t="700">700</button><button data-t="1000">1000</button><button data-d="1">+1</button>
         </div>
-        <div class="legend"><span><i style="background:var(--solid)"></i>صلب</span><span><i style="background:var(--liquid)"></i>سائل</span><span><i style="background:var(--gas)"></i>غاز</span></div>
       </div>
+      <div class="group" id="group"></div>
     </section>
   </div>
 
