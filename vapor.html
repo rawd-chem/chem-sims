@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سباق التبخر · الكيمياء التفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C38;--navy2:#1B2B52;--teal:#39C2B2;--mint:#7FE3D6;--ink:#14203B;--muted:#5B6A86;--line:#DCE5F0;--bench:#F4F7FB;--amber:#F2A73B;--red:#E0533D}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bench);color:var(--ink);font-family:Tajawal,system-ui,sans-serif}
+button{font-family:inherit}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 22px 14px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -60px -90px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(57,194,178,.35),transparent 70%)}
+.hwrap{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.kicker{color:var(--mint);font-weight:700;font-size:14px}
+h1{margin:2px 0 4px;font-size:clamp(22px,3.2vw,32px);font-weight:900}
+.sub{color:#C9D7E8;font-size:15px;margin:0;line-height:1.7}
+main{max-width:1100px;margin:0 auto;padding:14px 14px 24px;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(15,28,56,.06);min-width:0}
+.ctitle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ctitle h2{margin:0;font-size:16px;font-weight:800}
+.lbl{font-size:14px;font-weight:700;color:var(--muted)}
+.tctl{display:flex;align-items:center;gap:10px;padding:12px 14px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px;cursor:pointer;color:var(--ink)}
+.chip.on{border-color:#B7791F;background:#FFF4E0}
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:800;font-size:15px;cursor:pointer;color:var(--ink)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:#3a2600}
+.timer{font-size:22px;font-weight:900;direction:ltr;background:#EEF2FA;border-radius:12px;padding:2px 12px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;padding:0 14px 12px;font-size:14px;font-weight:700;color:var(--muted);align-items:center}
+.legend svg{vertical-align:-4px;margin-left:5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 12px}
+.box{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#FBFCFE}
+.cnt{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;gap:8px;flex-wrap:wrap;min-height:76px}
+.cnt b{font-size:17px}
+.big{font-size:30px;font-weight:900;color:#1A73C9;direction:ltr}
+canvas{display:block;width:100%}
+.msg{margin:0 14px 12px;padding:9px 12px;border-radius:12px;background:#FFF4E0;border:1px solid #F5D9A6;color:#6b4508;font-weight:800;font-size:15px;line-height:1.7}
+table{width:calc(100% - 28px);margin:12px 14px 14px;border-collapse:collapse;font-size:15px}
+th{background:var(--navy);color:#fff;font-weight:800;padding:7px 6px;font-size:13.5px}
+td{border:1px solid var(--line);padding:7px 6px;text-align:center;font-weight:800}
+.foot{max-width:1100px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:600px){.big{font-size:24px}.cnt b{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="kicker">كيمياء 3 · الفصل 1 · ⁦1-4⁩ الخواص الجامعة للمحاليل</div>
+  <h1>سباق التبخر: الماء النقي أم ماء السكر؟</h1>
+  <p class="sub">كأسان مفتوحان فيهما العدد نفسه من جزيئات الماء، وفي الكأس الأولى سكر مذاب. أيهما يتبخر منه ماء أكثر خلال 30 ثانية؟</p>
+</div></header>
+<main>
+<section class="card">
+  <div class="ctitle"><h2>كمية السكر المذاب في الكأس الأولى</h2><span class="lbl">السكر مذاب غير متطاير: جزيئاته لا تتبخر</span></div>
+  <div class="tctl">
+    <button class="chip" data-s="8">قليل من السكر</button>
+    <button class="chip on" data-s="16">كثير من السكر</button>
+  </div>
+  <div class="tctl" style="padding-top:0">
+    <button class="btn main" id="go">▶ تشغيل</button><button class="btn" id="rs">إعادة</button>
+    <span class="lbl">الزمن:</span><span class="timer" id="tm">0 s</span><span class="lbl">(يتوقف تلقائيًا عند ⁦30 s⁩)</span>
+  </div>
+  <div class="legend">
+    <span><svg width="26" height="18"><circle cx="13" cy="10" r="6" fill="#3E8FD0" stroke="#1F5F99"/><circle cx="6" cy="5" r="3.5" fill="#fff" stroke="#8A9AB5"/><circle cx="20" cy="5" r="3.5" fill="#fff" stroke="#8A9AB5"/></svg>جزيء ماء</span>
+    <span><svg width="22" height="20"><polygon points="11,1 20,6 20,15 11,20 2,15 2,6" fill="#F2A73B" stroke="#A96B10" stroke-width="1.5"/></svg>جزيء سكر</span>
+    <span><svg width="22" height="18"><circle cx="11" cy="9" r="7" fill="none" stroke="#E0533D" stroke-width="2" stroke-dasharray="3 3"/></svg>محاولة تبخر منعها جزيء سكر على السطح</span>
+  </div>
+  <div class="pair">
+    <div class="box"><div class="cnt"><div><b>ماء فيه سكر مذاب</b></div><div><span class="lbl">تبخّر</span> <span class="big" id="c0">0</span></div></div><canvas id="b0"></canvas></div>
+    <div class="box"><div class="cnt"><div><b>ماء نقي</b></div><div><span class="lbl">تبخّر</span> <span class="big" id="c1">0</span></div></div><canvas id="b1"></canvas></div>
+  </div>
+  <div class="msg" id="msg">الضغط على «تشغيل» ومراقبة سطح السائل في الكأسين: من أين تغادر جزيئات الماء؟</div>
+</section>
+<section class="card">
+  <div class="ctitle"><h2>سجل المحاولات</h2><span class="lbl">يُضاف سطر بعد كل 30 ثانية</span></div>
+  <table><thead><tr><th>المحاولة</th><th>كمية السكر</th><th>تبخّر من ماء السكر</th><th>تبخّر من الماء النقي</th></tr></thead><tbody id="tb"><tr><td colspan="4" style="color:#9AA6BC">لا توجد محاولات بعد</td></tr></tbody></table>
+</section>
+</main>
+<div class="foot"><span>نموذج مبسّط: الأعداد تختلف قليلًا من محاولة لأخرى، والفرق بين الكأسين يبقى واضحًا.</span><span>محاكاة من تصميم دليل «الكيمياء التفاعلية» · أ. عبير حمود الخماش</span></div>
+<script>
+const W=300,H=330,NW=40,TOP=130,BOT=H-16,X0=26,X1=W-26;
+let sugar=16,run=false,t=0,trial=0,B=[];const LOG=[];
+function mk(isSugar){const m=[];
+  for(let i=0;i<NW;i++)m.push({k:'w',x:X0+12+Math.random()*(X1-X0-24),y:TOP+20+Math.random()*(BOT-TOP-30),vx:0,vy:0,a:Math.random()*6.28});
+  if(isSugar)for(let i=0;i<sugar;i++)m.push({k:'s',x:X0+14+Math.random()*(X1-X0-28),y:TOP+20+Math.random()*(BOT-TOP-30),vx:0,vy:0,a:Math.random()*6.28});
+  return m}
+function reset(){B=[0,1].map(i=>({i,cv:document.getElementById('b'+i),m:mk(i===0),n:0,flash:[],next:0.4+Math.random()*1.2}));t=0;run=false;
+  document.getElementById('go').textContent='▶ تشغيل';document.getElementById('tm').textContent='0 s';[0,1].forEach(i=>document.getElementById('c'+i).textContent='0');
+  document.getElementById('msg').textContent='الضغط على «تشغيل» ومراقبة سطح السائل في الكأسين: من أين تغادر جزيئات الماء؟'}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{sugar=+c.dataset.s;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));reset()});
+document.getElementById('rs').onclick=reset;
+document.getElementById('go').onclick=()=>{if(t>=30)reset();run=!run;document.getElementById('go').textContent=run?'⏸ إيقاف مؤقت':'▶ تشغيل'};
+const ATT=0.62; // evaporation attempts per second at the surface
+function level(b){return TOP+12+b.n*2.4}
+function step(b,dt){
+  const lv=level(b);
+  if(run){b.next=(b.next??(0.4+Math.random()*1.2))-dt}
+  if(run&&b.next<=0){b.next=1.6+(Math.random()-.5)*0.5;
+    const liq=b.m.filter(m=>!m.esc);liq.sort((p,q)=>p.y-q.y);const top=liq.slice(0,7);
+    const pick=top[Math.floor(Math.random()*top.length)];
+    if(pick){ if(pick.k==='w'){pick.esc=true;pick.vy=-1.8-Math.random();pick.vx=(Math.random()-.5)*1.2}
+      else b.flash.push({x:pick.x,y:pick.y-2,life:0.9}) }
+  }
+  const sp=0.55;
+  b.m.forEach(m=>{
+    if(m.esc){m.x+=m.vx;m.y+=m.vy;m.a+=.08;return}
+    if(run){m.vx+=(Math.random()-.5)*.5;m.vy+=(Math.random()-.5)*.5;const c=Math.hypot(m.vx,m.vy)||1;const s=m.k==='s'?sp*.6:sp;m.vx=m.vx/c*s;m.vy=m.vy/c*s;m.x+=m.vx;m.y+=m.vy;m.a+=(Math.random()-.5)*.12}
+    const r=m.k==='s'?10:8;
+    if(m.x<X0+r){m.x=X0+r;m.vx=Math.abs(m.vx)}if(m.x>X1-r){m.x=X1-r;m.vx=-Math.abs(m.vx)}
+    if(m.y<lv+r){m.y+=(lv+r-m.y)*.25;m.vy=Math.abs(m.vy)}if(m.y>BOT-r){m.y=BOT-r;m.vy=-Math.abs(m.vy)}});
+  b.m=b.m.filter(m=>{if(m.esc&&m.y<-12){b.n++;return false}return true});
+  b.flash.forEach(f=>f.life-=dt);b.flash=b.flash.filter(f=>f.life>0);
+  draw(b,lv);document.getElementById('c'+b.i).textContent=b.n}
+function draw(b,lv){const cv=b.cv,r=window.devicePixelRatio||1;if(cv.width!==W*r){cv.width=W*r;cv.height=H*r}
+  const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,W,H);
+  c.fillStyle='rgba(62,143,208,.13)';c.fillRect(X0,lv,X1-X0,BOT-lv);
+  c.strokeStyle='rgba(62,143,208,.55)';c.lineWidth=2;c.beginPath();c.moveTo(X0,lv);c.lineTo(X1,lv);c.stroke();
+  c.strokeStyle='#8FA3C0';c.lineWidth=4;c.beginPath();c.moveTo(X0-2,TOP-30);c.lineTo(X0-2,BOT+2);c.lineTo(X1+2,BOT+2);c.lineTo(X1+2,TOP-30);c.stroke();
+  b.m.forEach(m=>m.k==='s'?sug(c,m):wat(c,m));
+  b.flash.forEach(f=>{c.globalAlpha=Math.min(1,f.life*1.6);c.strokeStyle='#E0533D';c.lineWidth=2;c.setLineDash([3,3]);c.beginPath();c.arc(f.x,f.y-14,8,0,7);c.stroke();c.setLineDash([]);c.globalAlpha=1})}
+function wat(c,m){const d=7.5,h1=[m.x+Math.cos(m.a-0.92)*d,m.y+Math.sin(m.a-0.92)*d],h2=[m.x+Math.cos(m.a+0.92)*d,m.y+Math.sin(m.a+0.92)*d];
+  c.fillStyle='#fff';c.strokeStyle='#8A9AB5';c.lineWidth=1;[h1,h2].forEach(h=>{c.beginPath();c.arc(h[0],h[1],3.6,0,7);c.fill();c.stroke()});
+  c.fillStyle='#3E8FD0';c.strokeStyle='#1F5F99';c.beginPath();c.arc(m.x,m.y,6,0,7);c.fill();c.stroke()}
+function sug(c,m){c.save();c.translate(m.x,m.y);c.rotate(m.a);c.beginPath();for(let k=0;k<6;k++){const an=k*Math.PI/3;c.lineTo(Math.cos(an)*10,Math.sin(an)*10)}c.closePath();
+  c.fillStyle='#F2A73B';c.strokeStyle='#A96B10';c.lineWidth=1.5;c.fill();c.stroke();c.restore()}
+function renderLog(){document.getElementById('tb').innerHTML=LOG.map((r,i)=>`<tr><td>${i+1}</td><td>${r.s}</td><td>${r.a}</td><td>${r.b}</td></tr>`).join('')}
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(run){t+=dt;if(t>=30){t=30;run=false;document.getElementById('go').textContent='▶ تشغيل من جديد';
+      LOG.push({s:sugar===16?'كثير':'قليل',a:B[0].n,b:B[1].n});renderLog();
+      document.getElementById('msg').innerHTML=`مرّت 30 ثانية: تبخّر <b>${B[0].n}</b> جزيء ماء من ماء السكر، و<b>${B[1].n}</b> من الماء النقي. الدوائر الحمراء المتقطعة أماكن على السطح كان فيها جزيء سكر، فلم يتبخر منها ماء.`}
+    document.getElementById('tm').textContent=Math.floor(t)+' s'}
+  B.forEach(b=>step(b,dt));requestAnimationFrame(loop)}
+reset();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
