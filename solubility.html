@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منحنيات الذائبية · الكيمياء التفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C38;--navy2:#1B2B52;--teal:#39C2B2;--teal-d:#1A8F83;--mint:#7FE3D6;--ink:#14203B;--muted:#5B6A86;--line:#DCE5F0;--bench:#F4F7FB;--amber:#F2A73B;--red:#E0533D}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bench);color:var(--ink);font-family:Tajawal,system-ui,sans-serif}
+button{font-family:inherit}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 22px 14px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -60px -90px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(57,194,178,.35),transparent 70%)}
+.hwrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.kicker{color:var(--mint);font-weight:700;font-size:14px}
+h1{margin:2px 0 4px;font-size:clamp(22px,3.2vw,32px);font-weight:900}
+.sub{color:#C9D7E8;font-size:15px;margin:0;line-height:1.7}
+main{max-width:1180px;margin:0 auto;padding:14px 14px 24px;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(15,28,56,.06);min-width:0}
+.ctitle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ctitle h2{margin:0;font-size:16px;font-weight:800}
+.lbl{font-size:14px;font-weight:700;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px 4px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:15px;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:7px}
+.chip i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.chip.on{color:#fff}
+.row{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.row .nm{font-weight:800;font-size:15px;min-width:150px}
+.row .nm b{direction:ltr;display:inline-block;color:var(--red);font-size:20px;margin-inline-start:6px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-weight:800;font-size:15px;cursor:pointer;color:var(--ink)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:#3a2600}
+.btn.alt{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.btn.alt.on{background:var(--teal-d);border-color:var(--teal-d)}
+.bset{display:flex;gap:6px;flex-wrap:wrap;direction:ltr}
+input[type=range]{flex:1;min-width:180px;accent-color:var(--red);height:28px;direction:ltr}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:14px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+canvas{display:block;width:100%}
+.msg{margin:4px 14px 12px;padding:9px 12px;border-radius:12px;background:#FFF4E0;border:1px solid #F5D9A6;color:#6b4508;font-weight:800;font-size:15px;line-height:1.8;min-height:44px}
+.state{margin:0 14px 14px;padding:9px 12px;border-radius:12px;font-weight:800;font-size:16px;text-align:center}
+.st-ok{background:#E6F7F4;border:2px solid #B4E6DE;color:#11695F}
+.st-sol{background:#FDECEA;border:2px solid #F3C4BC;color:#9B3424}
+table{width:calc(100% - 28px);margin:12px 14px 14px;border-collapse:collapse;font-size:15px}
+th{background:var(--navy);color:#fff;font-weight:800;padding:7px 6px;font-size:13.5px}
+td{border:1px solid var(--line);padding:7px 6px;text-align:center;font-weight:800}
+.note{padding:0 14px 12px;color:var(--muted);font-size:13.5px;line-height:1.8;margin:0}
+.key{display:flex;gap:14px;flex-wrap:wrap;padding:0 14px 12px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.key span{display:flex;align-items:center;gap:6px}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="kicker">كيمياء ⁦3⁩ · الفصل ⁦1⁩ · ⁦1-3⁩ العوامل المؤثرة في الذوبان</div>
+  <h1>منحنيات الذائبية: مشبع أم غير مشبع؟</h1>
+  <p class="sub">اختيار مادة، وتغيير درجة حرارة الماء وكتلة المذاب المضافة إلى ⁦100 g⁩ ماء، ثم قراءة الذائبية من المنحنى ومقارنتها بما يحدث في الكأس.</p>
+</div></header>
+<main>
+<section class="card">
+  <div class="ctitle"><h2>١. المادة والظروف</h2><span class="lbl">الماء في الكأس ⁦100 g⁩ دائمًا</span></div>
+  <div class="chips" id="chips"></div>
+  <div class="row"><span class="nm">درجة حرارة الماء<b id="rT">20 °C</b></span>
+    <input type="range" id="sT" min="0" max="100" step="1" value="20">
+    <div class="bset"><button class="btn" data-t="-10">−10</button><button class="btn" data-t="-1">−1</button><button class="btn" data-t="1">+1</button><button class="btn" data-t="10">+10</button></div></div>
+  <div class="row"><span class="nm">كتلة المذاب المضافة<b id="rM">60 g</b></span>
+    <input type="range" id="sM" min="0" max="200" step="1" value="60">
+    <div class="bset"><button class="btn" data-m="-10">−10</button><button class="btn" data-m="-1">−1</button><button class="btn" data-m="1">+1</button><button class="btn" data-m="10">+10</button></div></div>
+  <div class="row" style="padding-top:2px">
+    <button class="btn alt" id="rd">📏 قراءة المنحنى</button>
+    <button class="btn main" id="rec">📌 تسجيل القراءة</button>
+    <button class="btn" id="clr">مسح القراءات</button>
+  </div>
+  <div class="msg" id="msg">اختيار المادة، ثم الضغط على «قراءة المنحنى» لمعرفة ذائبيتها عند درجة الحرارة الحالية.</div>
+</section>
+<div class="two">
+<section class="card">
+  <div class="ctitle"><h2>٢. منحنيات الذائبية</h2></div>
+  <canvas id="gr"></canvas>
+  <div class="key">
+    <span><i style="width:22px;height:4px;background:#14203B;display:inline-block;border-radius:2px"></i>منحنى المادة المختارة (سميك)</span>
+    <span><i style="width:13px;height:13px;border-radius:50%;background:#E0533D;border:2px solid #fff;box-shadow:0 0 0 1.5px #E0533D;display:inline-block"></i>نقطة المحلول: كتلة المذاب المضافة عند درجة الحرارة الحالية</span>
+  </div>
+  <p class="note">المنحنى يبيّن الذائبية: أكبر كتلة تذوب من المادة في ⁦100 g⁩ ماء عند كل درجة حرارة. كل مربع صغير في المحور الرأسي ⁦10 g⁩، وفي الأفقي ⁦10 °C⁩.</p>
+</section>
+<section class="card">
+  <div class="ctitle"><h2>٣. الكأس</h2><span class="lbl" id="bname"></span></div>
+  <canvas id="bk"></canvas>
+  <div class="state" id="state"></div>
+</section>
+</div>
+<section class="card">
+  <div class="ctitle"><h2>٤. القراءات المسجلة</h2></div>
+  <table><thead><tr><th>المادة</th><th>درجة الحرارة <span dir="ltr">(°C)</span></th><th>الذائبية من المنحنى <span dir="ltr">(g/100 g)</span></th><th>كتلة المذاب المضافة <span dir="ltr">(g)</span></th><th>ما يظهر في الكأس</th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+</main>
+<div class="foot"><span>قيم الذائبية تقريبية من جداول الذائبية في الماء، لكل ⁦100 g⁩ ماء.</span><span>محاكاة من تصميم دليل «الكيمياء التفاعلية» · أ. عبير حمود الخماش</span></div>
+<script>
+const SUB=[
+ {id:'kno3',ar:'نترات البوتاسيوم',f:'KNO₃',c:'#C0399A',sol:'rgba(200,225,245,.55)',d:[13.3,20.9,31.6,45.8,63.9,85.5,110,138,169,202,246],cr:'#FFFFFF'},
+ {id:'cuso4',ar:'كبريتات النحاس',f:'CuSO₄',c:'#2F6FD6',sol:'rgba(60,140,235,.55)',d:[14.3,17.4,20.7,25,28.5,33.3,40,47,55,64,75.4],cr:'#3B8FE8'},
+ {id:'nacl',ar:'كلوريد الصوديوم',f:'NaCl',c:'#1F9D55',sol:'rgba(200,225,245,.55)',d:[35.7,35.8,36,36.3,36.6,37,37.3,37.8,38.4,39,39.8],cr:'#FFFFFF'}];
+let S=SUB[0],T=20,M=60,showRead=false;const REC=[];
+function solub(s,t){t=Math.max(0,Math.min(100,t));const i=Math.min(9,Math.floor(t/10)),u=(t-i*10)/10,d=s.d;
+  const p0=d[Math.max(0,i-1)],p1=d[i],p2=d[i+1],p3=d[Math.min(10,i+2)];
+  const m1=i==0?(p2-p1):(p2-p0)/2,m2=i==9?(p2-p1):(p3-p1)/2;
+  const h00=2*u*u*u-3*u*u+1,h10=u*u*u-2*u*u+u,h01=-2*u*u*u+3*u*u,h11=u*u*u-u*u;return h00*p1+h10*m1+h01*p2+h11*m2}
+const $=id=>document.getElementById(id);
+const msg=h=>$('msg').innerHTML=h;
+const chips=$('chips');
+SUB.forEach(s=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<i style="background:'+s.c+'"></i>'+s.ar+' <span dir="ltr" style="font-weight:700;opacity:.8">'+s.f+'</span>';
+  b.onclick=()=>{S=s;update();msg('اختيرت مادة <b>'+s.ar+'</b>. منحناها الآن هو الخط السميك.')};s.btn=b;chips.appendChild(b)});
+function setT(v){T=Math.max(0,Math.min(100,Math.round(v)));update()}
+function setM(v){M=Math.max(0,Math.min(200,Math.round(v)));update()}
+$('sT').oninput=e=>setT(+e.target.value);$('sM').oninput=e=>setM(+e.target.value);
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setT(T+ +b.dataset.t));
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setM(M+ +b.dataset.m));
+$('rd').onclick=()=>{showRead=!showRead;update();
+  if(showRead)msg('الخط المتقطع يصعد من ⁦'+T+' °C⁩ إلى المنحنى، ثم يتجه أفقيًا إلى المحور الرأسي: الذائبية ≈ <b dir="ltr">'+Math.round(solub(S,T))+' g</b> لكل ⁦100 g⁩ ماء.');
+  else msg('أُخفي خط القراءة.')};
+const sv=()=>Math.round(solub(S,T));
+const left=()=>Math.max(0,M-solub(S,T));
+const stTxt=()=>M<=0?'لا يوجد مذاب':(left()>0.5?'بقي جزء صلب في القاع':'ذاب المذاب كله');
+$('rec').onclick=()=>{
+  if(REC.some(r=>r.s===S&&r.t===T&&r.m===M)){msg('هذه القراءة مسجلة من قبل.');return}
+  REC.push({s:S,t:T,m:M,v:sv(),st:stTxt()});renderTable();
+  msg('سُجّلت القراءة: '+S.ar+' عند ⁦'+T+' °C⁩.')};
+$('clr').onclick=()=>{REC.length=0;renderTable();msg('مُسحت القراءات.')};
+function renderTable(){$('tb').innerHTML=REC.length?REC.map(r=>'<tr><td style="color:'+r.s.c+'">'+r.s.ar+'</td><td dir="ltr">'+r.t+'</td><td dir="ltr">'+r.v+'</td><td dir="ltr">'+r.m+'</td><td>'+r.st+'</td></tr>').join(''):'<tr><td colspan="5" style="color:#9AA6BC">لا توجد قراءات بعد</td></tr>'}
+function update(){
+  $('sT').value=T;$('sM').value=M;$('rT').textContent=T+' °C';$('rM').textContent=M+' g';
+  SUB.forEach(s=>{s.btn.classList.toggle('on',s===S);s.btn.style.background=s===S?s.c:'#fff';s.btn.style.borderColor=s===S?s.c:'#DCE5F0'});
+  $('rd').classList.toggle('on',showRead);$('rd').textContent=showRead?'📏 إخفاء خط القراءة':'📏 قراءة المنحنى';
+  $('bname').textContent=S.ar+' في ⁦100 g⁩ ماء';
+  const st=$('state');st.textContent=stTxt();st.className='state '+(left()>0.5?'st-sol':'st-ok');
+  if(showRead&&/الخط المتقطع/.test($('msg').innerHTML))msg('الخط المتقطع يصعد من ⁦'+T+' °C⁩ إلى المنحنى، ثم يتجه أفقيًا إلى المحور الرأسي: الذائبية ≈ <b dir="ltr">'+sv()+' g</b> لكل ⁦100 g⁩ ماء.');
+  drawGraph();
+}
+// ---------- graph ----------
+const gr=$('gr'),gc=gr.getContext('2d');let GW=560,GH=420;const ML=46,MR=14,MT=30,MB=50,YMAX=240;
+const gx=t=>ML+(GW-ML-MR)*t/100,gy=v=>GH-MB-(GH-MT-MB)*Math.min(v,YMAX)/YMAX;
+function pair(ar,un,cx,y,col){gc.font='800 13px Tajawal';gc.direction='rtl';const wa=gc.measureText(ar).width;gc.direction='ltr';const wu=gc.measureText(un).width;const tot=wa+wu+5;
+  gc.fillStyle=col;gc.textAlign='left';gc.direction='ltr';gc.fillText(un,cx-tot/2,y);gc.direction='rtl';gc.textAlign='right';gc.fillText(ar,cx+tot/2,y);gc.textAlign='center'}
+function tag(txt,x,y,col,align){gc.font='800 13px Tajawal';gc.direction='ltr';const w=gc.measureText(txt).width+10;const x0=align==='l'?x:x-w;
+  gc.fillStyle='rgba(255,255,255,.95)';gc.strokeStyle=col;gc.lineWidth=1.5;gc.beginPath();gc.roundRect?gc.roundRect(x0,y-11,w,21,6):gc.rect(x0,y-11,w,21);gc.fill();gc.stroke();
+  gc.fillStyle=col;gc.textAlign='left';gc.fillText(txt,x0+5,y+4.5)}
+function drawGraph(){
+  GW=Math.round(Math.max(320,Math.min(720,gr.clientWidth||560)));GH=Math.round(Math.max(400,Math.min(560,GW*(GW<600?1.15:0.8))));
+  const r=window.devicePixelRatio||1;gr.width=GW*r;gr.height=GH*r;gc.setTransform(r,0,0,r,0,0);
+  gc.fillStyle='#fff';gc.fillRect(0,0,GW,GH);
+  for(let v=0;v<=YMAX;v+=10){gc.strokeStyle=v%20==0?'#C9D4E3':'#EDF1F7';gc.lineWidth=1;gc.beginPath();gc.moveTo(gx(0),gy(v));gc.lineTo(gx(100),gy(v));gc.stroke()}
+  for(let t=0;t<=100;t+=10){gc.strokeStyle='#E3E9F2';gc.beginPath();gc.moveTo(gx(t),gy(0));gc.lineTo(gx(t),gy(YMAX));gc.stroke()}
+  gc.strokeStyle='#14203B';gc.lineWidth=1.6;gc.beginPath();gc.moveTo(gx(0),gy(YMAX));gc.lineTo(gx(0),gy(0));gc.lineTo(gx(100),gy(0));gc.stroke();
+  gc.fillStyle='#14203B';gc.direction='ltr';gc.font='800 12px Tajawal';gc.textAlign='center';
+  for(let t=0;t<=100;t+=10)gc.fillText(String(t),gx(t),gy(0)+16);
+  gc.textAlign='right';for(let v=0;v<=YMAX;v+=20)gc.fillText(String(v),gx(0)-6,gy(v)+4);
+  pair('درجة حرارة الماء','(°C)',(gx(0)+gx(100))/2,GH-12,'#14203B');
+  pair('الذائبية','(g / 100 g ماء)',ML+70,16,'#14203B');
+  // curves
+  const others=SUB.filter(s=>s!==S);[...others,S].forEach(s=>{const sel=s===S;gc.strokeStyle=s.c;gc.globalAlpha=sel?1:.45;gc.lineWidth=sel?4.5:2;gc.beginPath();
+    for(let t=0;t<=100;t+=0.5){const x=gx(t),y=gy(solub(s,t));if(t==0)gc.moveTo(x,y);else gc.lineTo(x,y);if(solub(s,t)>=YMAX)break}gc.stroke();gc.globalAlpha=1;
+    // label
+    let lt=s.id==='kno3'?68:96;const ly=gy(solub(s,lt));gc.font=(sel?'900 13px':'700 12px')+' Tajawal';gc.direction='rtl';gc.textAlign='right';
+    gc.fillStyle='rgba(255,255,255,.85)';const w=gc.measureText(s.ar).width;const lx=s.id==='kno3'?gx(lt)-8:gx(lt)+4;gc.fillRect(lx-w-3,ly-(s.id==='nacl'?24:18)-12,w+6,17);
+    gc.fillStyle=s.c;gc.globalAlpha=sel?1:.75;gc.fillText(s.ar,lx,ly-(s.id==='nacl'?24:18));gc.globalAlpha=1});
+  // reading guide
+  if(showRead){const v=solub(S,T);gc.strokeStyle='#14203B';gc.lineWidth=2;gc.setLineDash([6,5]);gc.beginPath();gc.moveTo(gx(T),gy(0));gc.lineTo(gx(T),gy(v));gc.lineTo(gx(0),gy(v));gc.stroke();gc.setLineDash([]);
+    gc.fillStyle=S.c;gc.beginPath();gc.arc(gx(T),gy(v),5,0,7);gc.fill();
+    tag('≈ '+Math.round(v)+' g',gx(0)+6,gy(v)+15,'#14203B','l')}
+  // solution point
+  const px=gx(T),py=gy(M);gc.fillStyle='#E0533D';gc.strokeStyle='#fff';gc.lineWidth=2.5;gc.beginPath();gc.arc(px,py,8,0,7);gc.fill();gc.stroke();
+  gc.strokeStyle='#E0533D';gc.lineWidth=1.5;gc.beginPath();gc.arc(px,py,10.5,0,7);gc.stroke();
+}
+// ---------- beaker ----------
+const bk=$('bk'),bc=bk.getContext('2d');const BW=320,BH=330;
+const bx0=70,bx1=250,bTop=70,bBot=300,wTop=120;
+const P=[];for(let i=0;i<220;i++)P.push({x:bx0+10+Math.random()*(bx1-bx0-20),y:wTop+10+Math.random()*(bBot-wTop-22),a:Math.random()*6.28});
+const crystals=[];for(let i=0;i<180;i++){const row=Math.floor(i/22),col=i%22;crystals.push({x:bx0+14+col*7.4+(row%2)*3.5+(Math.random()*2-1),y:bBot-7-row*6.2,s:2.6+Math.random()*1.4})}
+function drawBeaker(){
+  const r=window.devicePixelRatio||1;if(bk.width!==BW*r){bk.width=BW*r;bk.height=BH*r}
+  bc.setTransform(r,0,0,r,0,0);bc.clearRect(0,0,BW,BH);
+  const v=solub(S,T),dis=Math.min(M,v),und=Math.max(0,M-v);
+  // water
+  bc.fillStyle=S.id==='cuso4'?'rgba(60,140,235,'+(0.08+0.45*Math.min(1,dis/75))+')':'rgba(170,210,240,.38)';bc.fillRect(bx0,wTop,bx1-bx0,bBot-wTop);
+  // dissolved particles
+  const n=Math.round(dis*1.1);const sp=0.4+T/60;
+  for(let i=0;i<Math.min(n,P.length);i++){const p=P[i];p.a+=(Math.random()-.5)*.6;p.x+=Math.cos(p.a)*sp;p.y+=Math.sin(p.a)*sp;
+    if(p.x<bx0+5||p.x>bx1-5)p.a=Math.PI-p.a;if(p.y<wTop+5||p.y>bBot-8)p.a=-p.a;p.x=Math.max(bx0+5,Math.min(bx1-5,p.x));p.y=Math.max(wTop+5,Math.min(bBot-8,p.y));
+    bc.fillStyle=S.c;bc.globalAlpha=.75;bc.beginPath();bc.arc(p.x,p.y,2.3,0,7);bc.fill();bc.globalAlpha=1}
+  // undissolved solid
+  const nc=Math.min(crystals.length,Math.round(und*1.6));
+  for(let i=0;i<nc;i++){const c=crystals[i];bc.fillStyle=S.cr;bc.strokeStyle=S.id==='cuso4'?'#1C5DB8':'#8A97AE';bc.lineWidth=1;bc.beginPath();bc.rect(c.x-c.s,c.y-c.s,c.s*2,c.s*2);bc.fill();bc.stroke()}
+  // glass
+  bc.strokeStyle='#7C8DA8';bc.lineWidth=4;bc.beginPath();bc.moveTo(bx0-6,bTop-6);bc.lineTo(bx0,bTop);bc.lineTo(bx0,bBot);bc.lineTo(bx1,bBot);bc.lineTo(bx1,bTop);bc.stroke();
+  bc.strokeStyle='rgba(124,141,168,.6)';bc.lineWidth=1.5;bc.beginPath();bc.moveTo(bx0,wTop);bc.lineTo(bx1,wTop);bc.stroke();
+  // hot plate
+  bc.fillStyle='#3A465E';bc.fillRect(bx0-20,bBot+4,bx1-bx0+40,14);bc.fillStyle=T>25?'rgba(224,83,61,'+(T/100)+')':'#55627C';bc.fillRect(bx0-10,bBot+4,bx1-bx0+20,4);
+  // thermometer
+  const tx=bx1+38,t0=bBot-12,t1=bTop;bc.fillStyle='#EEF1F6';bc.strokeStyle='#9FB0C8';bc.lineWidth=2;bc.beginPath();bc.roundRect?bc.roundRect(tx-7,t1,14,t0-t1,7):bc.rect(tx-7,t1,14,t0-t1);bc.fill();bc.stroke();
+  const th=t0-(t0-t1)*T/100;bc.fillStyle='#E0533D';bc.fillRect(tx-4,th,8,t0-th);bc.beginPath();bc.arc(tx,t0+6,11,0,7);bc.fill();
+  bc.fillStyle='#14203B';bc.font='800 13px Tajawal';bc.direction='ltr';bc.textAlign='center';bc.fillText(T+' °C',tx,t1-8);
+  bc.font='800 13px Tajawal';bc.direction='rtl';bc.fillText('ماء ⁦100 g⁩',(bx0+bx1)/2,bTop-14);
+  requestAnimationFrame(drawBeaker)}
+renderTable();update();requestAnimationFrame(drawBeaker);
+document.fonts&&document.fonts.ready.then(drawGraph);window.addEventListener('resize',drawGraph);
+</script>
+</body>
+</html>
