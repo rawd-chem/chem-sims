@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التحليل الكهربائي للماء</title>
+  <!-- تحميل خط Tajawal من Google Fonts فقط -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* المتغيرات اللونية والخطوط */
+    :root {
+      --navy: #1B2A4A;
+      --navy-light: #2C416E;
+      --turquoise: #0F9D8A;
+      --turquoise-dark: #0B7D6E;
+      --turquoise-soft: #E6F6F4;
+      --bg: #F4F7FA;
+      --surface: #FFFFFF;
+      --text: #1B2A4A;
+      --text-muted: #526382;
+      --border: #DCE4EE;
+      --danger: #D64545;
+      --warn: #E68A00;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(27, 42, 74, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 400;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      line-height: 1.5;
+    }
+
+    /* الحاوية الرئيسية للشاشة الواحدة */
+    .app-container {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* الترويسة */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .header-text {
+      flex: 1;
+    }
+
+    .main-title {
+      font-size: clamp(1.35rem, 3.6vw, 1.8rem);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+
+    /* تعليمات قصيرة في سطرين فقط */
+    .instructions {
+      font-size: clamp(0.88rem, 2.2vw, 0.98rem);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* زر كتم الصوت */
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg);
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.1s;
+      min-height: 44px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sound-btn:hover {
+      background: var(--turquoise-soft);
+      border-color: var(--turquoise);
+    }
+
+    .sound-btn:active {
+      transform: scale(0.97);
+    }
+
+    .sound-btn.muted {
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+
+    /* منطقة جهاز هوفمان */
+    .stage-wrapper {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(180deg, #FAFCFF 0%, #F1F6FA 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 6px 4px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    #hofmann-svg {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    /* تمييز الأنابيب عند وضع اختبار الغاز */
+    .tube-hit {
+      cursor: default;
+      transition: opacity 0.2s;
+    }
+
+    .test-mode .tube-hit {
+      cursor: pointer;
+    }
+
+    .test-mode .tube-highlight {
+      opacity: 1 !important;
+      animation: pulseGlow 1.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { stroke-opacity: 0.35; }
+      50% { stroke-opacity: 0.95; }
+    }
+
+    /* حركة التيار في الأسلاك عند التشغيل */
+    .wire-flow {
+      stroke-dasharray: 7 7;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .running .wire-flow {
+      opacity: 0.95;
+      animation: flowAnim 0.7s linear infinite;
+    }
+
+    @keyframes flowAnim {
+      from { stroke-dashoffset: 14; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* حركة اللهب والتوهج أثناء اختبار الغاز */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.08, 1.15) rotate(2deg); }
+    }
+
+    .flame-anim {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: flameFlicker 0.22s infinite ease-in-out;
+    }
+
+    /* أزرار التحكم الرئيسية */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 24px;
+      min-height: 50px;
+      min-width: 140px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.12s, box-shadow 0.2s, opacity 0.2s;
+      flex: 1 1 150px;
+      max-width: 240px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--turquoise);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 157, 138, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--turquoise-dark);
+    }
+
+    .btn-primary.active-stop {
+      background: var(--navy);
+      box-shadow: 0 4px 12px rgba(27, 42, 74, 0.28);
+    }
+
+    .btn-primary.active-stop:hover:not(:disabled) {
+      background: var(--navy-light);
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #E7EEF6;
+      border-color: #B9C8DB;
+    }
+
+    .btn-test {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(27, 42, 74, 0.24);
+    }
+
+    .btn-test:hover:not(:disabled) {
+      background: var(--navy-light);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* لوحة اختيار الأنبوب لاختبار الغاز */
+    .test-panel {
+      background: var(--turquoise-soft);
+      border: 1.5px solid #B3E2DC;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .test-panel-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    .test-choices {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-choice {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 2px solid var(--turquoise);
+      border-radius: 12px;
+      padding: 11px 18px;
+      min-height: 46px;
+      cursor: pointer;
+      flex: 1 1 180px;
+      max-width: 280px;
+      transition: background 0.2s, color 0.2s, transform 0.1s;
+    }
+
+    .btn-choice:hover {
+      background: var(--turquoise);
+      color: #FFFFFF;
+    }
+
+    .btn-choice:active {
+      transform: scale(0.98);
+    }
+
+    /* بطاقة نتيجة اختبار الغاز */
+    .result-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--turquoise);
+      border-right: 6px solid var(--turquoise);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .result-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .result-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--turquoise-soft);
+      color: var(--turquoise-dark);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .result-obs {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .equation-box {
+      direction: ltr;
+      text-align: center;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 8px 12px;
+      letter-spacing: 0.3px;
+      margin-top: 2px;
+    }
+
+    /* رسالة حالة خفيفة (مثل التوقف التلقائي عند 40 mL) */
+    .status-banner {
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--turquoise-dark);
+      background: var(--turquoise-soft);
+      border-radius: 10px;
+      padding: 8px 12px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* تحسينات الشاشات الصغيرة */
+    @media (max-width: 540px) {
+      body {
+        padding: 8px;
+        align-items: flex-start;
+      }
+
+      .app-container {
+        padding: 14px 12px 16px;
+        border-radius: 16px;
+        gap: 12px;
+      }
+
+      .header {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+
+      .sound-btn span {
+        display: none;
+      }
+
+      .btn {
+        font-size: 0.98rem;
+        padding: 12px 14px;
+        min-width: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container" aria-label="محاكاة التحليل الكهربائي للماء">
+    <!-- الترويسة مع تعليمات قصيرة في سطرين فقط -->
+    <header class="header">
+      <div class="header-text">
+        <h1 class="main-title">التحليل الكهربائي للماء</h1>
+        <p class="instructions">
+          الضغط على زر التشغيل لبدء مرور التيار الكهربائي وملاحظة حجم الغاز المتجمع في كل أنبوب.<br />
+          عند الإيقاف يمكن الضغط على زر «اختبار الغاز» للتعرف على نوع الغاز المتصاعد عند كل قطب.
+        </p>
+      </div>
+      <button type="button" id="soundToggle" class="sound-btn" aria-label="تشغيل أو كتم صوت الفقاعات" title="صوت الفقاعات">
+        <svg id="soundIconOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="soundIconOff" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span id="soundLabel">الصوت</span>
+      </button>
+    </header>
+
+    <!-- جهاز هوفمان التفاعلي -->
+    <section class="stage-wrapper" id="stageWrapper">
+      <svg id="hofmann-svg" viewBox="0 0 600 435" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="جهاز هوفمان للتحليل الكهربائي للماء">
+        <defs>
+          <!-- تدرج محلول NaOH -->
+          <linearGradient id="solutionGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#CBEFED" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#8FD9D2" stop-opacity="0.92" />
+          </linearGradient>
+
+          <!-- تدرج الزجاج -->
+          <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65" />
+            <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.15" />
+            <stop offset="78%" stop-color="#1B2A4A" stop-opacity="0.03" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.4" />
+          </linearGradient>
+
+          <!-- تدرج البطارية -->
+          <linearGradient id="batteryBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#243860" />
+            <stop offset="100%" stop-color="#16223C" />
+          </linearGradient>
+
+          <!-- قناع قص للأنبوب الأيسر (المهبط) -->
+          <clipPath id="clipLeftTube">
+            <rect x="154" y="64" width="62" height="218" rx="4" />
+          </clipPath>
+
+          <!-- قناع قص للأنبوب الأيمن (المصعد) -->
+          <clipPath id="clipRightTube">
+            <rect x="384" y="64" width="62" height="218" rx="4" />
+          </clipPath>
+        </defs>
+
+        <!-- قراءة حجم الغاز فوق الأنبوب الأيسر (المهبط) -->
+        <g id="cathodeReadout">
+          <rect x="135" y="10" width="100" height="34" rx="17" fill="#1B2A4A" />
+          <text id="cathodeVolText" x="185" y="33" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700" direction="ltr">0 mL</text>
+        </g>
+
+        <!-- قراءة حجم الغاز فوق الأنبوب الأيمن (المصعد) -->
+        <g id="anodeReadout">
+          <rect x="365" y="10" width="100" height="34" rx="17" fill="#1B2A4A" />
+          <text id="anodeVolText" x="415" y="33" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700" direction="ltr">0 mL</text>
+        </g>
+
+        <!-- حوض محلول NaOH السفلي -->
+        <g id="troughGroup">
+          <!-- خلفية الحوض الزجاجي -->
+          <path d="M 96 244 L 96 308 Q 96 318 106 318 L 494 318 Q 504 318 504 308 L 504 244" fill="#F8FBFE" stroke="#7E93B0" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- سائل المحلول داخل الحوض (يرتفع قليلاً عند إزاحة الماء من الأنبوبين) -->
+          <rect id="troughLiquid" x="98" y="258" width="404" height="58" rx="6" fill="url(#solutionGrad)" />
+          <!-- خط سطح السائل في الحوض -->
+          <line id="troughSurface" x1="98" y1="258" x2="502" y2="258" stroke="#0F9D8A" stroke-width="2" stroke-opacity="0.6" />
+          <!-- تسمية محلول NaOH -->
+          <text x="300" y="299" text-anchor="middle" fill="#1B2A4A" font-size="15" font-weight="700">محلول NaOH</text>
+        </g>
+
+        <!-- الأنبوب الأيسر: المهبط (الكاثود) متصل بالقطب السالب -->
+        <g id="leftTubeGroup" class="tube-hit" data-tube="cathode">
+          <!-- إطار تمييز تفاعلي عند وضع الاختبار -->
+          <rect class="tube-highlight" x="148" y="56" width="74" height="232" rx="10" fill="none" stroke="#0F9D8A" stroke-width="3.5" opacity="0" />
+
+          <!-- خلفية الأنبوب الزجاجي -->
+          <rect x="152" y="62" width="66" height="222" rx="6" fill="#FFFFFF" stroke="#6E84A3" stroke-width="2.4" />
+
+          <!-- السائل والفقاعات داخل الأنبوب الأيسر -->
+          <g clip-path="url(#clipLeftTube)">
+            <!-- عمود السائل (ينخفض من y=80 للأسفل مع تجمع الغاز) -->
+            <rect id="leftLiquid" x="154" y="64" width="62" height="218" fill="url(#solutionGrad)" />
+            <!-- سطح الماء المقعر -->
+            <path id="leftMeniscus" d="M 154 64 Q 185 69 216 64" fill="none" stroke="#0F9D8A" stroke-width="2" />
+            <!-- حاوية الفقاعات الصاعدة -->
+            <g id="leftBubbles"></g>
+            <!-- القطب المعدني داخل الأنبوب -->
+            <rect x="181" y="246" width="8" height="36" rx="2" fill="#3B4D6B" />
+            <rect x="183" y="246" width="2" height="36" fill="#6F83A4" />
+          </g>
+
+          <!-- لمعان الزجاج -->
+          <rect x="152" y="62" width="66" height="222" rx="6" fill="url(#glassShine)" pointer-events="none" />
+
+          <!-- صمام أعلى الأنبوب -->
+          <rect id="leftCap" x="171" y="51" width="28" height="11" rx="3" fill="#1B2A4A" />
+          <line id="leftValve" x1="166" y1="56" x2="204" y2="56" stroke="#0F9D8A" stroke-width="3" stroke-linecap="round" />
+
+          <!-- التدريجات من 0 إلى 50 mL (تُنشأ برمجياً بدقة كل 5 mL وتدريجات فرعية) -->
+          <g id="leftTicks"></g>
+        </g>
+
+        <!-- الأنبوب الأيمن: المصعد (الأنود) متصل بالقطب الموجب -->
+        <g id="rightTubeGroup" class="tube-hit" data-tube="anode">
+          <!-- إطار تمييز تفاعلي عند وضع الاختبار -->
+          <rect class="tube-highlight" x="378" y="56" width="74" height="232" rx="10" fill="none" stroke="#0F9D8A" stroke-width="3.5" opacity="0" />
+
+          <!-- خلفية الأنبوب الزجاجي -->
+          <rect x="382" y="62" width="66" height="222" rx="6" fill="#FFFFFF" stroke="#6E84A3" stroke-width="2.4" />
+
+          <!-- السائل والفقاعات داخل الأنبوب الأيمن -->
+          <g clip-path="url(#clipRightTube)">
+            <!-- عمود السائل -->
+            <rect id="rightLiquid" x="384" y="64" width="62" height="218" fill="url(#solutionGrad)" />
+            <!-- سطح الماء المقعر -->
+            <path id="rightMeniscus" d="M 384 64 Q 415 69 446 64" fill="none" stroke="#0F9D8A" stroke-width="2" />
+            <!-- حاوية الفقاعات الصاعدة -->
+            <g id="rightBubbles"></g>
+            <!-- القطب المعدني داخل الأنبوب -->
+            <rect x="411" y="246" width="8" height="36" rx="2" fill="#3B4D6B" />
+            <rect x="413" y="246" width="2" height="36" fill="#6F83A4" />
+          </g>
+
+          <!-- لمعان الزجاج -->
+          <rect x="382" y="62" width="66" height="222" rx="6" fill="url(#glassShine)" pointer-events="none" />
+
+          <!-- صمام أعلى الأنبوب -->
+          <rect id="rightCap" x="401" y="51" width="28" height="11" rx="3" fill="#1B2A4A" />
+          <line id="rightValve" x1="396" y1="56" x2="434" y2="56" stroke="#0F9D8A" stroke-width="3" stroke-linecap="round" />
+
+          <!-- التدريجات من 0 إلى 50 mL -->
+          <g id="rightTicks"></g>
+        </g>
+
+        <!-- الأسلاك الموصلة بين القطبين والبطارية -->
+        <!-- السلك الأيسر: القطب السالب (−) إلى المهبط -->
+        <path d="M 185 282 L 185 392 L 240 392" fill="none" stroke="#1B2A4A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+        <path class="wire-flow" d="M 240 392 L 185 392 L 185 282" fill="none" stroke="#5CE1D1" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+
+        <!-- السلك الأيمن: القطب الموجب (+) إلى المصعد -->
+        <path d="M 415 282 L 415 392 L 360 392" fill="none" stroke="#0F9D8A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+        <path class="wire-flow" d="M 415 282 L 415 392 L 360 392" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+
+        <!-- البطارية أسفل الجهاز -->
+        <g id="batteryGroup">
+          <!-- طرف سالب يسار البطارية -->
+          <rect x="234" y="382" width="8" height="20" rx="2" fill="#1B2A4A" />
+          <!-- طرف موجب يمين البطارية -->
+          <rect x="358" y="382" width="8" height="20" rx="2" fill="#0F9D8A" />
+          <!-- جسم البطارية -->
+          <rect x="240" y="366" width="120" height="52" rx="10" fill="url(#batteryBody)" stroke="#1B2A4A" stroke-width="2" />
+          <!-- إشارة سالب (−) -->
+          <circle cx="261" cy="392" r="11" fill="rgba(255,255,255,0.14)" />
+          <text x="261" y="398" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">−</text>
+          <!-- إشارة موجب (+) -->
+          <circle cx="339" cy="392" r="11" fill="rgba(15,157,138,0.35)" />
+          <text x="339" y="398" text-anchor="middle" fill="#7BF2E4" font-size="18" font-weight="800">+</text>
+          <!-- مؤشر تشغيل البطارية -->
+          <circle id="batteryLed" cx="300" cy="382" r="4.5" fill="#4D6082" />
+          <text x="300" y="405" text-anchor="middle" fill="#DCE6F5" font-size="12" font-weight="700">بطارية</text>
+        </g>
+
+        <!-- تسمية المهبط تحت الأنبوب الأيسر -->
+        <g id="cathodeLabel">
+          <rect x="115" y="328" width="140" height="30" rx="8" fill="#FFFFFF" stroke="#DCE4EE" stroke-width="1.5" />
+          <text x="185" y="348" text-anchor="middle" fill="#1B2A4A" font-size="14" font-weight="700">المهبط (الكاثود) (−)</text>
+        </g>
+
+        <!-- تسمية المصعد تحت الأنبوب الأيمن -->
+        <g id="anodeLabel">
+          <rect x="345" y="328" width="140" height="30" rx="8" fill="#FFFFFF" stroke="#DCE4EE" stroke-width="1.5" />
+          <text x="415" y="348" text-anchor="middle" fill="#0F9D8A" font-size="14" font-weight="700">المصعد (الأنود) (+)</text>
+        </g>
+
+        <!-- طبقة تحريك الشظية وتأثير اختبار الغاز -->
+        <g id="testOverlay" opacity="0" pointer-events="none">
+          <!-- الشظية الخشبية -->
+          <g id="splintGroup" transform="translate(0, 0)">
+            <rect x="-4" y="-3" width="76" height="6" rx="3" fill="#B88346" stroke="#7D5424" stroke-width="1" />
+            <!-- طرف متوهج (لاختبار الأكسجين قبل الاشتعال) -->
+            <circle id="splintEmber" cx="-3" cy="0" r="5" fill="#FF5722" opacity="0" />
+            <circle id="splintEmberCore" cx="-3" cy="0" r="2.5" fill="#FFEB3B" opacity="0" />
+            <!-- لهب مشتعل (لاختبار الهيدروجين ولحظة اشتعال الأكسجين) -->
+            <g id="splintFlame" class="flame-anim" opacity="0" transform="translate(-5, -2)">
+              <path d="M 0 2 C -8 -6 -6 -19 0 -26 C 6 -19 8 -6 0 2 Z" fill="#FF7A00" />
+              <path d="M 0 0 C -4 -5 -3 -13 0 -18 C 3 -13 4 -5 0 0 Z" fill="#FFE066" />
+            </g>
+          </g>
+
+          <!-- تأثير الفرقعة عند المهبط -->
+          <g id="popEffect" opacity="0" transform="translate(185, 48)">
+            <circle id="popRing1" cx="0" cy="0" r="10" fill="none" stroke="#FF7A00" stroke-width="3" />
+            <circle id="popRing2" cx="0" cy="0" r="18" fill="none" stroke="#FFE066" stroke-width="2" />
+            <path d="M 0 -22 L 3 -8 L 17 -14 L 7 -3 L 22 2 L 7 6 L 14 18 L 2 9 L -4 22 L -6 8 L -19 13 L -9 2 L -21 -5 L -7 -7 L -13 -19 L -2 -9 Z" fill="#FFB703" fill-opacity="0.85" />
+            <text x="0" y="40" text-anchor="middle" fill="#D64545" font-size="15" font-weight="800">فرقعة!</text>
+          </g>
+
+          <!-- تأثير الاشتعال القوي عند المصعد -->
+          <g id="igniteEffect" opacity="0" transform="translate(415, 48)">
+            <circle cx="0" cy="-6" r="22" fill="#FFE066" fill-opacity="0.32" />
+            <g class="flame-anim">
+              <path d="M 0 8 C -14 -4 -11 -26 0 -38 C 11 -26 14 -4 0 8 Z" fill="#FF6D00" />
+              <path d="M 0 4 C -8 -4 -6 -19 0 -27 C 6 -19 8 -4 0 4 Z" fill="#FFF176" />
+            </g>
+            <text x="0" y="40" text-anchor="middle" fill="#0F9D8A" font-size="15" font-weight="800">اشتعال!</text>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <!-- رسالة توقف تلقائي عند امتلاء 40 mL -->
+    <div id="statusBanner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- أزرار التحكم -->
+    <div class="controls">
+      <button type="button" id="togglePowerBtn" class="btn btn-primary">
+        <span id="powerBtnText">تشغيل</span>
+      </button>
+
+      <button type="button" id="resetBtn" class="btn btn-secondary">
+        إعادة
+      </button>
+
+      <!-- يظهر بعد إيقاف الجهاز وعند وجود غاز -->
+      <button type="button" id="gasTestBtn" class="btn btn-test hidden">
+        اختبار الغاز
+      </button>
+    </div>
+
+    <!-- لوحة اختيار الأنبوب لاختبار الغاز -->
+    <div id="testPanel" class="test-panel hidden" aria-live="polite">
+      <div class="test-panel-title">اختيار الأنبوب المراد اختبار الغاز فيه (أو الضغط على الأنبوب مباشرة):</div>
+      <div class="test-choices">
+        <button type="button" id="testCathodeBtn" class="btn-choice">
+          أنبوب المهبط (−) — تقريب شظية مشتعلة
+        </button>
+        <button type="button" id="testAnodeBtn" class="btn-choice">
+          أنبوب المصعد (+) — تقريب شظية متوهجة
+        </button>
+      </div>
+    </div>
+
+    <!-- بطاقة نتيجة اختبار الغاز مع نصف التفاعل -->
+    <div id="resultCard" class="result-card hidden" aria-live="polite">
+      <div class="result-header">
+        <div id="resultTitle" class="result-title"></div>
+        <div id="resultBadge" class="result-badge"></div>
+      </div>
+      <div id="resultObs" class="result-obs"></div>
+      <div id="resultEquation" class="equation-box"></div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         ثوابت المحاكاة والقياسات الهندسية لجهاز هوفمان
+         ========================================================= */
+      const MAX_CATHODE_VOL = 40; // التوقف التلقائي عند 40 mL هيدروجين (20 mL أكسجين)
+      const TUBE_MAX_ML = 50;     // التدريج الكامل للأنبوب من 0 إلى 50 mL
+      const TOP_Y = 80;           // موقع علامة 0 mL في الـ SVG
+      const BOTTOM_Y = 260;       // موقع علامة 50 mL في الـ SVG
+      const PX_PER_ML = (BOTTOM_Y - TOP_Y) / TUBE_MAX_ML; // 3.6 بكسل لكل 1 mL
+      const FLOW_RATE_ML_PER_SEC = 3.2; // معدل تصاعد غاز المهبط (mL/ثانية)
+
+      /* =========================================================
+         حالة المحاكاة
+         ========================================================= */
+      const state = {
+        running: false,
+        cathodeVol: 0,    // حجم الغاز في أنبوب المهبط (mL)
+        anodeVol: 0,      // حجم الغاز في أنبوب المصعد (mL) = نصف المهبط دائماً
+        soundMuted: false,
+        testMode: false,
+        animatingTest: false,
+        lastTimestamp: 0,
+        lastSoundTime: 0,
+        bubblesLeft: [],
+        bubblesRight: []
+      };
+
+      /* =========================================================
+         عناصر الواجهة والـ SVG
+         ========================================================= */
+      const stageWrapper = document.getElementById('stageWrapper');
+      const togglePowerBtn = document.getElementById('togglePowerBtn');
+      const powerBtnText = document.getElementById('powerBtnText');
+      const resetBtn = document.getElementById('resetBtn');
+      const gasTestBtn = document.getElementById('gasTestBtn');
+      const soundToggle = document.getElementById('soundToggle');
+      const soundIconOn = document.getElementById('soundIconOn');
+      const soundIconOff = document.getElementById('soundIconOff');
+      const statusBanner = document.getElementById('statusBanner');
+
+      const testPanel = document.getElementById('testPanel');
+      const testCathodeBtn = document.getElementById('testCathodeBtn');
+      const testAnodeBtn = document.getElementById('testAnodeBtn');
+
+      const resultCard = document.getElementById('resultCard');
+      const resultTitle = document.getElementById('resultTitle');
+      const resultBadge = document.getElementById('resultBadge');
+      const resultObs = document.getElementById('resultObs');
+      const resultEquation = document.getElementById('resultEquation');
+
+      const cathodeVolText = document.getElementById('cathodeVolText');
+      const anodeVolText = document.getElementById('anodeVolText');
+
+      const leftLiquid = document.getElementById('leftLiquid');
+      const leftMeniscus = document.getElementById('leftMeniscus');
+      const rightLiquid = document.getElementById('rightLiquid');
+      const rightMeniscus = document.getElementById('rightMeniscus');
+      const troughLiquid = document.getElementById('troughLiquid');
+      const troughSurface = document.getElementById('troughSurface');
+      const batteryLed = document.getElementById('batteryLed');
+
+      const leftBubblesGroup = document.getElementById('leftBubbles');
+      const rightBubblesGroup = document.getElementById('rightBubbles');
+      const leftTubeGroup = document.getElementById('leftTubeGroup');
+      const rightTubeGroup = document.getElementById('rightTubeGroup');
+
+      const testOverlay = document.getElementById('testOverlay');
+      const splintGroup = document.getElementById('splintGroup');
+      const splintEmber = document.getElementById('splintEmber');
+      const splintEmberCore = document.getElementById('splintEmberCore');
+      const splintFlame = document.getElementById('splintFlame');
+      const popEffect = document.getElementById('popEffect');
+      const igniteEffect = document.getElementById('igniteEffect');
+
+      /* =========================================================
+         الصوت الخفيف للفقاعات وتأثير الاختبار (Web Audio API فقط)
+         ========================================================= */
+      let audioCtx = null;
+
+      function ensureAudioContext() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) {
+              audioCtx = new AudioContextClass();
+            }
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        } catch (err) {
+          // تجاهل في حال عدم دعم الصوت بالمتصفح
+        }
+      }
+
+      // صوت فقاعة غاز خفيف وهادئ
+      function playBubbleSound() {
+        if (state.soundMuted || !audioCtx || audioCtx.state !== 'running') return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          const baseFreq = 420 + Math.random() * 260;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.9, now + 0.055);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.035, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.06);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.065);
+        } catch (err) {
+          // تجاهل أي خطأ صوتي
+        }
+      }
+
+      // صوت فرقعة خفيفة لاختبار الهيدروجين
+      function playPopSound() {
+        if (state.soundMuted || !audioCtx || audioCtx.state !== 'running') return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(55, now + 0.09);
+
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        } catch (err) {}
+      }
+
+      // صوت اشتعال لطيف لاختبار الأكسجين
+      function playIgniteSound() {
+        if (state.soundMuted || !audioCtx || audioCtx.state !== 'running') return;
+        try {
+          const now = audioCtx.currentTime;
+          const bufferSize = Math.floor(audioCtx.sampleRate * 0.25);
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.45));
+          }
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(600, now);
+          filter.frequency.exponentialRampToValueAtTime(1400, now + 0.18);
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          noise.start(now);
+        } catch (err) {}
+      }
+
+      /* =========================================================
+         رسم تدريجات الأنبوبين (من 0 إلى 50 mL بوضوح كل 5 mL)
+         ========================================================= */
+      function buildGraduations(groupId, tubeLeftX, isLeftTube) {
+        const group = document.getElementById(groupId);
+        const svgNS = 'http://www.w3.org/2000/svg';
+
+        for (let ml = 0; ml <= TUBE_MAX_ML; ml++) {
+          const y = TOP_Y + ml * PX_PER_ML;
+          const isMajor = ml % 5 === 0;
+          const tickLen = isMajor ? 14 : 6;
+
+          const line = document.createElementNS(svgNS, 'line');
+          if (isLeftTube) {
+            line.setAttribute('x1', tubeLeftX);
+            line.setAttribute('x2', tubeLeftX + tickLen);
+          } else {
+            line.setAttribute('x1', tubeLeftX + 66 - tickLen);
+            line.setAttribute('x2', tubeLeftX + 66);
+          }
+          line.setAttribute('y1', y.toFixed(1));
+          line.setAttribute('y2', y.toFixed(1));
+          line.setAttribute('stroke', isMajor ? '#1B2A4A' : '#7E93B0');
+          line.setAttribute('stroke-width', isMajor ? '1.6' : '0.9');
+          group.appendChild(line);
+
+          if (isMajor) {
+            const label = document.createElementNS(svgNS, 'text');
+            const labelX = isLeftTube ? tubeLeftX - 7 : tubeLeftX + 66 + 7;
+            label.setAttribute('x', labelX);
+            label.setAttribute('y', (y + 4).toFixed(1));
+            label.setAttribute('text-anchor', isLeftTube ? 'end' : 'start');
+            label.setAttribute('fill', '#1B2A4A');
+            label.setAttribute('font-size', '11');
+            label.setAttribute('font-weight', '700');
+            label.textContent = String(ml);
+            group.appendChild(label);
+          }
+        }
+
+        // وحدة mL صغيرة بجانب أعلى التدريج
+        const unit = document.createElementNS(svgNS, 'text');
+        unit.setAttribute('x', isLeftTube ? tubeLeftX - 7 : tubeLeftX + 66 + 7);
+        unit.setAttribute('y', TOP_Y - 11);
+        unit.setAttribute('text-anchor', isLeftTube ? 'end' : 'start');
+        unit.setAttribute('fill', '#526382');
+        unit.setAttribute('font-size', '10.5');
+        unit.setAttribute('font-weight', '700');
+        unit.textContent = 'mL';
+        group.appendChild(unit);
+      }
+
+      /* =========================================================
+         تحديث مستويات السائل وقراءات الحجم في الواجهة
+         ========================================================= */
+      function formatVolume(vol) {
+        const rounded = Math.round(vol * 10) / 10;
+        const text = rounded.toFixed(1);
+        return text + ' mL';
+      }
+
+      function updateLevelsUI() {
+        // مستوى سطح السائل في كل أنبوب (0 mL -> y=80، ويزداد y مع نزول الماء)
+        const leftWaterY = state.cathodeVol === 0 ? 64 : TOP_Y + state.cathodeVol * PX_PER_ML;
+        const rightWaterY = state.anodeVol === 0 ? 64 : TOP_Y + state.anodeVol * PX_PER_ML;
+
+        const tubeBottomInside = 282;
+        leftLiquid.setAttribute('y', leftWaterY.toFixed(2));
+        leftLiquid.setAttribute('height', Math.max(0, tubeBottomInside - leftWaterY).toFixed(2));
+        leftMeniscus.setAttribute('d', `M 154 ${leftWaterY.toFixed(2)} Q 185 ${(leftWaterY + 5).toFixed(2)} 216 ${leftWaterY.toFixed(2)}`);
+
+        rightLiquid.setAttribute('y', rightWaterY.toFixed(2));
+        rightLiquid.setAttribute('height', Math.max(0, tubeBottomInside - rightWaterY).toFixed(2));
+        rightMeniscus.setAttribute('d', `M 384 ${rightWaterY.toFixed(2)} Q 415 ${(rightWaterY + 5).toFixed(2)} 446 ${rightWaterY.toFixed(2)}`);
+
+        // ارتفاع طفيف لمستوى المحلول في الحوض نتيجة إزاحة الماء
+        const risePx = (state.cathodeVol / MAX_CATHODE_VOL) * 8;
+        const troughY = 258 - risePx;
+        troughLiquid.setAttribute('y', troughY.toFixed(2));
+        troughLiquid.setAttribute('height', (316 - troughY).toFixed(2));
+        troughSurface.setAttribute('y1', troughY.toFixed(2));
+        troughSurface.setAttribute('y2', troughY.toFixed(2));
+
+        // تحديث الأرقام فوق الأنبوبين
+        cathodeVolText.textContent = formatVolume(state.cathodeVol);
+        anodeVolText.textContent = formatVolume(state.anodeVol);
+      }
+
+      /* =========================================================
+         إدارة فقاعات الغاز الصاعدة من القطبين
+         ========================================================= */
+      function spawnBubble(side) {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const isLeft = side === 'left';
+        const centerX = isLeft ? 185 : 415;
+        const x = centerX + (Math.random() - 0.5) * 18;
+        const y = 248 + Math.random() * 14;
+        const r = 1.6 + Math.random() * 2.2;
+        const speed = 58 + Math.random() * 44;
+
+        const circle = document.createElementNS(svgNS, 'circle');
+        circle.setAttribute('cx', x.toFixed(1));
+        circle.setAttribute('cy', y.toFixed(1));
+        circle.setAttribute('r', r.toFixed(1));
+        circle.setAttribute('fill', '#FFFFFF');
+        circle.setAttribute('fill-opacity', '0.88');
+        circle.setAttribute('stroke', '#0F9D8A');
+        circle.setAttribute('stroke-width', '0.7');
+
+        const container = isLeft ? leftBubblesGroup : rightBubblesGroup;
+        container.appendChild(circle);
+
+        const list = isLeft ? state.bubblesLeft : state.bubblesRight;
+        list.push({ el: circle, x, y, speed, phase: Math.random() * Math.PI * 2 });
+      }
+
+      function updateBubbles(dt) {
+        const leftSurfaceY = state.cathodeVol === 0 ? 66 : TOP_Y + state.cathodeVol * PX_PER_ML + 2;
+        const rightSurfaceY = state.anodeVol === 0 ? 66 : TOP_Y + state.anodeVol * PX_PER_ML + 2;
+
+        // توليد فقاعات بمعدل مضاعف عند المهبط مقارنة بالمصعد (تناسب 2 : 1)
+        if (state.running) {
+          if (Math.random() < dt * 15 && state.bubblesLeft.length < 34) {
+            spawnBubble('left');
+          }
+          if (Math.random() < dt * 7.5 && state.bubblesRight.length < 18) {
+            spawnBubble('right');
+          }
+        }
+
+        function stepList(list, surfaceY) {
+          for (let i = list.length - 1; i >= 0; i--) {
+            const b = list[i];
+            b.y -= b.speed * dt;
+            b.phase += dt * 6;
+            const wobbleX = b.x + Math.sin(b.phase) * 2.2;
+
+            if (b.y <= surfaceY) {
+              b.el.remove();
+              list.splice(i, 1);
+            } else {
+              b.el.setAttribute('cx', wobbleX.toFixed(1));
+              b.el.setAttribute('cy', b.y.toFixed(1));
+            }
+          }
+        }
+
+        stepList(state.bubblesLeft, leftSurfaceY);
+        stepList(state.bubblesRight, rightSurfaceY);
+      }
+
+      function clearAllBubbles() {
+        state.bubblesLeft.forEach(b => b.el.remove());
+        state.bubblesRight.forEach(b => b.el.remove());
+        state.bubblesLeft = [];
+        state.bubblesRight = [];
+      }
+
+      /* =========================================================
+         التحكم بالتشغيل والإيقاف والإعادة
+         ========================================================= */
+      function setRunning(shouldRun) {
+        if (shouldRun && state.cathodeVol >= MAX_CATHODE_VOL) {
+          return;
+        }
+
+        state.running = shouldRun;
+
+        if (shouldRun) {
+          ensureAudioContext();
+          closeTestMode();
+          statusBanner.classList.add('hidden');
+          stageWrapper.classList.add('running');
+          batteryLed.setAttribute('fill', '#0F9D8A');
+          powerBtnText.textContent = 'إيقاف';
+          togglePowerBtn.classList.add('active-stop');
+          gasTestBtn.classList.add('hidden');
+        } else {
+          stageWrapper.classList.remove('running');
+          batteryLed.setAttribute('fill', '#4D6082');
+          powerBtnText.textContent = 'تشغيل';
+          togglePowerBtn.classList.remove('active-stop');
+
+          // إظهار زر اختبار الغاز بعد إيقاف الجهاز إذا تجمع غاز
+          if (state.cathodeVol > 0.5) {
+            gasTestBtn.classList.remove('hidden');
+          }
+        }
+
+        togglePowerBtn.disabled = !state.running && state.cathodeVol >= MAX_CATHODE_VOL;
+      }
+
+      function resetSimulation() {
+        state.running = false;
+        state.cathodeVol = 0;
+        state.anodeVol = 0;
+        state.animatingTest = false;
+
+        clearAllBubbles();
+        closeTestMode();
+        hideTestOverlay();
+
+        stageWrapper.classList.remove('running');
+        batteryLed.setAttribute('fill', '#4D6082');
+        powerBtnText.textContent = 'تشغيل';
+        togglePowerBtn.classList.remove('active-stop');
+        togglePowerBtn.disabled = false;
+        gasTestBtn.classList.add('hidden');
+        statusBanner.classList.add('hidden');
+        resultCard.classList.add('hidden');
+
+        updateLevelsUI();
+      }
+
+      /* =========================================================
+         وضع اختبار الغاز (شظية مشتعلة للمهبط / متوهجة للمصعد)
+         ========================================================= */
+      function openTestMode() {
+        if (state.running || state.cathodeVol <= 0) return;
+        state.testMode = true;
+        stageWrapper.classList.add('test-mode');
+        testPanel.classList.remove('hidden');
+      }
+
+      function closeTestMode() {
+        state.testMode = false;
+        stageWrapper.classList.remove('test-mode');
+        testPanel.classList.add('hidden');
+      }
+
+      function hideTestOverlay() {
+        testOverlay.setAttribute('opacity', '0');
+        popEffect.setAttribute('opacity', '0');
+        igniteEffect.setAttribute('opacity', '0');
+        splintFlame.setAttribute('opacity', '0');
+        splintEmber.setAttribute('opacity', '0');
+        splintEmberCore.setAttribute('opacity', '0');
+      }
+
+      function runGasTest(tube) {
+        if (state.running || state.animatingTest || state.cathodeVol <= 0) return;
+        ensureAudioContext();
+        state.animatingTest = true;
+        hideTestOverlay();
+
+        const isCathode = tube === 'cathode';
+        testOverlay.setAttribute('opacity', '1');
+
+        // إعداد مظهر الشظية: مشتعلة للمهبط، متوهجة للمصعد
+        if (isCathode) {
+          splintFlame.setAttribute('opacity', '1');
+        } else {
+          splintEmber.setAttribute('opacity', '1');
+          splintEmberCore.setAttribute('opacity', '1');
+        }
+
+        // تحريك الشظية نحو فتحة الأنبوب المختار
+        const startX = isCathode ? 110 : 495;
+        const targetX = isCathode ? 194 : 424;
+        const yPos = 45;
+        const duration = 650;
+        const startTime = performance.now();
+
+        function animateSplint(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          // تنعيم الحركة (easeOutCubic)
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const curX = startX + (targetX - startX) * eased;
+
+          splintGroup.setAttribute('transform', `translate(${curX.toFixed(1)}, ${yPos})`);
+
+          if (progress < 1) {
+            requestAnimationFrame(animateSplint);
+          } else {
+            // لحظة تفاعل الغاز مع الشظية
+            if (isCathode) {
+              popEffect.setAttribute('opacity', '1');
+              playPopSound();
+              showTestResult('cathode');
+            } else {
+              splintEmber.setAttribute('opacity', '0');
+              splintEmberCore.setAttribute('opacity', '0');
+              igniteEffect.setAttribute('opacity', '1');
+              playIgniteSound();
+              showTestResult('anode');
+            }
+
+            // إبقاء التأثير المرئي لفترة مناسبة ثم إخفاء الشظية بهدوء
+            setTimeout(() => {
+              hideTestOverlay();
+              state.animatingTest = false;
+            }, 1700);
+          }
+        }
+
+        requestAnimationFrame(animateSplint);
+      }
+
+      function showTestResult(tube) {
+        resultCard.classList.remove('hidden');
+
+        if (tube === 'cathode') {
+          resultTitle.textContent = 'الغاز المتصاعد عند المهبط (الكاثود): غاز الهيدروجين (H₂)';
+          resultBadge.textContent = 'تفاعل اختزال';
+          resultObs.textContent = 'عند تقريب شظية مشتعلة تحدث فرقعة صغيرة، مما يدل على وجود غاز الهيدروجين.';
+          resultEquation.textContent = '2H₂O + 2e⁻ → H₂ + 2OH⁻';
+        } else {
+          resultTitle.textContent = 'الغاز المتصاعد عند المصعد (الأنود): غاز الأكسجين (O₂)';
+          resultBadge.textContent = 'تفاعل أكسدة';
+          resultObs.textContent = 'عند تقريب شظية متوهجة تشتعل بوضوح، مما يدل على وجود غاز الأكسجين.';
+          resultEquation.textContent = '4OH⁻ → O₂ + 2H₂O + 4e⁻';
+        }
+      }
+
+      /* =========================================================
+         حلقة المحاكاة الرئيسية (Animation Loop)
+         ========================================================= */
+      function mainLoop(timestamp) {
+        if (!state.lastTimestamp) {
+          state.lastTimestamp = timestamp;
+        }
+        const dt = Math.min(0.05, (timestamp - state.lastTimestamp) / 1000);
+        state.lastTimestamp = timestamp;
+
+        if (state.running) {
+          state.cathodeVol += FLOW_RATE_ML_PER_SEC * dt;
+
+          // التوقف التلقائي عند وصول غاز المهبط إلى 40 mL
+          if (state.cathodeVol >= MAX_CATHODE_VOL) {
+            state.cathodeVol = MAX_CATHODE_VOL;
+            state.anodeVol = MAX_CATHODE_VOL / 2;
+            updateLevelsUI();
+            setRunning(false);
+            statusBanner.textContent = 'توقف الجهاز تلقائياً عند وصول حجم الغاز في أنبوب المهبط إلى 40 mL (والمصعد 20 mL).';
+            statusBanner.classList.remove('hidden');
+          } else {
+            // نسبة 2 : 1 دائماً بين المهبط والمصعد
+            state.anodeVol = state.cathodeVol / 2;
+            updateLevelsUI();
+
+            // تشغيل صوت الفقاعات الخفيف بفواصل طبيعية
+            if (timestamp - state.lastSoundTime > 170 + Math.random() * 140) {
+              playBubbleSound();
+              state.lastSoundTime = timestamp;
+            }
+          }
+        }
+
+        // تحديث حركة الفقاعات الصاعدة حتى تختفي عند السطح
+        if (state.running || state.bubblesLeft.length > 0 || state.bubblesRight.length > 0) {
+          updateBubbles(dt);
+        }
+
+        requestAnimationFrame(mainLoop);
+      }
+
+      /* =========================================================
+         ربط الأحداث وتهيئة التطبيق
+         ========================================================= */
+      togglePowerBtn.addEventListener('click', () => {
+        setRunning(!state.running);
+      });
+
+      resetBtn.addEventListener('click', () => {
+        resetSimulation();
+      });
+
+      gasTestBtn.addEventListener('click', () => {
+        if (state.testMode) {
+          closeTestMode();
+        } else {
+          openTestMode();
+        }
+      });
+
+      testCathodeBtn.addEventListener('click', () => runGasTest('cathode'));
+      testAnodeBtn.addEventListener('click', () => runGasTest('anode'));
+
+      // إمكانية الضغط على الأنبوب مباشرة أثناء وضع اختبار الغاز
+      leftTubeGroup.addEventListener('click', () => {
+        if (state.testMode) runGasTest('cathode');
+      });
+
+      rightTubeGroup.addEventListener('click', () => {
+        if (state.testMode) runGasTest('anode');
+      });
+
+      soundToggle.addEventListener('click', () => {
+        ensureAudioContext();
+        state.soundMuted = !state.soundMuted;
+        soundToggle.classList.toggle('muted', state.soundMuted);
+        soundIconOn.classList.toggle('hidden', state.soundMuted);
+        soundIconOff.classList.toggle('hidden', !state.soundMuted);
+      });
+
+      // التهيئة عند تحميل الصفحة
+      window.addEventListener('load', () => {
+        buildGraduations('leftTicks', 152, true);
+        buildGraduations('rightTicks', 382, false);
+        updateLevelsUI();
+        requestAnimationFrame(mainLoop);
+      });
+    })();
+  </script>
+</body>
+</html>
